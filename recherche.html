@@ -67,6 +67,7 @@
                 <label><input type="checkbox" id="dmOptIncludeIncompleteDeath" checked> Inclure les décès incomplets (date et/ou lieu manquant), pas seulement les décès absents</label>
                 <label><input type="checkbox" id="dmOptExcludeEstimated"> Exclure les naissances estimées (non actées)</label>
                 <label><input type="checkbox" id="dmOptIncludeUnknownBirth" checked> Inclure les personnes sans naissance connue ni déductible</label>
+                <label><input type="checkbox" id="dmOptPlacesSiblings" checked> Carte des lieux : tenir compte aussi des frères et sœurs</label>
             </div>
             <div class="age-filter-container">
                 <label>Âge estimé aujourd'hui ≥ <input type="number" id="dmOptAgeThreshold" value="100" min="0" style="width:60px;"> ans → confiance élevée</label>
@@ -94,6 +95,7 @@
             <button id="dmCsvMatchIdBtn" class="secondary hidden">⬇ Export CSV matchID (appariement de masse)</button>
             <a id="dmMatchIdUploadLink" class="btn-link hidden" href="https://deces.matchid.io/link" target="_blank" rel="noopener">↗ Déposer le CSV sur deces.matchid.io/link</a>
             <button id="dmCsvSimpleBtn" class="ghost hidden">⬇ Export CSV simple</button>
+            <button id="dmPlacesAllBtn" class="secondary hidden">🗺 Communes à consulter (toute la liste)</button>
         </div>
         <p class="hint" style="text-align:center;">Le CSV matchID se dépose sur <a href="https://deces.matchid.io/link" target="_blank" rel="noopener">deces.matchid.io/link</a> (appariement de masse) pour matcher toute la liste en une fois.</p>
 
@@ -119,6 +121,8 @@
                 <tbody id="dmResultsBody"></tbody>
             </table>
         </div>
+
+        <div id="dmPlacesWrap"></div>
     </div>
 </div>
 
@@ -602,6 +606,8 @@ import { deptCode } from './assets/js/geo.js';
 import { estimateBirthYear } from './assets/js/inference.js';
 import { computeGallicaLeads } from './assets/js/gallica.js';
 import { computeMatriculeCandidates, searchMatricules } from './assets/js/matricules.js';
+import { collectDeathPlaceLeads, aggregateCommunes } from './assets/js/pistes-lieux.js';
+import { createPlacesPanel, leadsWithCoords } from './assets/js/pistes-ui.js';
 
 // --- Sous-navigation : bascule entre les cinq volets fusionnés sur cette page ---
 // (Décès manquants, puis les quatre modes du volet FranceArchives, tous à plat au même niveau).
@@ -736,6 +742,8 @@ const dm = (() => {
         lastResults.forEach(r => { r.sosa = sosaMap ? (sosaMap.get(r.person.id) ?? null) : null; });
 
         statusEl.textContent = `Terminé. ${lastResults.length} personne(s) trouvée(s).`;
+        document.getElementById('dmPlacesWrap').classList.add('hidden');
+        document.getElementById('dmPlacesAllBtn').classList.toggle('hidden', !lastResults.length);
         if (!lastResults.length) {
             resultsWrap.classList.add('hidden');
             csvMatchIdBtn.classList.add('hidden');
@@ -773,7 +781,8 @@ const dm = (() => {
                     <span class="confidence-badge confidence-${r.confidence.level}">${CONF_LABEL[r.confidence.level]}</span>
                     <ul class="reason-list">${r.confidence.reasons.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>
                 </td>
-                <td><a class="btn-link" href="${url}" target="_blank" rel="noopener">🔍 matchID</a></td>
+                <td><a class="btn-link" href="${url}" target="_blank" rel="noopener">🔍 matchID</a>
+                    <button class="ghost dm-places-btn" data-id="${escapeHtml(p.id)}" title="Carte des lieux connus de la personne et de ses proches : communes où chercher dans les tables décennales">🗺 Lieux</button></td>
                 ${verifCells(DM_VERIF_KEY, p.id)}
             `;
             resultsBody.appendChild(tr);
@@ -815,6 +824,34 @@ const dm = (() => {
         });
         downloadCsv('deces_manquants.csv', headers, rows);
     });
+
+    // --- Carte des lieux probables de décès (personne + proches → communes / tables décennales) ---
+    // Calcul : pistes-lieux.js ; carte + tableau : pistes-ui.js (partagé avec qualite.html).
+    const placesAllBtn = document.getElementById('dmPlacesAllBtn');
+    const placesPanel = createPlacesPanel(document.getElementById('dmPlacesWrap'));
+    const leadsOf = r => collectDeathPlaceLeads(r.person, map, fams, {
+        birthEst: r.birthEst, lastAlive: r.lastAlive, maxAge: readOpts().maxAge,
+        includeSiblings: document.getElementById('dmOptPlacesSiblings').checked
+    });
+    async function showPersonPlaces(r) {
+        const [leads] = await leadsWithCoords([r], leadsOf);
+        placesPanel.showLeads({ title: `🗺 Lieux connus autour de ${r.person.name}`, person: r.person, leads });
+    }
+    async function showAllPlaces() {
+        if (!lastResults.length) return;
+        const rows = sortedResults();
+        const leadsList = await leadsWithCoords(rows, leadsOf);
+        const agg = aggregateCommunes(rows.map((r, i) => ({ person: r.person, leads: leadsList[i] })));
+        placesPanel.showAggregate({ title: `🗺 Communes à consulter — ${rows.length} personne(s)`, agg, filename: 'communes_tables_deces.csv' });
+    }
+
+    resultsBody.addEventListener('click', e => {
+        const btn = e.target.closest('.dm-places-btn');
+        if (!btn) return;
+        const r = lastResults.find(x => x.person.id === btn.dataset.id);
+        if (r) showPersonPlaces(r);
+    });
+    placesAllBtn.addEventListener('click', showAllPlaces);
 
     return {
         applyData(data) {

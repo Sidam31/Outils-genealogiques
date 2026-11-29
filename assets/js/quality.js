@@ -18,56 +18,59 @@ import { getEventLabel } from './utils.js';
 import { estimateBirthYear } from './inference.js';
 
 // --- QUALITY ANALYSIS (charts + report, ported from seraphin_studio.html) ---
+// filters : { minAgeDeat, minAgeMarr, maxYearBapm, maxYearBuri } — mêmes règles pour la liste des
+// problèmes et pour les taux de complétion (eventStatus), pour que les deux restent cohérents.
+export const COMPLETION_EVENTS = ['BIRT', 'BAPM', 'MARR', 'DEAT', 'BURI'];
+
+// Statut d'un événement pour une personne : null si l'événement n'est pas attendu (filtres d'âge /
+// d'année, pas de famille pour le mariage), sinon { tag, dated, placed, famId? }.
+export function eventStatus(p, fams, evtType, filters, currentYear = new Date().getFullYear()) {
+    const by = p.birth?.year;
+    if (evtType === 'MARR') {
+        if (!p.fams.length) return null;
+        if (by != null && currentYear - by < filters.minAgeMarr) return null;
+        let tag = true, dated = true, placed = true, famId = null;
+        p.fams.forEach(fid => {
+            const fam = fams.get(fid);
+            if (!fam) return;
+            if (!fam.marr.hasTag) { if (tag) famId = fid; tag = false; dated = false; }
+            else if (!fam.marr.hasDate) { if (dated && tag) famId = famId || fid; dated = false; }
+            if (!fam.marr.geo) placed = false;
+        });
+        return { tag, dated, placed, famId };
+    }
+    if (evtType === 'DEAT' && by != null && currentYear - by < filters.minAgeDeat) return null;
+    if (evtType === 'BAPM' && filters.maxYearBapm != null && by != null && by > filters.maxYearBapm) return null;
+    if (evtType === 'BURI' && filters.maxYearBuri != null && by != null && by > filters.maxYearBuri) return null;
+    const e = p.events[evtType];
+    return { tag: !!e.hasTag, dated: !!(e.hasTag && e.hasDate), placed: !!(e.hasTag && e.geo) };
+}
+
 // scopeSet : Set d'IDs à analyser (null = tout le fichier). sosaMap : Map id -> numéro Sosa
 // (null si pas de racine choisie) ; quand fourni, chaque problème porte son numéro Sosa et la
 // liste est triée par Sosa croissant plutôt que par ordre de rencontre dans le fichier.
+// Chaque problème porte une clé stable `key` (id|type) pour le suivi (statut, note).
 export function computeQualityIssues(list, fams, scopeSet, sosaMap, opts, minAgeDeat, minAgeMarr, maxYearBapm, maxYearBuri, maxAgeTutelle) {
     const issues = [];
     const currentYear = new Date().getFullYear();
     const byId = new Map(list.map(p => [p.id, p]));
+    const filters = { minAgeDeat, minAgeMarr, maxYearBapm, maxYearBuri };
 
     list.forEach(p => {
         if (scopeSet && !scopeSet.has(p.id)) return;
         const sosa = sosaMap ? (sosaMap.get(p.id) ?? null) : null;
 
-        ['BIRT', 'DEAT', 'BURI', 'BAPM'].forEach(evtType => {
+        ['BIRT', 'DEAT', 'BURI', 'BAPM', 'MARR'].forEach(evtType => {
             if (!opts[evtType]) return;
-            const evtData = p.events[evtType];
-            const isMissing = !evtData.hasTag;
-            const isEmpty = evtData.hasTag && !evtData.hasDate;
-            if (!isMissing && !isEmpty) return;
-
-            let shouldReport = true;
-            if (evtType === 'DEAT' && p.birth.year != null) {
-                const age = currentYear - p.birth.year;
-                if (age < minAgeDeat) shouldReport = false;
-            }
-            if (evtType === 'BAPM' && maxYearBapm != null && p.birth.year != null && p.birth.year > maxYearBapm) shouldReport = false;
-            if (evtType === 'BURI' && maxYearBuri != null && p.birth.year != null && p.birth.year > maxYearBuri) shouldReport = false;
-            if (shouldReport) {
-                issues.push({ id: p.id, name: p.name, birthYear: p.birth.year, birthApprox: p.birth.approx, type: evtType, issue: isMissing ? "Événement manquant" : "Date manquante", sosa });
-            }
+            const st = eventStatus(p, fams, evtType, filters, currentYear);
+            if (!st || st.dated) return;
+            const fam = evtType === 'MARR' ? ' (Famille)' : '';
+            issues.push({
+                key: `${p.id}|${evtType}`, id: p.id, name: p.name, birthYear: p.birth.year, birthApprox: p.birth.approx,
+                type: evtType, issue: (st.tag ? 'Date manquante' : 'Événement manquant') + fam, sosa,
+                famId: st.famId || null
+            });
         });
-
-        if (opts.MARR && p.fams.length > 0) {
-            let shouldReportMarr = true;
-            if (p.birth.year != null) {
-                const age = currentYear - p.birth.year;
-                if (age < minAgeMarr) shouldReportMarr = false;
-            }
-            if (shouldReportMarr) {
-                let hasMissingMarr = false, hasEmptyDateMarr = false;
-                p.fams.forEach(famId => {
-                    const fam = fams.get(famId);
-                    if (fam) {
-                        if (!fam.marr.hasTag) hasMissingMarr = true;
-                        else if (!fam.marr.hasDate) hasEmptyDateMarr = true;
-                    }
-                });
-                if (hasMissingMarr) issues.push({ id: p.id, name: p.name, birthYear: p.birth.year, birthApprox: p.birth.approx, type: 'MARR', issue: "Événement manquant (Famille)", sosa });
-                else if (hasEmptyDateMarr) issues.push({ id: p.id, name: p.name, birthYear: p.birth.year, birthApprox: p.birth.approx, type: 'MARR', issue: "Date manquante (Famille)", sosa });
-            }
-        }
     });
 
     // --- Tutelle probable : enfant de moins de maxAgeTutelle ans à la mort de son père ---
@@ -94,6 +97,7 @@ export function computeQualityIssues(list, fams, scopeSet, sosaMap, opts, minAge
                     if (age < 0 || age >= maxAge) return;
                     const sosa = sosaMap ? (sosaMap.get(child.id) ?? null) : null;
                     issues.push({
+                        key: `${child.id}|TUTELLE`, fatherId: father.id,
                         id: child.id, name: child.name, birthYear: birthEst.year,
                         birthApprox: birthEst.estimated || !!child.birth?.approx,
                         type: 'TUTELLE',
@@ -107,6 +111,72 @@ export function computeQualityIssues(list, fams, scopeSet, sosaMap, opts, minAge
 
     if (sosaMap) issues.sort((a, b) => (a.sosa ?? Infinity) - (b.sosa ?? Infinity));
     return issues;
+}
+
+function median(values) {
+    if (!values.length) return null;
+    const v = [...values].sort((a, b) => a - b);
+    const m = Math.floor(v.length / 2);
+    return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+}
+function quantile(values, q) {
+    if (!values.length) return null;
+    const v = [...values].sort((a, b) => a - b);
+    const pos = (v.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos);
+    return v[lo] + (v[hi] - v[lo]) * (pos - lo);
+}
+function emptyCounts(events) {
+    const o = {};
+    events.forEach(t => { o[t] = { applicable: 0, dated: 0, placed: 0 }; });
+    return o;
+}
+
+// Taux de complétion des événements cochés (hors tutelle). Pour chaque personne du périmètre :
+// score = événements datés / événements attendus (et « complet » = daté ET localisé).
+// Renvoie { events, overall, persons, medianDated, medianFull, q1Dated, q3Dated, byGeneration }
+// byGeneration (seulement avec sosaMap) : [{ gen, expected, known, counts, medianDated, medianFull }].
+export function computeCompletion(list, fams, scopeSet, sosaMap, opts, filters) {
+    const events = COMPLETION_EVENTS.filter(t => opts[t]);
+    const currentYear = new Date().getFullYear();
+    const overall = emptyCounts(events);
+    const scoresDated = [], scoresFull = [];
+    const gens = new Map();
+    list.forEach(p => {
+        if (scopeSet && !scopeSet.has(p.id)) return;
+        let applicable = 0, dated = 0, full = 0;
+        const sosa = sosaMap ? sosaMap.get(p.id) : null;
+        const gen = sosa != null ? Math.floor(Math.log2(sosa)) : null;
+        if (gen != null && !gens.has(gen)) gens.set(gen, { gen, expected: 2 ** gen, known: 0, counts: emptyCounts(events), scoresDated: [], scoresFull: [] });
+        const g = gen != null ? gens.get(gen) : null;
+        if (g) g.known++;
+        events.forEach(t => {
+            const st = eventStatus(p, fams, t, filters, currentYear);
+            if (!st) return;
+            applicable++;
+            if (st.dated) dated++;
+            if (st.dated && st.placed) full++;
+            [overall[t], g?.counts[t]].forEach(c => {
+                if (!c) return;
+                c.applicable++;
+                if (st.dated) c.dated++;
+                if (st.placed) c.placed++;
+            });
+        });
+        if (!applicable) return;
+        scoresDated.push(dated / applicable);
+        scoresFull.push(full / applicable);
+        if (g) { g.scoresDated.push(dated / applicable); g.scoresFull.push(full / applicable); }
+    });
+    const byGeneration = sosaMap ? [...gens.values()].sort((a, b) => a.gen - b.gen).map(g => ({
+        gen: g.gen, expected: g.expected, known: g.known, counts: g.counts,
+        medianDated: median(g.scoresDated), medianFull: median(g.scoresFull)
+    })) : null;
+    return {
+        events, overall, persons: scoresDated.length,
+        medianDated: median(scoresDated), medianFull: median(scoresFull),
+        q1Dated: quantile(scoresDated, 0.25), q3Dated: quantile(scoresDated, 0.75),
+        byGeneration
+    };
 }
 
 export function drawIssuesBarChart(issues) {

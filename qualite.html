@@ -30,7 +30,38 @@
     <link rel="icon" href="favicon.ico">
     <script defer src="https://d3js.org/d3.v7.min.js"></script>
     <link href="assets/css/app.css" rel="stylesheet">
-    <style>body { overflow-y: auto; }</style>
+    <style>
+        body { overflow-y: auto; }
+        /* Tableau de suivi : 10 colonnes, il faut plus que les 950 px par défaut de .quality-container. */
+        .quality-container { max-width: 1320px; }
+        #qualityTable td { vertical-align: top; font-size: 0.85rem; }
+        #qualityTable td.tag-missing, #qualityTable td.date-empty { min-width: 150px; max-width: 240px; font-size: 0.8rem; }
+        #qualityTable td:nth-child(7) { white-space: nowrap; }
+        .qs-h3 { color: var(--accent); margin: 1.5rem 0 0.5rem; }
+        .qs-cards { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
+        .qs-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 14px; min-width: 160px; }
+        .qs-card .v { font-size: 1.5rem; font-weight: bold; }
+        .qs-card .l { font-size: 0.8rem; color: #666; }
+        .qs-completion td, .qs-completion th { text-align: center; white-space: nowrap; }
+        .qs-completion td:first-child, .qs-completion th:first-child { text-align: left; }
+        .qs-pct small { display: block; font-size: 0.72rem; color: #555; font-weight: normal; }
+        .qs-completion tr.qs-total td { font-weight: bold; border-top: 2px solid var(--border); }
+        .qs-completion tr[data-gen] { cursor: pointer; }
+        .qs-progress { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+        .qs-chip { border: 1px solid var(--border); background: #fff; border-radius: 12px; padding: 2px 10px; font-size: 0.8rem; cursor: pointer; }
+        .qs-chip.active { outline: 2px solid var(--accent); }
+        .qs-bar { flex: 1 1 200px; height: 10px; background: #eee; border-radius: 5px; overflow: hidden; display: flex; }
+        .qs-bar span { height: 100%; }
+        .qs-filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 0.85rem; }
+        .qs-filters input[type=search] { min-width: 180px; }
+        .qs-pager { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 10px 0; }
+        #qualityTable select.qs-status { font: inherit; font-size: 0.8rem; }
+        #qualityTable input.qs-note { width: 100%; min-width: 140px; box-sizing: border-box; font: inherit; font-size: 0.8rem; padding: 2px 4px; }
+        #qualityTable tr.st-trouve { background: #eaf7ee; }
+        #qualityTable tr.st-introuvable, #qualityTable tr.st-ignore { background: #f3f3f3; color: #888; }
+        #qualityTable tr.st-encours { background: #fff8e6; }
+        .qs-leads-btn { padding: 1px 6px; font-size: 0.75rem; margin-top: 2px; }
+    </style>
 </head>
 <body>
 
@@ -108,7 +139,7 @@
 
         <div class="controls">
             <button id="analyzeBtn" disabled>Analyser le fichier</button>
-            <button id="qualityDownloadBtn" class="secondary hidden">Télécharger CSV</button>
+            <button id="qualityDownloadBtn" class="secondary hidden">Télécharger CSV (sélection filtrée)</button>
         </div>
 
         <div id="qualityStatus">Chargez un fichier GEDCOM depuis l'accueil.</div>
@@ -130,23 +161,52 @@
             </div>
         </div>
 
-        <div id="qualityPreview" class="hidden">
-            <h3>Aperçu (20 premiers résultats)</h3>
-            <table id="qualityTable">
-                <thead>
-                    <tr>
-                        <th class="sortable" data-sort="sosa">Sosa <span class="sort-arrow"></span></th>
-                        <th>ID</th>
-                        <th class="sortable" data-sort="name">Nom <span class="sort-arrow"></span></th>
-                        <th class="sortable" data-sort="birth">Naissance (Calc) <span class="sort-arrow"></span></th>
-                        <th class="sortable" data-sort="type">Événement <span class="sort-arrow"></span></th>
-                        <th>Problème</th>
-                    </tr>
-                </thead>
-                <tbody></tbody>
-            </table>
-            <p><em>...téléchargez le fichier CSV pour voir tous les résultats.</em></p>
+        <div id="qualityCompletion" class="hidden">
+            <h3 class="qs-h3">Taux de complétion</h3>
+            <div id="completionSummary" class="qs-cards"></div>
+            <div class="results-scroll"><table id="completionTable" class="qs-completion"></table></div>
+            <p class="hint" id="completionHint"></p>
         </div>
+
+        <div id="qualityPreview" class="hidden">
+            <h3 class="qs-h3">Tableau de suivi</h3>
+            <div id="qsProgress" class="qs-progress"></div>
+            <div class="qs-filters">
+                <label>Statut <select id="qsStatusFilter"></select></label>
+                <label>Événement <select id="qsTypeFilter"></select></label>
+                <label id="qsGenFilterWrap" class="hidden">Génération <select id="qsGenFilter"></select></label>
+                <input type="search" id="qsSearch" placeholder="Nom, ID, note…">
+                <label>Par page <select id="qsPageSize"><option>20</option><option selected>50</option><option>100</option></select></label>
+                <button id="qsPlacesAllBtn" class="secondary" title="Regroupe par commune les pistes de toutes les lignes filtrées (toutes pages)">🗺 Communes à consulter (sélection)</button>
+            </div>
+            <div class="results-scroll">
+                <table id="qualityTable">
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-sort="sosa">Sosa <span class="sort-arrow"></span></th>
+                            <th>ID</th>
+                            <th class="sortable" data-sort="name">Nom <span class="sort-arrow"></span></th>
+                            <th class="sortable" data-sort="birth">Naissance (Calc) <span class="sort-arrow"></span></th>
+                            <th class="sortable" data-sort="type">Événement <span class="sort-arrow"></span></th>
+                            <th>Problème</th>
+                            <th title="Période plausible de l'événement cherché">Période</th>
+                            <th class="sortable" data-sort="leads" title="Communes les plus probables (poids) d'après les lieux connus de la personne et de ses proches">Pistes à creuser <span class="sort-arrow"></span></th>
+                            <th class="sortable" data-sort="status">Statut <span class="sort-arrow"></span></th>
+                            <th>Note</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div class="qs-pager">
+                <button id="qsPrev" class="ghost">◀ Précédent</button>
+                <span id="qsPageInfo"></span>
+                <button id="qsNext" class="ghost">Suivant ▶</button>
+            </div>
+            <p class="hint">Statuts et notes sont conservés dans ce navigateur (cache « visugedcom_ », exportable avec les autres annotations) et retrouvés à chaque nouvelle analyse du même fichier.</p>
+        </div>
+
+        <div id="qualityPlaces"></div>
     </div>
 </div>
 
@@ -156,22 +216,70 @@
 import { bootstrap } from './assets/js/bootstrap.js';
 import { createPersonPicker, wireClickAway } from './assets/js/person-picker.js';
 import { getSosaMap, escapeHtml, getEventLabel, downloadCsv } from './assets/js/utils.js';
-import { computeQualityIssues, drawIssuesBarChart, drawIssuesTimeline } from './assets/js/quality.js';
+import { computeQualityIssues, computeCompletion, drawIssuesBarChart, drawIssuesTimeline } from './assets/js/quality.js';
+import { collectPlaceLeads, aggregateCommunes } from './assets/js/pistes-lieux.js';
+import { createPlacesPanel, leadsWithCoords, topLeadsHtml, windowText } from './assets/js/pistes-ui.js';
 
 let list = [], map = new Map(), fams = new Map(), qualityIssues = [];
 let qualityPersonId = null;
-let sortKey = 'sosa', sortDir = 1;
+let sortKey = 'sosa', sortDir = 1, page = 0;
+
+// --- Suivi (statut + note par problème), conservé en localStorage (préfixe visugedcom_, donc inclus
+// dans l'export/import des annotations, cf. utils.js). Clé de ligne : issue.key (id|type), stable
+// d'une analyse à l'autre sur le même GEDCOM. ---
+const SUIVI_KEY = 'visugedcom_qualite_suivi_v1';
+const STATUSES = [
+    ['', 'À traiter', '#bbb'], ['encours', 'En cours', '#f39c12'], ['trouve', 'Trouvé', '#27ae60'],
+    ['introuvable', 'Introuvable', '#7f8c8d'], ['ignore', 'Ignoré', '#d0d0d0']
+];
+const STATUS_LABEL = Object.fromEntries(STATUSES.map(([k, l]) => [k, l]));
+const STATUS_RANK = Object.fromEntries(STATUSES.map(([k], i) => [k, i]));
+const CLOSED = ['trouve', 'introuvable', 'ignore'];
+let suivi = loadSuivi();
+function loadSuivi() { try { return JSON.parse(localStorage.getItem(SUIVI_KEY)) || {}; } catch (e) { return {}; } }
+function getSuivi(key) { return suivi[key] || { status: '', note: '' }; }
+function setSuivi(key, patch) {
+    const e = Object.assign({ status: '', note: '' }, suivi[key], patch, { updated: new Date().toISOString().slice(0, 10) });
+    if (!e.status && !e.note) delete suivi[key]; else suivi[key] = e;
+    localStorage.setItem(SUIVI_KEY, JSON.stringify(suivi));
+}
+
+// --- Pistes de lieux (pistes-lieux.js) : calcul paresseux, mis en cache par problème ---
+const leadsCache = new Map();
+const computeLeads = i => collectPlaceLeads(map.get(i.id), map, fams, i.type, { famId: i.famId || undefined });
+function leadsFor(issue) {
+    if (!leadsCache.has(issue.key)) leadsCache.set(issue.key, map.get(issue.id) ? computeLeads(issue) : null);
+    return leadsCache.get(issue.key);
+}
+const placesPanel = createPlacesPanel(document.getElementById('qualityPlaces'));
 
 const SORT_COMPARATORS = {
     sosa: i => i.sosa ?? Infinity,
     name: i => (i.name || '').toLocaleUpperCase('fr'),
     birth: i => i.birthYear ?? -Infinity,
-    type: i => getEventLabel(i.type)
+    type: i => typeLabel(i.type),
+    leads: i => -(leadsFor(i)?.communes[0]?.weight ?? 0),
+    status: i => STATUS_RANK[getSuivi(i.key).status] ?? 0
 };
+function typeLabel(t) { return t === 'TUTELLE' ? 'Tutelle' : getEventLabel(t); }
+const genOf = sosa => Math.floor(Math.log2(sosa));
 
-function sortedIssues() {
+function filteredIssues() {
+    const st = document.getElementById('qsStatusFilter').value;
+    const ty = document.getElementById('qsTypeFilter').value;
+    const gen = document.getElementById('qsGenFilter').value;
+    const q = document.getElementById('qsSearch').value.trim().toLocaleLowerCase('fr');
     const getKey = SORT_COMPARATORS[sortKey] || SORT_COMPARATORS.sosa;
-    return [...qualityIssues].sort((a, b) => {
+    return qualityIssues.filter(i => {
+        const s = getSuivi(i.key).status || '';
+        if (st === 'open' && CLOSED.includes(s)) return false;
+        if (st === 'todo' && s !== '') return false;
+        if (!['all', 'open', 'todo'].includes(st) && s !== st) return false;
+        if (ty && i.type !== ty) return false;
+        if (gen !== '' && (i.sosa == null || genOf(i.sosa) !== +gen)) return false;
+        if (q && !`${i.name} ${i.id} ${getSuivi(i.key).note || ''}`.toLocaleLowerCase('fr').includes(q)) return false;
+        return true;
+    }).sort((a, b) => {
         const ka = getKey(a), kb = getKey(b);
         const cmp = typeof ka === 'string' ? ka.localeCompare(kb) : (ka - kb);
         return cmp * sortDir;
@@ -182,8 +290,9 @@ document.querySelectorAll('#qualityTable th.sortable').forEach(th => {
     th.addEventListener('click', () => {
         const key = th.dataset.sort;
         if (sortKey === key) { sortDir *= -1; } else { sortKey = key; sortDir = 1; }
+        page = 0;
         updateSortIndicators();
-        renderPreview();
+        renderTable();
     });
 });
 function updateSortIndicators() {
@@ -198,10 +307,12 @@ const analyzeBtn = document.getElementById('analyzeBtn');
 const qualityStatus = document.getElementById('qualityStatus');
 const qualityDownloadBtn = document.getElementById('qualityDownloadBtn');
 const qualityPreview = document.getElementById('qualityPreview');
+const qualityCompletion = document.getElementById('qualityCompletion');
 const qualityPersonSearchEl = document.getElementById('qualityPersonSearch');
 const qualityPersonResultsEl = document.getElementById('qualityPersonResults');
 const qualityPersonSelectedEl = document.getElementById('qualityPersonSelected');
 const qualityAncestorOnlyEl = document.getElementById('qualityAncestorOnly');
+const tbody = document.querySelector('#qualityTable tbody');
 
 qualityAncestorOnlyEl.addEventListener('change', e => { qualityPersonSearchEl.disabled = !e.target.checked; });
 createPersonPicker({
@@ -219,11 +330,22 @@ wireClickAway(qualityPersonResultsEl);
     });
 });
 
+document.getElementById('qsStatusFilter').innerHTML =
+    '<option value="all">Tous</option><option value="open">Non clos (à traiter + en cours)</option>'
+    + STATUSES.map(([k, l]) => `<option value="${k === '' ? 'todo' : k}">${l}</option>`).join('');
+['qsStatusFilter', 'qsTypeFilter', 'qsGenFilter', 'qsPageSize'].forEach(id =>
+    document.getElementById(id).addEventListener('change', () => { page = 0; renderTable(); }));
+document.getElementById('qsSearch').addEventListener('input', () => { page = 0; renderTable(); });
+document.getElementById('qsPrev').addEventListener('click', () => { page--; renderTable(); });
+document.getElementById('qsNext').addEventListener('click', () => { page++; renderTable(); });
+
 analyzeBtn.addEventListener('click', () => {
     if(!list.length) return;
     qualityStatus.textContent = "Analyse en cours...";
     qualityPreview.classList.add('hidden');
+    qualityCompletion.classList.add('hidden');
     qualityDownloadBtn.classList.add('hidden');
+    placesPanel.hide();
 
     setTimeout(() => {
         const useAncestorScope = qualityAncestorOnlyEl.checked && qualityPersonId;
@@ -246,15 +368,28 @@ analyzeBtn.addEventListener('click', () => {
         const maxAgeTutelle = parseInt(document.getElementById('maxAgeTutelle').value) || 25;
 
         qualityIssues = computeQualityIssues(list, fams, scopeSet, sosaMap, opts, minAgeDeat, minAgeMarr, maxYearBapm, maxYearBuri, maxAgeTutelle);
+        leadsCache.clear();
+        suivi = loadSuivi();
         qualityStatus.textContent = `Terminé. ${qualityIssues.length} problème(s) trouvé(s).`;
+
+        renderCompletion(computeCompletion(list, fams, scopeSet, sosaMap, opts, { minAgeDeat, minAgeMarr, maxYearBapm, maxYearBuri }));
+
+        // Filtres dépendant de l'analyse : types présents, générations (si Sosa).
+        const types = [...new Set(qualityIssues.map(i => i.type))];
+        document.getElementById('qsTypeFilter').innerHTML = '<option value="">Tous</option>'
+            + types.map(t => `<option value="${t}">${escapeHtml(typeLabel(t))}</option>`).join('');
+        const gens = sosaMap ? [...new Set(qualityIssues.filter(i => i.sosa != null).map(i => genOf(i.sosa)))].sort((a, b) => a - b) : [];
+        document.getElementById('qsGenFilter').innerHTML = '<option value="">Toutes</option>' + gens.map(g => `<option value="${g}">G${g}</option>`).join('');
+        document.getElementById('qsGenFilterWrap').classList.toggle('hidden', !sosaMap);
 
         if(qualityIssues.length > 0) {
             qualityDownloadBtn.classList.remove('hidden');
             qualityPreview.classList.remove('hidden');
             sortKey = sosaMap ? 'sosa' : 'name';
             sortDir = 1;
+            page = 0;
             updateSortIndicators();
-            renderPreview();
+            renderTable();
             drawIssuesBarChart(qualityIssues);
             drawIssuesTimeline(qualityIssues);
         } else {
@@ -267,41 +402,160 @@ analyzeBtn.addEventListener('click', () => {
     }, 30);
 });
 
-function renderPreview() {
-    const tbody = document.querySelector('#qualityTable tbody');
-    tbody.innerHTML = '';
-    const sorted = sortedIssues();
-    const previewLimit = Math.min(sorted.length, 20);
-    for(let i=0; i<previewLimit; i++) {
-        const item = sorted[i];
-        const tr = document.createElement('tr');
+// --- Taux de complétion (quality.js : computeCompletion) ---
+function pctCell(n, d, sub) {
+    if (!d) return '<td class="qs-pct" style="color:#aaa">—</td>';
+    const pct = n / d;
+    return `<td class="qs-pct" style="background:hsl(${Math.round(pct * 120)},60%,86%)" title="${n} / ${d}">${Math.round(pct * 100)} %${sub != null ? `<small>${sub}</small>` : ''}</td>`;
+}
+function fmtPct(x) { return x == null ? '—' : `${Math.round(x * 100)} %`; }
+function renderCompletion(c) {
+    qualityCompletion.classList.toggle('hidden', !c.events.length);
+    if (!c.events.length) return;
+    const card = (v, l) => `<div class="qs-card"><div class="v">${v}</div><div class="l">${l}</div></div>`;
+    let cards = card(fmtPct(c.medianDated), `Médiane de complétion (événements datés), ${c.persons} personne(s)`)
+        + card(`${fmtPct(c.q1Dated)} – ${fmtPct(c.q3Dated)}`, 'Écart interquartile (25e – 75e centile)')
+        + card(fmtPct(c.medianFull), 'Médiane date + lieu');
+    const evHead = c.events.map(t => `<th>${escapeHtml(getEventLabel(t))}</th>`).join('');
+    const evCells = counts => c.events.map(t => {
+        const k = counts[t];
+        return pctCell(k.dated, k.applicable, k.applicable ? `lieu ${Math.round(100 * k.placed / k.applicable)} % · n=${k.applicable}` : null);
+    }).join('');
+    let html;
+    if (c.byGeneration) {
+        const known = c.byGeneration.reduce((s, g) => s + g.known, 0), expected = c.byGeneration.reduce((s, g) => s + g.expected, 0);
+        cards += card(`${known}`, `ancêtres connus sur ${c.byGeneration.length} génération(s)`);
+        html = `<thead><tr><th>Génération</th><th>Ancêtres connus</th>${evHead}<th>Médiane (dates)</th><th>Médiane date + lieu</th></tr></thead><tbody>`
+            + c.byGeneration.map(g => `<tr data-gen="${g.gen}" title="Cliquer pour filtrer le tableau de suivi sur cette génération">
+                <td><strong>G${g.gen}</strong> <span class="hint">Sosa ${2 ** g.gen}${g.gen ? '–' + (2 ** (g.gen + 1) - 1) : ''}</span></td>
+                ${pctCell(g.known, g.expected, `${g.known} / ${g.expected}`)}
+                ${evCells(g.counts)}
+                <td>${fmtPct(g.medianDated)}</td><td>${fmtPct(g.medianFull)}</td></tr>`).join('')
+            + `<tr class="qs-total"><td>Total</td>${pctCell(known, expected, `${known} / ${expected}`)}${evCells(c.overall)}<td>${fmtPct(c.medianDated)}</td><td>${fmtPct(c.medianFull)}</td></tr></tbody>`;
+        document.getElementById('completionHint').textContent = "Par génération : part des ancêtres identifiés (2^g attendus), puis, pour chaque événement coché, part des ancêtres concernés dont l'événement est daté (en petit : localisé). Un événement n'est attendu que s'il passe les filtres ci-dessus (âge minimal, année limite…). Cliquez une génération pour filtrer le tableau de suivi.";
+    } else {
+        html = `<thead><tr><th>Périmètre</th>${evHead}<th>Médiane (dates)</th><th>Médiane date + lieu</th></tr></thead><tbody>`
+            + `<tr class="qs-total"><td>Tout l'arbre</td>${evCells(c.overall)}<td>${fmtPct(c.medianDated)}</td><td>${fmtPct(c.medianFull)}</td></tr></tbody>`;
+        document.getElementById('completionHint').textContent = "Pour chaque personne : part des événements cochés et attendus (selon les filtres) qui sont datés ; la médiane résume tout l'arbre. Cochez « Uniquement les ascendants de » pour un taux par génération.";
+    }
+    document.getElementById('completionSummary').innerHTML = cards;
+    document.getElementById('completionTable').innerHTML = html;
+}
+document.getElementById('completionTable').addEventListener('click', e => {
+    const tr = e.target.closest('tr[data-gen]');
+    if (!tr) return;
+    const sel = document.getElementById('qsGenFilter');
+    sel.value = sel.value === tr.dataset.gen ? '' : tr.dataset.gen;
+    page = 0;
+    renderTable();
+    qualityPreview.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+// --- Tableau de suivi ---
+function renderProgress() {
+    const counts = Object.fromEntries(STATUSES.map(([k]) => [k, 0]));
+    qualityIssues.forEach(i => { counts[getSuivi(i.key).status || '']++; });
+    const total = qualityIssues.length || 1;
+    const closed = CLOSED.reduce((s, k) => s + counts[k], 0);
+    const cur = document.getElementById('qsStatusFilter').value;
+    document.getElementById('qsProgress').innerHTML =
+        STATUSES.map(([k, l, col]) => `<button class="qs-chip${cur === (k || 'todo') ? ' active' : ''}" data-st="${k || 'todo'}"><span class="pl-dot" style="background:${col}"></span>${l} : ${counts[k]}</button>`).join('')
+        + `<div class="qs-bar" title="${closed} / ${qualityIssues.length} clos (trouvé, introuvable, ignoré)">${STATUSES.filter(([k]) => k).map(([k, , col]) => `<span style="width:${100 * counts[k] / total}%;background:${col}"></span>`).join('')}</div>`
+        + `<strong>${Math.round(100 * closed / total)} % clos</strong>`;
+}
+document.getElementById('qsProgress').addEventListener('click', e => {
+    const b = e.target.closest('.qs-chip');
+    if (!b) return;
+    const sel = document.getElementById('qsStatusFilter');
+    sel.value = sel.value === b.dataset.st ? 'all' : b.dataset.st;
+    page = 0;
+    renderTable();
+});
+
+function renderTable() {
+    renderProgress();
+    const rows = filteredIssues();
+    const size = parseInt(document.getElementById('qsPageSize').value) || 50;
+    const pages = Math.max(1, Math.ceil(rows.length / size));
+    page = Math.min(Math.max(0, page), pages - 1);
+    const slice = rows.slice(page * size, (page + 1) * size);
+    document.getElementById('qsPageInfo').textContent = rows.length
+        ? `${page * size + 1}–${page * size + slice.length} sur ${rows.length} (page ${page + 1} / ${pages})`
+        : 'Aucune ligne pour ces filtres';
+    document.getElementById('qsPrev').disabled = page === 0;
+    document.getElementById('qsNext').disabled = page >= pages - 1;
+
+    tbody.innerHTML = slice.map(item => {
+        const s = getSuivi(item.key);
+        const leads = leadsFor(item);
         const classIssue = item.issue.includes('manquant') ? 'tag-missing' : 'date-empty';
-        const tagLabel = getEventLabel(item.type);
         const birthDisplay = item.birthYear ? (item.birthApprox ? `ca ${item.birthYear}` : item.birthYear) : '-';
-        const sosaDisplay = item.sosa != null ? item.sosa : '-';
-        tr.innerHTML = `
-            <td>${sosaDisplay}</td>
-            <td>${item.id}</td>
+        const k = escapeHtml(item.key);
+        return `<tr class="st-${s.status || 'todo'}">
+            <td>${item.sosa != null ? item.sosa : '-'}</td>
+            <td>${escapeHtml(item.id)}</td>
             <td>${escapeHtml(item.name)}</td>
             <td>${birthDisplay}</td>
-            <td><span class="event-tag evt-${item.type}">${tagLabel}</span></td>
-            <td class="${classIssue}">${item.issue}</td>
-        `;
-        tbody.appendChild(tr);
-    }
+            <td><span class="event-tag evt-${item.type}">${escapeHtml(typeLabel(item.type))}</span></td>
+            <td class="${classIssue}">${escapeHtml(item.issue)}</td>
+            <td>${leads ? escapeHtml(windowText(leads)) : ''}</td>
+            <td>${leads ? topLeadsHtml(leads) : ''}<button class="ghost qs-leads-btn" data-key="${k}" title="Carte des lieux connus et communes à consulter pour cet événement">🗺 Carte</button></td>
+            <td><select class="qs-status" data-key="${k}">${STATUSES.map(([v, l]) => `<option value="${v}"${v === (s.status || '') ? ' selected' : ''}>${l}</option>`).join('')}</select></td>
+            <td><input type="text" class="qs-note" data-key="${k}" value="${escapeHtml(s.note || '')}" placeholder="Note…" title="${s.updated ? 'Modifié le ' + s.updated : ''}"></td>
+        </tr>`;
+    }).join('');
 }
+tbody.addEventListener('change', e => {
+    if (!e.target.classList.contains('qs-status')) return;
+    setSuivi(e.target.dataset.key, { status: e.target.value });
+    e.target.closest('tr').className = `st-${e.target.value || 'todo'}`;
+    renderProgress();
+});
+tbody.addEventListener('blur', e => {
+    if (!e.target.classList || !e.target.classList.contains('qs-note')) return;
+    setSuivi(e.target.dataset.key, { note: e.target.value });
+}, true);
+tbody.addEventListener('click', async e => {
+    const btn = e.target.closest('.qs-leads-btn');
+    if (!btn) return;
+    const issue = qualityIssues.find(i => i.key === btn.dataset.key);
+    const p = issue && map.get(issue.id);
+    if (!p) return;
+    const [leads] = await leadsWithCoords([issue], computeLeads);
+    const s = getSuivi(issue.key);
+    placesPanel.showLeads({
+        title: `🗺 ${typeLabel(issue.type)} — ${p.name}`, person: p, leads,
+        extraSub: `<br>${escapeHtml(issue.issue)}${s.note ? ' — note : ' + escapeHtml(s.note) : ''}`
+    });
+});
+document.getElementById('qsPlacesAllBtn').addEventListener('click', async () => {
+    const rows = filteredIssues().filter(i => map.get(i.id));
+    if (!rows.length) return;
+    const leadsList = await leadsWithCoords(rows, computeLeads);
+    const agg = aggregateCommunes(rows.map((i, k) => ({ person: map.get(i.id), leads: leadsList[k], label: typeLabel(i.type) })));
+    placesPanel.showAggregate({ title: `🗺 Communes à consulter — ${rows.length} recherche(s)`, agg, filename: 'qualite_communes_a_consulter.csv' });
+});
 
+// Export de la sélection filtrée (tous les filtres du tableau de suivi), avec statut, note et pistes.
 qualityDownloadBtn.addEventListener('click', () => {
     if(qualityIssues.length === 0) return;
-    const headers = ["Sosa", "ID", "Nom", "Annee Naissance", "Evenement", "Probleme"];
-    const rows = sortedIssues().map(item => [
-        item.sosa != null ? item.sosa : "",
-        item.id,
-        item.name,
-        item.birthYear ? (item.birthApprox ? `ca ${item.birthYear}` : item.birthYear) : "",
-        getEventLabel(item.type),
-        item.issue
-    ]);
+    const headers = ["Sosa", "ID", "Nom", "Annee Naissance", "Evenement", "Probleme", "Periode", "Pistes (commune, poids)", "Statut", "Note", "Modifie le"];
+    const rows = filteredIssues().map(item => {
+        const s = getSuivi(item.key), leads = leadsFor(item);
+        return [
+            item.sosa != null ? item.sosa : "",
+            item.id,
+            item.name,
+            item.birthYear ? (item.birthApprox ? `ca ${item.birthYear}` : item.birthYear) : "",
+            typeLabel(item.type),
+            item.issue,
+            leads ? windowText(leads) : '',
+            leads ? leads.communes.slice(0, 3).map(c => `${c.label} (${c.weight})`).join(' ; ') : '',
+            STATUS_LABEL[s.status || ''],
+            s.note || '',
+            s.updated || ''
+        ];
+    });
     downloadCsv('analyse_gedcom_filtree.csv', headers, rows);
 });
 

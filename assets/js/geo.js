@@ -42,6 +42,12 @@ export const GEO = {
         "pays-bas":"Pays-Bas","netherlands":"Pays-Bas","hollande":"Pays-Bas","holland":"Pays-Bas",
         "autriche":"Autriche","austria":"Autriche","portugal":"Portugal","monaco":"Monaco",
         "liechtenstein":"Liechtenstein",
+        // Micro-territoires couverts par communes_geo/eu/ (cf. GEO.euCommuneFiles). Pas "Jersey" :
+        // "Trenton, New Jersey" sans "USA" serait classé dans l'île anglo-normande.
+        "saint-marin":"Saint-Marin","san marino":"Saint-Marin","vatican":"Vatican",
+        "îles féroé":"Îles Féroé","iles feroe":"Îles Féroé","faroe islands":"Îles Féroé",
+        "guernesey":"Guernesey","guernsey":"Guernesey","gibraltar":"Gibraltar",
+        "groenland":"Groenland","greenland":"Groenland","île de man":"Île de Man","isle of man":"Île de Man",
         "suède":"Suède","suede":"Suède","sweden":"Suède",
         "norvège":"Norvège","norvege":"Norvège","norway":"Norvège",
         "danemark":"Danemark","denmark":"Danemark",
@@ -161,6 +167,21 @@ GEO.countryCentroids = {
     "Canada": [-106.3, 56.1], "Algérie": [2.6, 28.2], "Maroc": [-7.1, 31.8], "Tunisie": [9.5, 33.9],
     "Andorre": [1.6, 42.5], "Luxembourg": [6.1, 49.6],
     "Pays-Bas": [5.3, 52.1], "Autriche": [14.6, 47.6], "Portugal": [-8.2, 39.6], "Monaco": [7.4, 43.7]
+};
+
+// Pays d'Europe (libellé de GEO.countryMap -> code ISO 3166-1) dont les communes et lieux habités
+// sont disponibles dans assets/data/communes_geo/eu/{ISO}.json (construits par
+// scripts/build-communes-europe.py d'après les bases de référence de LCNDA — GeoNames, OpenStreetMap,
+// instituts nationaux, licences dans communes_geo/eu/sources.json). Sert au géocodage de secours
+// (enrichMissingCoords, maps.js) des lieux hors de France et de Belgique.
+GEO.euCommuneFiles = {
+    "Andorre":"AD", "Autriche":"AT", "Bulgarie":"BG", "Biélorussie":"BY", "Suisse":"CH", "Tchéquie":"CZ",
+    "Allemagne":"DE", "Danemark":"DK", "Estonie":"EE", "Espagne":"ES", "Finlande":"FI", "Îles Féroé":"FO",
+    "Royaume-Uni":"GB", "Guernesey":"GG", "Gibraltar":"GI", "Groenland":"GL", "Hongrie":"HU", "Irlande":"IE",
+    "Île de Man":"IM", "Islande":"IS", "Italie":"IT", "Liechtenstein":"LI", "Lituanie":"LT",
+    "Luxembourg":"LU", "Lettonie":"LV", "Monaco":"MC", "Moldavie":"MD", "Malte":"MT", "Pays-Bas":"NL",
+    "Norvège":"NO", "Pologne":"PL", "Portugal":"PT", "Roumanie":"RO", "Russie":"RU", "Suède":"SE",
+    "Slovénie":"SI", "Slovaquie":"SK", "Saint-Marin":"SM", "Ukraine":"UA", "Vatican":"VA"
 };
 
 // Coordonnées [lng, lat] de la préfecture de chaque département français, utilisées pour positionner

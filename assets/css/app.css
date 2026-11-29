@@ -347,6 +347,12 @@ text.gen-6, text.gen-7, text.gen-8 { font-size: 6px; }
 .home-summary dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; }
 .home-summary dt { color: #7f8c8d; font-size: 0.85rem; }
 .home-summary dd { margin: 0; font-weight: 600; }
+.home-sources { margin-top: 28px; font-size: 0.82rem; line-height: 1.5; color: #555; }
+.home-sources h2 { font-size: 1rem; margin: 0 0 8px; color: var(--accent); }
+.home-sources h3 { font-size: 0.85rem; margin: 12px 0 4px; color: #333; }
+.home-sources ul { margin: 0; padding-left: 18px; }
+.home-sources li { margin-bottom: 4px; }
+.home-sources p { margin: 0 0 6px; }
 .home-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 24px; }
 .home-tool-card { display: block; text-decoration: none; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; color: var(--text); transition: box-shadow 0.15s, transform 0.1s; }
 .home-tool-card:hover { border-color: var(--line-strong); background: var(--panel); }
@@ -523,3 +529,18 @@ text.gen-6, text.gen-7, text.gen-8 { font-size: 6px; }
     #adnSidebar { width: auto; min-width: 0; border-right: none; border-bottom: 1px solid var(--border); overflow: visible; }
     #adnMain { overflow: visible; padding: 12px 16px; }
 }
+
+/* ===== PISTES DE LIEUX (pistes-ui.js : recherche.html, qualite.html) ===== */
+.pl-panel { margin-top: 1.5rem; border-top: 2px solid var(--border); padding-top: 1rem; }
+.pl-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+.pl-head h3 { margin: 0 0 0.25rem; }
+.pl-actions { display: flex; gap: 0.5rem; }
+.pl-map { height: 460px; margin: 0.75rem 0 0.4rem; border: 1px solid var(--border); border-radius: var(--radius); background: #f4f4f4; }
+.pl-legend { display: flex; flex-wrap: wrap; gap: 0.9rem; font-size: 0.8rem; color: #555; margin-bottom: 0.4rem; }
+.pl-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; flex: none; }
+.pl-pin { display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #fff; font-size: 11px; font-weight: bold; border: 2px solid #fff; box-shadow: 0 0 3px rgba(0,0,0,.5); cursor: pointer; }
+.pl-ev, .pl-top { font-size: 0.8rem; white-space: nowrap; }
+.pl-td { font-size: 0.8rem; }
+.pl-tbody tr[data-idx] { cursor: pointer; }
+.pl-tbody tr.pl-row-active { background: #fff6d6; }
+.pl-panel .maplibregl-popup-content { font-size: 0.8rem; max-width: 320px; }

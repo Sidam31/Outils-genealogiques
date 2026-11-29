@@ -150,6 +150,46 @@ function ensureCommuneGeo(dept) {
     return communeGeoCache.get(dept);
 }
 
+// Même principe pour les autres pays d'Europe (assets/data/communes_geo/eu/{ISO}.json, cf.
+// GEO.euCommuneFiles et scripts/build-communes-europe.py) : { a: [subdivisions "état|comté|commune"],
+// e: [[noms...], lat, lon, indice subdivision?] }, entrées déjà triées par importance. Un même nom
+// pouvant désigner des dizaines de lieux (40 "Neustadt" en Allemagne), on garde tous les candidats
+// et on départage à la lecture du lieu complet (pickEuCandidate).
+const euCommuneCache = new Map(); // code ISO -> Promise<Map<nom normalisé, [{ lat, lon, admin }]>>
+function ensureEuCommuneGeo(iso) {
+    if(!euCommuneCache.has(iso)) {
+        euCommuneCache.set(iso, fetch(`./assets/data/communes_geo/eu/${iso}.json`)
+            .then(res => { if(!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+            .then(({ a, e }) => {
+                const admins = a.map(s => s.split('|').map(x => normalizePlace(x).replace(/\s+/g, ' ').trim()).filter(Boolean));
+                const map = new Map();
+                e.forEach(([names, lat, lon, ai]) => {
+                    const cand = { lat, lon, admin: ai != null ? admins[ai] : [] };
+                    new Set(names.map(n => normalizePlace(n).trim())).forEach(n => {
+                        if(!map.has(n)) map.set(n, []);
+                        map.get(n).push(cand);
+                    });
+                });
+                return map;
+            })
+            .catch(() => new Map()));
+    }
+    return euCommuneCache.get(iso);
+}
+// Candidat dont le plus de subdivisions (Land, comté, commune de rattachement) figurent en mots entiers
+// dans le lieu complet ("Neustadt, Hessen, Deutschland" -> le Neustadt hessois) ; à égalité, le plus
+// important (premier dans le fichier).
+function pickEuCandidate(cands, rawNorm) {
+    if(cands.length === 1) return cands[0];
+    const padded = ' ' + rawNorm.replace(/\s+/g, ' ') + ' ';
+    let best = cands[0], bestScore = 0;
+    cands.forEach(c => {
+        const score = c.admin.reduce((n, part) => n + (padded.includes(' ' + part + ' ') ? 1 : 0), 0);
+        if(score > bestScore) { best = c; bestScore = score; }
+    });
+    return best;
+}
+
 // Complète en place, pour chaque individu, les coordonnées GPS manquantes (naissance/décès/mariage/
 // résidences) à partir du nom de commune déjà extrait par analyzePlace (geo.city/geo.dept), quand la
 // commune est reconnue dans la base ci-dessus. N'écrase jamais des coordonnées déjà connues (LATI/LONG
@@ -157,28 +197,50 @@ function ensureCommuneGeo(dept) {
 // geo sont mutés une seule fois puis réutilisés par tous les rendus (filtres, curseur temporel, carte
 // par département...).
 export async function enrichMissingCoords(list) {
+    const geos = [];
+    list.forEach(i => {
+        geos.push(i.birth?.geo, i.death?.geo, i.marrGeo);
+        (i.resiEvents || []).forEach(r => geos.push(r.geo));
+        (i.occupations || []).forEach(o => geos.push(o.geo));
+    });
+    return enrichGeoObjects(geos);
+}
+
+// Même géocodage, sur une liste arbitraire d'objets geo (ex. inhumations, recensements, mariages
+// autres que le premier — non couverts ci-dessus) : utilisé par la carte des lieux de décès probables.
+export async function enrichGeoObjects(geos) {
     const seen = new Set(), pending = [];
     const collect = geo => {
-        if(!geo || geo.lat != null || !geo.city || (!geo.dept && !geo.beProvince) || seen.has(geo)) return;
+        if(!geo || geo.lat != null || !geo.city || seen.has(geo)) return;
+        if(!geo.dept && !geo.beProvince && !GEO.euCommuneFiles[geo.country]) return;
         seen.add(geo);
         pending.push(geo);
     };
-    list.forEach(i => {
-        collect(i.birth?.geo); collect(i.death?.geo); collect(i.marrGeo);
-        (i.resiEvents || []).forEach(r => collect(r.geo));
-        (i.occupations || []).forEach(o => collect(o.geo));
-    });
+    geos.forEach(collect);
     if(!pending.length) return;
 
     // Clé de fichier commune à ensureCommuneGeo : "01" pour un département français, "BE-60000"
     // pour une province belge (cf. build_communes_geo_be.py) — le dossier communes_geo/ est
     // partagé entre les deux jeux de données, seul le préfixe "BE-" les distingue.
-    const keyOf = geo => geo.dept ? deptCode(geo.dept) : `BE-${deptCode(geo.beProvince)}`;
+    // Autres pays d'Europe : clé "eu:DE"... (fichiers communes_geo/eu/, format différent, cf. ensureEuCommuneGeo).
+    const keyOf = geo => geo.dept ? deptCode(geo.dept)
+        : geo.beProvince ? `BE-${deptCode(geo.beProvince)}` : `eu:${GEO.euCommuneFiles[geo.country]}`;
     const keys = Array.from(new Set(pending.map(keyOf)));
-    const nameMapsByKey = new Map(await Promise.all(keys.map(async k => [k, await ensureCommuneGeo(k)])));
+    const nameMapsByKey = new Map(await Promise.all(keys.map(async k =>
+        [k, await (k.startsWith('eu:') ? ensureEuCommuneGeo(k.slice(3)) : ensureCommuneGeo(k))])));
     pending.forEach(geo => {
-        const nameMap = nameMapsByKey.get(keyOf(geo));
-        const hit = nameMap && nameMap.get(normalizePlace(geo.city));
+        const key = keyOf(geo), nameMap = nameMapsByKey.get(key);
+        if(!nameMap) return;
+        const cityNorm = normalizePlace(geo.city);
+        if(key.startsWith('eu:')) {
+            const cands = nameMap.get(cityNorm.trim());
+            if(cands) {
+                const c = pickEuCandidate(cands, normalizePlace(geo.raw || geo.city));
+                geo.lat = c.lat; geo.lon = c.lon;
+            }
+            return;
+        }
+        const hit = nameMap.get(cityNorm);
         if(hit) { geo.lat = hit[0]; geo.lon = hit[1]; }
     });
 }

@@ -1,0 +1,292 @@
+{
+ "_comment": "Communes et lieux habités d'Europe extraits des bases de référence de LCNDA (https://github.com/victorbaissait/lcnda, data/reference/) par scripts/build-communes-europe.py. Chaque fichier garde la licence de ses sources, indiquées ci-dessous : les lieux GeoNames sont sous CC BY 4.0, les communes sous la licence de leur fournisseur (ODbL 1.0 pour OpenStreetMap : le fichier dérivé reste sous ODbL).",
+ "pays": {
+  "AD": {
+   "pays": "Andorre",
+   "entrees": 73,
+   "communes": "© les contributeurs d’OpenStreetMap (ODbL 1.0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "AT": {
+   "pays": "Autriche",
+   "entrees": 21171,
+   "communes": "Gemeinden 2026 © Statistik Austria – data.statistik.gv.at (CC BY 4.0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "BG": {
+   "pays": "Bulgarie",
+   "entrees": 7305,
+   "communes": "© les contributeurs d’OpenStreetMap (ODbL 1.0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "BY": {
+   "pays": "Biélorussie",
+   "entrees": 27938,
+   "communes": "© les contributeurs d’OpenStreetMap (ODbL 1.0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "CH": {
+   "pays": "Suisse",
+   "entrees": 13609,
+   "communes": "swissBOUNDARIES3D 2026 © swisstopo (Opendata BY)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "CZ": {
+   "pays": "Tchéquie",
+   "entrees": 16728,
+   "communes": "RÚIAN © ČÚZK (CC BY 4.0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "DE": {
+   "pays": "Allemagne",
+   "entrees": 83684,
+   "communes": "VG250 01.01. © GeoBasis-DE / BKG (dl-de/by-2-0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "DK": {
+   "pays": "Danemark",
+   "entrees": 7324,
+   "communes": "© les contributeurs d’OpenStreetMap (ODbL 1.0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "EE": {
+   "pays": "Estonie",
+   "entrees": 7167,
+   "communes": "© les contributeurs d’OpenStreetMap (ODbL 1.0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "ES": {
+   "pays": "Espagne",
+   "entrees": 31907,
+   "communes": "Recintos municipales © Instituto Geográfico Nacional – CNIG (CC BY 4.0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "FI": {
+   "pays": "Finlande",
+   "entrees": 29332,
+   "communes": "Kunnat 2025 © Tilastokeskus / Statistics Finland (CC BY 4.0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "FO": {
+   "pays": "Îles Féroé",
+   "entrees": 185,
+   "communes": null,
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "GB": {
+   "pays": "Royaume-Uni",
+   "entrees": 46664,
+   "communes": "Parishes 2026 © ONS, contains OS data © Crown copyright (OGL v3) ; civil parishes © National Records of Scotland (OGL v3)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "GG": {
+   "pays": "Guernesey",
+   "entrees": 262,
+   "communes": null,
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "GI": {
+   "pays": "Gibraltar",
+   "entrees": 10,
+   "communes": null,
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "GL": {
+   "pays": "Groenland",
+   "entrees": 255,
+   "communes": null,
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "HU": {
+   "pays": "Hongrie",
+   "entrees": 16047,
+   "communes": "Magyarország Közigazgatási Határai © Lechner Tudásközpont",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "IE": {
+   "pays": "Irlande",
+   "entrees": 13822,
+   "communes": "Civil Parishes – National Statutory Boundaries 2026 © Tailte Éireann (CC BY 4.0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "IM": {
+   "pays": "Île de Man",
+   "entrees": 43,
+   "communes": null,
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "IS": {
+   "pays": "Islande",
+   "entrees": 174,
+   "communes": "© les contributeurs d’OpenStreetMap (ODbL 1.0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "IT": {
+   "pays": "Italie",
+   "entrees": 62944,
+   "communes": "Confini amministrativi 2026 © ISTAT (CC BY 4.0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "JE": {
+   "pays": "Jersey",
+   "entrees": 85,
+   "communes": null,
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "LI": {
+   "pays": "Liechtenstein",
+   "entrees": 361,
+   "communes": "swissBOUNDARIES3D 2026 © swisstopo (Opendata BY)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "LT": {
+   "pays": "Lituanie",
+   "entrees": 21274,
+   "communes": "© les contributeurs d’OpenStreetMap (ODbL 1.0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "LU": {
+   "pays": "Luxembourg",
+   "entrees": 693,
+   "communes": "Communes : Administration du cadastre et de la topographie (data.public.lu, CC0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "LV": {
+   "pays": "Lettonie",
+   "entrees": 8265,
+   "communes": "© les contributeurs d’OpenStreetMap (ODbL 1.0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "MC": {
+   "pays": "Monaco",
+   "entrees": 14,
+   "communes": null,
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "MD": {
+   "pays": "Moldavie",
+   "entrees": 1849,
+   "communes": "© les contributeurs d’OpenStreetMap (ODbL 1.0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "MT": {
+   "pays": "Malte",
+   "entrees": 297,
+   "communes": "© les contributeurs d’OpenStreetMap (ODbL 1.0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "NL": {
+   "pays": "Pays-Bas",
+   "entrees": 7915,
+   "communes": "Bestuurlijke Gebieden © Kadaster / PDOK (CC BY 4.0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "NO": {
+   "pays": "Norvège",
+   "entrees": 14067,
+   "communes": "© les contributeurs d’OpenStreetMap (ODbL 1.0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "PL": {
+   "pays": "Pologne",
+   "entrees": 47946,
+   "communes": "Państwowy Rejestr Granic © GUGiK (données libres)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "PT": {
+   "pays": "Portugal",
+   "entrees": 17651,
+   "communes": "© les contributeurs d’OpenStreetMap (ODbL 1.0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "RO": {
+   "pays": "Roumanie",
+   "entrees": 18353,
+   "communes": "© les contributeurs d’OpenStreetMap (ODbL 1.0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "RU": {
+   "pays": "Russie",
+   "entrees": 19765,
+   "communes": "© les contributeurs d’OpenStreetMap (ODbL 1.0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "SE": {
+   "pays": "Suède",
+   "entrees": 28662,
+   "communes": "© les contributeurs d’OpenStreetMap (ODbL 1.0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "SI": {
+   "pays": "Slovénie",
+   "entrees": 6640,
+   "communes": "Register prostorskih enot © GURS (CC BY 4.0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "SK": {
+   "pays": "Slovaquie",
+   "entrees": 5288,
+   "communes": "ZBGIS – INSPIRE Administrative Units © ÚGKK SR / GKÚ (CC BY 4.0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "SM": {
+   "pays": "Saint-Marin",
+   "entrees": 24,
+   "communes": "© les contributeurs d’OpenStreetMap (ODbL 1.0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "UA": {
+   "pays": "Ukraine",
+   "entrees": 35200,
+   "communes": "© les contributeurs d’OpenStreetMap (ODbL 1.0)",
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  },
+  "VA": {
+   "pays": "Vatican",
+   "entrees": 1,
+   "communes": null,
+   "lieux": "GeoNames (CC BY 4.0)",
+   "version_lcnda": "20261008"
+  }
+ }
+}
