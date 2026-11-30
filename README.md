@@ -139,7 +139,7 @@ Les styles sont tous dans `assets/css/app.css`. Les images et logos sont dans `a
 | `communes_geo/eu/{ISO}.json` | **Communes et lieux habités de 40 autres pays d'Europe** (voir plus bas). La licence de chaque pays est indiquée dans `communes_geo/eu/sources.json` |
 | `communes_population/{dept}.json` | Population historique des communes françaises, anciens noms, identifiant SocFace |
 | `villes_principales.json` | Communes importantes, utilisées comme repères sur la carte des professions |
-| `france_departements.geojson`, `belgique_provinces.geojson`, `europe_countries.geojson`, `andorra.geojson` | Contours pour les cartes |
+| `france_departements.geojson`, `france_dom.geojson`, `belgique_provinces.geojson`, `europe_countries.geojson`, `andorra.geojson` | Contours pour les cartes (`france_dom` : départements d'outre-mer, encart de la carte de France) |
 | `cshapes_europe.geojson` | Frontières historiques de l'Europe (CShapes 2.0, sous-ensemble Europe) |
 | `notaires/{dept}.json` | Notaires par département (FranceGenWeb) |
 | `successions_{dept}.json`, `successions_{dept}_bureaux.json` | Registres des successions et bureaux de l'Enregistrement, avec liens vers les portails d'archives |
@@ -312,6 +312,7 @@ Cela évite notamment le contour du Groenland, publié sous CC BY-SA 3.0.
 |---|---|---|
 | Communes de France, anciens noms, population historique (`communes_geo/{dept}`, `communes_population/`) | [Cassini / EHESS](https://cassini.ehess.fr), base « Des villages de Cassini aux communes d'aujourd'hui » | conditions de l'EHESS |
 | Communes et provinces de Belgique (`communes_geo/BE-*`, `belgique_provinces.geojson`) | « Belgium-Geographic-Data » | conditions de la source |
+| Départements d'outre-mer (`france_dom.geojson`) | [france-geojson](https://github.com/gregoiredavid/france-geojson) (Grégoire David), d'après IGN Admin Express ; contours simplifiés (4 décimales, îlots minuscules retirés) | [Licence Ouverte / Etalab 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/) |
 | Pays d'Europe (`europe_countries.geojson`) | [Natural Earth](https://www.naturalearthdata.com) | domaine public |
 | Frontières historiques (`cshapes_europe.geojson`) | [CShapes 2.0](https://icr.ethz.ch/data/cshapes/), ETH Zürich (Schvitz et al. 2022) | CC BY-NC-SA 4.0 |
 | Shared cM Project v4 (`adn_scm_v4.json`) | Blaine T. Bettinger, 2020 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |

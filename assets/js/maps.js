@@ -55,6 +55,23 @@ export async function ensureFranceGeo() {
     return franceGeoCache;
 }
 
+// Contours des départements d'outre-mer (971 Guadeloupe, 972 Martinique, 973 Guyane, 974 La Réunion,
+// 976 Mayotte) : fichier à part plutôt qu'ajoutés à france_departements.geojson, car toutes les cartes
+// qui dessinent la métropole avec une projection fixe centrée sur la France (profession-map.js,
+// society.js…) filtrent sur FRENCH_DEPT_CODES, qui contient aussi ces codes : elles les projetteraient
+// à des milliers de pixels du cadre. Seules drawFranceMap (encart) et drawDepartmentMap (zoom) le
+// chargent. Source : france-geojson (G. David, IGN Admin Express, Licence Ouverte Etalab), arrondi à
+// 4 décimales comme france_departements.geojson, îlots minuscules retirés.
+let franceDomGeoCache = null;
+export async function ensureFranceDomGeo() {
+    if(!franceDomGeoCache) {
+        const res = await fetch('./assets/data/france_dom.geojson');
+        franceDomGeoCache = await res.json();
+    }
+    return franceDomGeoCache;
+}
+const DOM_SHORT_LABELS = { '971': 'Guadeloupe', '972': 'Martinique', '973': 'Guyane', '974': 'La Réunion', '976': 'Mayotte' };
+
 // Inverse l'ordre des points de chaque anneau (Polygon/MultiPolygon) : la source "Belgium-Geographic-
 // Data" (convertie depuis un shapefile Esri, à en juger par ses propriétés "RecId"/"Shape_Leng"/
 // "Shape_Area") encode SES anneaux dans le sens Esri (extérieur horaire), l'inverse de la convention
@@ -444,6 +461,137 @@ function niceIntegerTicks(maxVal, maxTicks) {
     return Array.from(new Set(d3.scaleLinear().domain([0, maxVal]).ticks(maxTicks).map(Math.round)));
 }
 
+// Encart "Outre-mer" de drawFranceMap : un cadre unique posé dans l'Atlantique, à l'ouest de la
+// Bretagne, entre les Cornouailles et la côte cantabrique (zone toujours vide de la carte), découpé
+// en une case par DOM. Chaque DOM a sa propre projection (Mercator ajusté à sa case) : les échelles
+// diffèrent d'une case à l'autre — l'usage habituel des encarts outre-mer, sans quoi la Martinique
+// ou Mayotte seraient réduites à un point à côté de la Guyane. Les cases reprennent le style et les
+// interactions des départements métropolitains (styleDept, même échelle de couleur).
+function drawDomInset(svg, projection, width, domFeatures, styleDept) {
+    const [xFinistere] = projection([-5.3, 48.4]);
+    const [, yTop] = projection([-6, 50.25]);
+    const [, yBottom] = projection([-6, 43.9]);
+    const right = Math.min(xFinistere - 8, width - 4);
+    const w = Math.max(124, Math.min(right - 4, 240));
+    const x0 = Math.max(4, right - w);
+    const y0 = Math.max(6, yTop), h = Math.max(150, yBottom - yTop);
+
+    const g = svg.append('g').attr('class', 'dom-inset').attr('transform', `translate(${x0},${y0})`);
+    g.append('rect').attr('width', w).attr('height', h).attr('rx', 4)
+        .attr('fill', '#fff').attr('fill-opacity', 0.94).attr('stroke', '#999').attr('stroke-width', 0.8);
+    g.append('text').attr('x', 6).attr('y', 13)
+        .style('font-size', '10.5px').style('font-weight', 'bold').style('fill', '#333')
+        .text('Outre-mer');
+    if(w >= 150) g.append('text').attr('x', w - 6).attr('y', 13).attr('text-anchor', 'end')
+        .style('font-size', '8.5px').style('fill', '#888')
+        .text('échelles différentes');
+
+    // Grille (2 ou 3 colonnes) qui laisse les plus grandes silhouettes : la place utile d'une case est
+    // le plus petit côté de sa zone de dessin (sous le nom). Sur la carte habituelle (~600 px de large),
+    // 3 colonnes × 2 lignes l'emporte nettement sur 2 × 3.
+    const pad = 3, headerH = 17, labelH = 11;
+    const layout = cols => {
+        const rows = Math.ceil(domFeatures.length / cols);
+        const cellW = (w - pad * 2) / cols, cellH = (h - headerH - pad) / rows;
+        // "Guadeloupe" en 8 px gras mesure ~46 px : sous 48 px de large, les noms voisins se touchent.
+        return { cols, cellW, cellH, room: cellW < 48 ? -1 : Math.min(cellW, cellH - labelH) };
+    };
+    const { cols, cellW, cellH } = [2, 3].map(layout).reduce((a, b) => (b.room > a.room ? b : a));
+    const labelSize = cellW < 58 ? 8 : 9;
+
+    domFeatures.forEach((f, i) => {
+        const row = Math.floor(i / cols);
+        // Dernière ligne incomplète centrée (5 DOM sur 2 ou 3 colonnes).
+        const inRow = Math.min(cols, domFeatures.length - row * cols);
+        const col = i % cols + (cols - inRow) / 2;
+        const cx = pad + col * cellW, cy = headerH + row * cellH;
+        const cell = g.append('g').attr('transform', `translate(${cx},${cy})`);
+        // Nom seul (le nombre d'occurrences est dans l'infobulle, comme en métropole) : "La Réunion (123)"
+        // ne tiendrait pas dans une case de ~56 px quand l'encart n'a que deux colonnes.
+        cell.append('text').attr('x', cellW / 2).attr('y', 9).attr('text-anchor', 'middle')
+            .style('font-size', `${labelSize}px`).style('font-weight', 600).style('fill', '#333')
+            .text(DOM_SHORT_LABELS[f.properties.code] || f.properties.nom);
+        const proj = d3.geoMercator().fitExtent([[2, labelH + 1], [cellW - 2, cellH - 2]], f);
+        cell.append('path').datum(f).attr('class', 'dept dom').attr('d', d3.geoPath().projection(proj)).call(styleDept);
+    });
+}
+
+// Pixels par degré de latitude d'une projection autour d'un point : sert à reproduire l'échelle locale
+// (km/px) de la carte principale dans l'encart outre-mer "à la même échelle" ci-dessous.
+function pxPerDegreeAt(projection, [lon, lat]) {
+    const a = projection([lon, lat - 0.5]), b = projection([lon, lat + 0.5]);
+    return Math.hypot(a[0] - b[0], a[1] - b[1]);
+}
+
+// Encart outre-mer À LA MÊME ÉCHELLE que la carte qui le porte (vue Europe), contrairement à
+// drawDomInset (carte de France par département) où chaque DOM est agrandi à sa case. Chaque DOM est
+// projeté en azimutale équidistante centrée sur lui, avec autant de pixels par degré de latitude que
+// la carte principale au centre de la France : les km/px sont les mêmes partout. Disposition en
+// lignes (retour à la ligne au-delà de maxWidth), nom sous chaque territoire. Renvoie la taille de
+// l'encart et, par DOM, sa projection déjà placée dans le repère de l'encart.
+function layoutDomTrueScale(domFeatures, pxPerDeg, maxWidth, labelSize) {
+    const scale = pxPerDeg * 180 / Math.PI;
+    const pad = 5, gap = 7, headerH = 14, labelH = labelSize + 3, minShape = 12;
+    const cells = domFeatures.map(f => {
+        const c = d3.geoCentroid(f);
+        const proj = d3.geoAzimuthalEquidistant().rotate([-c[0], -c[1]]).scale(scale).translate([0, 0]);
+        const [[x0, y0], [x1, y1]] = d3.geoPath(proj).bounds(f);
+        const name = DOM_SHORT_LABELS[f.properties.code] || f.properties.nom;
+        const sw = x1 - x0, sh = y1 - y0;
+        return { feature: f, proj, name, x0, y0, sw, sh,
+            w: Math.max(sw, name.length * labelSize * 0.56, minShape), shapeH: Math.max(sh, minShape) };
+    });
+    // Répartition en lignes, puis hauteur de chaque ligne = plus haute silhouette + nom.
+    const rows = [[]];
+    let rowW = 0;
+    cells.forEach(c => {
+        if(rows[rows.length - 1].length && rowW + gap + c.w > maxWidth - pad * 2) { rows.push([]); rowW = 0; }
+        rowW += (rows[rows.length - 1].length ? gap : 0) + c.w;
+        rows[rows.length - 1].push(c);
+    });
+    let y = headerH + pad, width = 0;
+    rows.forEach(row => {
+        const shapeH = Math.max(...row.map(c => c.shapeH));
+        let x = pad;
+        row.forEach(c => {
+            const cx = x + c.w / 2, cy = y + shapeH / 2;
+            c.proj.translate([cx - (c.x0 + c.sw / 2), cy - (c.y0 + c.sh / 2)]);
+            c.cx = cx; c.cy = cy; c.labelY = y + shapeH + labelH - 1;
+            x += c.w + gap;
+        });
+        width = Math.max(width, x - gap + pad);
+        y += shapeH + labelH + gap;
+    });
+    return { width: Math.max(width, 100), height: y - gap + pad, items: cells };
+}
+
+// Dessine l'encart calculé par layoutDomTrueScale dans `parent` (un <g>), coin haut-gauche en (x, y).
+// styleShape(sel) applique remplissage/survol/clic propres à la carte appelante. Un DOM de moins de
+// 6 px (Mayotte, Martinique… à l'échelle de l'Europe) est entouré d'un cercle repère, sans quoi il
+// serait invisible : la silhouette reste à l'échelle, seul le repère est agrandi.
+function drawDomTrueScaleInset(parent, layout, x, y, labelSize, styleShape) {
+    const g = parent.append('g').attr('class', 'dom-inset').attr('transform', `translate(${x},${y})`);
+    g.append('rect').attr('width', layout.width).attr('height', layout.height).attr('rx', 4)
+        .attr('fill', '#fff').attr('fill-opacity', 0.94).attr('stroke', '#999').attr('stroke-width', 0.8)
+        .attr('class', 'dom-inset-frame');
+    g.append('text').attr('x', 5).attr('y', 11).attr('data-fs', labelSize + 1)
+        .style('font-size', `${labelSize + 1}px`).style('font-weight', 'bold').style('fill', '#333')
+        .text('Outre-mer — même échelle');
+    layout.items.forEach(it => {
+        if(Math.max(it.sw, it.sh) < 6) {
+            g.append('circle').attr('cx', it.cx).attr('cy', it.cy).attr('r', 6)
+                .attr('fill', 'none').attr('stroke', '#999').attr('stroke-width', 0.8).attr('class', 'dom-ring')
+                .style('pointer-events', 'none');
+        }
+        g.append('path').datum(it.feature).attr('class', 'dom-territory')
+            .attr('d', d3.geoPath(it.proj)).call(styleShape);
+        g.append('text').attr('x', it.cx).attr('y', it.labelY).attr('text-anchor', 'middle').attr('data-fs', labelSize)
+            .style('font-size', `${labelSize}px`).style('fill', '#333').style('pointer-events', 'none')
+            .text(it.name);
+    });
+    return g;
+}
+
 // opts.onSelectDept, si fourni, rend chaque département cliquable (curseur pointeur, appelé avec son
 // code au clic) : sert à faire de cette choroplèthe la vue d'ensemble d'une carte "France" qui bascule
 // vers drawDepartmentMap (détail zoomé) au clic, même principe que drawEuropeMap (vue d'ensemble +
@@ -470,6 +618,10 @@ export async function drawFranceMap(containerId, byDept, byCountry, opts = {}) {
         const europeGeo = await ensureEuropeGeo();
         neighborFeatures = europeGeo.features.filter(f => neighborCountryLabel(f) !== null);
     } catch(err) { /* pas de contours voisins, la carte de France seule reste fonctionnelle */ }
+    // Départements d'outre-mer, dessinés dans un encart (voir drawDomInset) : non bloquant non plus.
+    let domFeatures = [];
+    try { domFeatures = (await ensureFranceDomGeo()).features; }
+    catch(err) { /* pas d'encart outre-mer, la métropole seule reste fonctionnelle */ }
     if(!document.getElementById(containerId)) return;
 
     container.selectAll('*').remove();
@@ -528,11 +680,8 @@ export async function drawFranceMap(containerId, byDept, byCountry, opts = {}) {
             });
     }
 
-    svg.selectAll('path.dept')
-        .data(features)
-        .join('path')
-        .attr('class', 'dept')
-        .attr('d', path)
+    // Remplissage + survol + clic d'un département, partagés par la métropole et l'encart outre-mer.
+    const styleDept = sel => sel
         .attr('fill', d => { const c = byDept[d.properties.code] || 0; return c > 0 ? colorScale(c) : '#f0f0f0'; })
         .attr('stroke', '#555')
         .attr('stroke-width', 0.8)
@@ -552,6 +701,15 @@ export async function drawFranceMap(containerId, byDept, byCountry, opts = {}) {
             tooltip.style.opacity = 0;
         })
         .on('click', (_e, d) => { if(opts.onSelectDept) opts.onSelectDept(d.properties.code); });
+
+    svg.selectAll('path.dept')
+        .data(features)
+        .join('path')
+        .attr('class', 'dept')
+        .attr('d', path)
+        .call(styleDept);
+
+    if(domFeatures.length) drawDomInset(svg, projection, width, domFeatures, styleDept);
 
     // Légende : dégradé linéaire en valeur (0 -> maxCount), coloré via la même échelle sqrt que la
     // carte, avec un axe pour donner un ordre de grandeur des occurrences.
@@ -812,6 +970,12 @@ export async function drawDepartmentMap(containerId, code, detail, opts = {}) {
         showMapMessage(containerId, 'Impossible de charger la carte (connexion internet requise).', true);
         return;
     }
+    // Départements d'outre-mer : contours dans un fichier à part (voir ensureFranceDomGeo).
+    const isDom = /^97/.test(code);
+    if(isDom) {
+        try { geojsonRaw = await ensureFranceDomGeo(); }
+        catch(err) { showMapMessage(containerId, 'Impossible de charger la carte (connexion internet requise).', true); return; }
+    }
     if(!document.getElementById(containerId)) return;
     const feature = geojsonRaw.features.find(f => f.properties.code === code);
     if(!feature) {
@@ -832,7 +996,8 @@ export async function drawDepartmentMap(containerId, code, detail, opts = {}) {
     const mapWidth = containerWidth - listWidth;
     const svg = container.append('svg').attr('width', containerWidth).attr('height', height);
 
-    const projection = d3.geoConicConformal().fitExtent([[24, 24], [mapWidth - 24, height - 24]], feature);
+    // Conique conforme réglée pour la métropole ; Mercator pour les DOM (tropicaux, loin de ses parallèles).
+    const projection = (isDom ? d3.geoMercator() : d3.geoConicConformal()).fitExtent([[24, 24], [mapWidth - 24, height - 24]], feature);
     const path = d3.geoPath().projection(projection);
 
     svg.append('path').datum(feature).attr('d', path)
@@ -1127,10 +1292,11 @@ export async function drawBeProvinceMap(containerId, code, detail, opts = {}) {
 // sélectionner un pays (chip ou clic direct sur son contour) fait basculer la carte en vue "détail"
 // identique à drawDepartmentMap (contour zoomé, événements géolocalisés individuels, panneau
 // patronymes) — réutilise donc DEPT_EVENT_TYPES/drawDeptSurnamePanel sous une forme adaptée au pays.
-// Limité aux pays "actuels" de l'Europe géographique reconnus par GEO.countryMap : ni la Russie ni
-// la Turquie (transcontinentales, l'essentiel de leur territoire est hors d'Europe — les inclure
-// avec leur géométrie Natural Earth complète, non découpée à l'Oural/au Bosphore, fausserait
-// l'échelle de la vue "Europe entière").
+// Limité aux pays "actuels" de l'Europe géographique reconnus par GEO.countryMap, sans la Russie
+// (transcontinentale : sa géométrie Natural Earth complète, non découpée à l'Oural, fausserait
+// l'échelle de la vue "Europe entière"). La Turquie y figure en entier (Thrace + Anatolie, voir
+// anatoliaFeature) : l'Anatolie ne dépasse pas 45° E, en deçà de la Russie d'Europe déjà dessinée,
+// donc le cadrage de la vue d'ensemble n'en est pas changé.
 const EUROPE_COUNTRY_LABELS = new Map([
     ['France', 'France'], ['Belgium', 'Belgique'], ['Switzerland', 'Suisse'], ['Germany', 'Allemagne'],
     ['Italy', 'Italie'], ['Spain', 'Espagne'], ['United Kingdom', 'Royaume-Uni'], ['Ireland', 'Irlande'],
@@ -1143,7 +1309,7 @@ const EUROPE_COUNTRY_LABELS = new Map([
     ['Montenegro', 'Monténégro'], ['Macedonia', 'Macédoine'], ['North Macedonia', 'Macédoine'],
     ['Albania', 'Albanie'], ['Greece', 'Grèce'], ['Cyprus', 'Chypre'], ['Malta', 'Malte'],
     ['Ukraine', 'Ukraine'], ['Belarus', 'Biélorussie'], ['Moldova', 'Moldavie'], ['Lithuania', 'Lituanie'],
-    ['Latvia', 'Lettonie'], ['Estonia', 'Estonie']
+    ['Latvia', 'Lettonie'], ['Estonia', 'Estonie'], ['Turkey', 'Turquie']
 ]);
 function europeCountryLabel(f) {
     const name = f.properties?.ADMIN || f.properties?.NAME || f.properties?.name || f.properties?.NAME_EN || '';
@@ -1369,11 +1535,41 @@ const CSHAPES_NAME_TO_LABEL = new Map([
     ['Waldeck', 'Allemagne'], ['Wolfenbuttel', 'Allemagne'], ['Württemberg', 'Allemagne']
 ]);
 
+// Libellé moderne d'une entité CShapes (ou de l'Anatolie ajoutée, voir anatoliaFeature). La Turquie
+// n'est pas dans CSHAPES_NAME_TO_LABEL car "Turkey (Ottoman Empire)" couvre, jusqu'en 1912, une grande
+// partie des Balkans (Albanie, Macédoine…) : héritiers multiples, donc pas de couleur. À partir de
+// 1913, la même entité se réduit à la Thrace orientale (25,7–29,1° E) : c'est alors la Turquie
+// d'Europe, rattachée à "Turquie".
+function cshapesLabel(props) {
+    if(props.anatolia) return 'Turquie';
+    if(props.Name === 'Turkey (Ottoman Empire)') return props.From >= 1913 ? 'Turquie' : null;
+    return CSHAPES_NAME_TO_LABEL.get(props.Name) || null;
+}
+
+// Le sous-ensemble CShapes-Europe s'arrête au Bosphore : l'Anatolie (partie asiatique de la Turquie)
+// en est absente. On la reprend du contour Natural Earth de la Turquie (europe_countries.geojson),
+// en ne gardant que ses morceaux à l'est de 29,5° E (la Thrace et Gökçeada restent fournies par
+// CShapes, ou absentes avant 1913, voir cshapesLabel). Frontière actuelle pour toutes les années :
+// l'Anatolie a fait partie de l'Empire ottoman puis de la Turquie sur toute la période couverte.
+let anatoliaCache = null;
+async function anatoliaFeature(bounds) {
+    if(!anatoliaCache) {
+        const europeGeo = await ensureEuropeGeo();
+        const tr = europeGeo.features.find(f => europeCountryLabel(f) === 'Turquie');
+        if(!tr) return null;
+        const parts = (tr.geometry.type === 'MultiPolygon' ? tr.geometry.coordinates : [tr.geometry.coordinates])
+            .filter(part => partCentroid(part[0])[0] > 29.5);
+        if(!parts.length) return null;
+        anatoliaCache = { type: 'Feature', properties: { Name: 'Anatolie', anatolia: true }, geometry: { type: 'MultiPolygon', coordinates: parts } };
+    }
+    return { ...anatoliaCache, properties: { ...anatoliaCache.properties, From: bounds.min, To: bounds.max } };
+}
+
 // Ensemble des libellés modernes couverts par AU MOINS une entité CShapes, quelle que soit l'année
 // (donc les seuls pays pour lesquels un tracé historique existe un jour) : sert à décider, dans la
 // vue détail d'un pays, s'il faut chercher un tracé CShapes ou basculer directement sur Natural
 // Earth. Seul absent notable : Chypre (hors du périmètre du jeu de données CShapes-Europe).
-const CSHAPES_MAPPED_LABELS = new Set(CSHAPES_NAME_TO_LABEL.values());
+const CSHAPES_MAPPED_LABELS = new Set([...CSHAPES_NAME_TO_LABEL.values(), 'Turquie']);
 
 // --- ŒUF DE PÂQUES : petit pavillon arc-en-ciel sur la carte d'Europe si un patronyme "ami" figure
 // dans le périmètre actuellement affiché (comparaison insensible à la casse et aux accents) — pur
@@ -1430,13 +1626,25 @@ export async function drawEuropeMap(containerId, code, opts = {}) {
 
     if(code === null) {
         const features = cshapesGeo.features.filter(f => f.properties.From <= year && f.properties.To >= year);
-        drawEuropeOverview(container, features, opts.summaries || [], year, bounds, opts.onSelectCountry, opts.easterEgg);
+        // Non bloquant : sans Natural Earth, la carte reste dessinée sans l'Anatolie.
+        try { const ana = await anatoliaFeature(bounds); if(ana) features.push(ana); } catch(err) { /* idem */ }
+        // Outre-mer français (encart à la même échelle, voir drawEuropeOverview) : non bloquant non plus.
+        let domFeatures = [];
+        try { domFeatures = (await ensureFranceDomGeo()).features; } catch(err) { /* pas d'encart */ }
+        if(!document.getElementById(containerId)) return;
+        drawEuropeOverview(container, features, opts.summaries || [], year, bounds, opts.onSelectCountry, opts.easterEgg, domFeatures);
         return;
     }
 
     let features = cshapesGeo.features.filter(f =>
-        CSHAPES_NAME_TO_LABEL.get(f.properties.Name) === code && f.properties.From <= year && f.properties.To >= year);
+        cshapesLabel(f.properties) === code && f.properties.From <= year && f.properties.To >= year);
     const usingHistorical = features.length > 0;
+    // Turquie : Thrace (CShapes) + Anatolie. Avant 1913 (pas de Thrace rattachée), repli plus bas sur
+    // le contour Natural Earth complet, comme pour tout pays sans entité CShapes cette année-là.
+    if(code === 'Turquie' && usingHistorical) {
+        try { const ana = await anatoliaFeature(bounds); if(ana) features.push(ana); } catch(err) { /* Thrace seule */ }
+        if(!document.getElementById(containerId)) return;
+    }
 
     if(!features.length) {
         let europeGeo;
@@ -1474,10 +1682,17 @@ export async function drawEuropeMap(containerId, code, opts = {}) {
     }
     if(!document.getElementById(containerId)) return;
 
-    drawEuropeCountryDetail(container, features, opts.detail, { year, bounds, usingHistorical, hasAnyHistory: CSHAPES_MAPPED_LABELS.has(code) }, opts.easterEgg, subdivisions, opts.surnameFilter);
+    // France : outre-mer dans un encart à la même échelle (voir drawEuropeCountryDetail).
+    let domFeatures = null;
+    if(code === 'France') {
+        try { domFeatures = (await ensureFranceDomGeo()).features; } catch(err) { /* métropole seule */ }
+        if(!document.getElementById(containerId)) return;
+    }
+
+    drawEuropeCountryDetail(container, features, opts.detail, { year, bounds, usingHistorical, hasAnyHistory: CSHAPES_MAPPED_LABELS.has(code) }, opts.easterEgg, subdivisions, opts.surnameFilter, domFeatures);
 }
 
-function drawEuropeOverview(container, features, summaries, year, bounds, onSelectCountry, easterEgg) {
+function drawEuropeOverview(container, features, summaries, year, bounds, onSelectCountry, easterEgg, domFeatures = []) {
     container.selectAll('*').remove();
     const width = container.node().clientWidth || 500, height = 460;
     const svg = container.append('svg').attr('width', width).attr('height', height);
@@ -1498,15 +1713,15 @@ function drawEuropeOverview(container, features, summaries, year, bounds, onSele
         .attr('class', 'country')
         .attr('d', path)
         .attr('fill', d => {
-            const label = CSHAPES_NAME_TO_LABEL.get(d.properties.Name);
+            const label = cshapesLabel(d.properties);
             const c = label ? (totals[label] || 0) : 0;
             return c > 0 ? colorScale(c) : '#f0f0f0';
         })
         .attr('stroke', '#555')
         .attr('stroke-width', 0.8)
-        .style('cursor', d => CSHAPES_NAME_TO_LABEL.has(d.properties.Name) ? 'pointer' : 'default')
+        .style('cursor', d => cshapesLabel(d.properties) ? 'pointer' : 'default')
         .on('mouseover', function(e, d) {
-            const label = CSHAPES_NAME_TO_LABEL.get(d.properties.Name);
+            const label = cshapesLabel(d.properties);
             const count = label ? (totals[label] || 0) : 0;
             d3.select(this).attr('stroke', '#0055A4').attr('stroke-width', 2);
             tooltip.style.opacity = 1;
@@ -1523,9 +1738,38 @@ function drawEuropeOverview(container, features, summaries, year, bounds, onSele
             tooltip.style.opacity = 0;
         })
         .on('click', (e, d) => {
-            const label = CSHAPES_NAME_TO_LABEL.get(d.properties.Name);
+            const label = cshapesLabel(d.properties);
             if(label && onSelectCountry) onSelectCountry(label);
         });
+
+    // Outre-mer français, à la même échelle que la carte : dans l'Atlantique, au sud de l'Irlande et à
+    // l'ouest de la péninsule Ibérique (zone toujours vide de la carte). Coloré et cliquable comme la
+    // France, dont les événements outre-mer font partie (analyzePlace leur donne le pays "France").
+    if(domFeatures.length) {
+        const right = projection([-10.2, 41])[0] - 6;
+        const top = projection([-11, 50.8])[1];
+        const layout = layoutDomTrueScale(domFeatures, pxPerDegreeAt(projection, [2.5, 46.5]), Math.max(110, right - 6), 8);
+        const franceCount = totals['France'] || 0;
+        drawDomTrueScaleInset(svg, layout, Math.max(6, right - layout.width), Math.min(top, height - 6 - layout.height), 8, sel => sel
+            .attr('fill', franceCount > 0 ? colorScale(franceCount) : '#f0f0f0')
+            .attr('stroke', '#555').attr('stroke-width', 0.6)
+            .style('cursor', onSelectCountry ? 'pointer' : 'default')
+            .on('mouseover', function(e, d) {
+                d3.select(this).attr('stroke', '#0055A4').attr('stroke-width', 1.5);
+                tooltip.style.opacity = 1;
+                tooltip.innerHTML = `<strong>${escapeHtml(d.properties.nom)}</strong>` +
+                    `<div class="tt-row"><span>Occurrences (France entière)</span><span>${franceCount}</span></div>`;
+            })
+            .on('mousemove', e => {
+                tooltip.style.left = Math.min(e.pageX + 15, window.innerWidth - 320) + 'px';
+                tooltip.style.top = Math.min(e.pageY + 15, window.innerHeight - 250) + 'px';
+            })
+            .on('mouseout', function() {
+                d3.select(this).attr('stroke', '#555').attr('stroke-width', 0.6);
+                tooltip.style.opacity = 0;
+            })
+            .on('click', () => { if(onSelectCountry) onSelectCountry('France'); }));
+    }
 
     const legendWidth = 180, legendHeight = 12;
     const legendX = width - legendWidth - 20, legendY = height - 34;
@@ -1560,7 +1804,7 @@ function drawEuropeOverview(container, features, summaries, year, bounds, onSele
 // choisie, voir drawEuropeMap ci-dessus, s'affiche donc comme leur mosaïque complète) + événements
 // individuels géolocalisés + panneau "Liste éclair" des patronymes (réutilise drawDeptSurnamePanel,
 // générique malgré son nom).
-function drawEuropeCountryDetail(container, features, detail, yearInfo, easterEgg, subdivisions, surnameFilterRaw) {
+function drawEuropeCountryDetail(container, features, detail, yearInfo, easterEgg, subdivisions, surnameFilterRaw, domFeatures) {
     container.selectAll('*').remove();
     const height = 440;
     const containerWidth = container.node().clientWidth || 720;
@@ -1575,9 +1819,36 @@ function drawEuropeCountryDetail(container, features, detail, yearInfo, easterEg
     // ressortir un vrai défaut de la projection conique à cette échelle (le rendu dégénère en un
     // "demi-disque" qui n'a rien à voir avec le contour réel, constaté sur l'Andorre). Mercator n'a
     // ni pôle ni cercle de recadrage interne à cette latitude et reste stable à n'importe quel zoom.
-    const projection = d3.geoMercator().fitExtent([[24, 24], [mapWidth - 24, height - 24]], { type: 'FeatureCollection', features });
+    // Outre-mer (France seulement) : bandeau sous le titre, sur toute la largeur de la carte. La
+    // métropole, limitée par la largeur, a de la marge en hauteur : un bandeau la réduit bien moins
+    // qu'une colonne. L'encart est à l'échelle locale du cadrage de la métropole (mêmes km/px) ; comme
+    // sa hauteur dépend de cette échelle et inversement, on recadre trois fois (converge vite). Il est
+    // dessiné dans la couche zoomable, donc reste à la même échelle qu'elle à tout niveau de zoom.
+    const fc = { type: 'FeatureCollection', features };
+    const DOM_X = 10, DOM_Y = 48;
+    const hasDom = !!(domFeatures && domFeatures.length) && mapWidth >= 360;
+    let projection = d3.geoMercator().fitExtent([[24, 24], [mapWidth - 24, height - 24]], fc);
+    let domLayout = null;
+    if(hasDom) {
+        for(let i = 0; i < 3; i++) {
+            domLayout = layoutDomTrueScale(domFeatures, pxPerDegreeAt(projection, [2.5, 46.5]), mapWidth - DOM_X - 10, 9);
+            projection = d3.geoMercator().fitExtent([[24, DOM_Y + domLayout.height + 8], [mapWidth - 24, height - 16]], fc);
+        }
+        domLayout = layoutDomTrueScale(domFeatures, pxPerDegreeAt(projection, [2.5, 46.5]), mapWidth - DOM_X - 10, 9);
+    }
     const path = d3.geoPath().projection(projection);
     const territoryTooltip = document.getElementById('tooltip');
+    // Un point tombant dans l'emprise d'un DOM (marge 0,3°) est placé dans l'encart, sinon en métropole.
+    const domBoxes = domLayout ? domLayout.items.map(it => ({ it, b: d3.geoBounds(it.feature) })) : [];
+    const projectPoint = (lon, lat) => {
+        for(const { it, b } of domBoxes) {
+            if(lon >= b[0][0] - 0.3 && lon <= b[1][0] + 0.3 && lat >= b[0][1] - 0.3 && lat <= b[1][1] + 0.3) {
+                const xy = it.proj([lon, lat]);
+                return xy ? [xy[0] + DOM_X, xy[1] + DOM_Y] : null;
+            }
+        }
+        return projection([lon, lat]);
+    };
 
     // Viewport fixe (clip-path, jamais transformé) contenant le contenu zoomable (zoomLayer, qui reçoit
     // le transform de d3.zoom) : même principe que la carte des prénoms rares (drawRareGivenNamesMap,
@@ -1637,11 +1908,11 @@ function drawEuropeCountryDetail(container, features, detail, yearInfo, easterEg
     // (même principe que les rayons de cercle, voir screenRadius) plutôt que de grossir avec le zoom.
     let subdivisionLabelData = [];
     if(subdivisions && subdivisions.length) {
-        const capitals = detail.label === 'France' ? GEO.deptCapitals
-            : detail.label === 'Belgique' ? GEO.beProvinceCapitals : null;
-        const centroids = detail.label === 'France' ? GEO.deptCentroids
-            : detail.label === 'Belgique' ? GEO.beProvinceCentroids : null;
-        const codeOf = f => detail.label === 'France' ? f.properties.code : f.properties.AdPrKey;
+        const capitals = detail.code === 'France' ? GEO.deptCapitals
+            : detail.code === 'Belgique' ? GEO.beProvinceCapitals : null;
+        const centroids = detail.code === 'France' ? GEO.deptCentroids
+            : detail.code === 'Belgique' ? GEO.beProvinceCentroids : null;
+        const codeOf = f => detail.code === 'France' ? f.properties.code : f.properties.AdPrKey;
         if(capitals && centroids) {
             subdivisionLabelData = subdivisions.map(f => {
                 const code = codeOf(f);
@@ -1653,6 +1924,24 @@ function drawEuropeCountryDetail(container, features, detail, yearInfo, easterEg
             }).filter(Boolean);
         }
     }
+    if(domLayout) {
+        drawDomTrueScaleInset(zoomLayer, domLayout, DOM_X, DOM_Y, 9, sel => sel
+            .attr('fill', '#eef3f8').attr('stroke', '#555').attr('stroke-width', 1)
+            .on('mouseover', function(e, d) {
+                d3.select(this).attr('stroke', '#0055A4');
+                territoryTooltip.style.opacity = 1;
+                territoryTooltip.innerHTML = `<strong>${escapeHtml(d.properties.nom)}</strong>`;
+            })
+            .on('mousemove', e => {
+                territoryTooltip.style.left = Math.min(e.pageX + 15, window.innerWidth - 320) + 'px';
+                territoryTooltip.style.top = Math.min(e.pageY + 15, window.innerHeight - 250) + 'px';
+            })
+            .on('mouseout', function() {
+                d3.select(this).attr('stroke', '#555');
+                territoryTooltip.style.opacity = 0;
+            }));
+    }
+
     const SUBDIVISION_LABEL_MIN_ZOOM = 3;
     const SUBDIVISION_LABEL_FONT_SIZE = 11;
     zoomLayer.selectAll('text.subdivision-label').data(subdivisionLabelData).join('text').attr('class', 'subdivision-label')
@@ -1695,7 +1984,7 @@ function drawEuropeCountryDetail(container, features, detail, yearInfo, easterEg
             .text(surnameFilter ? 'Aucun événement géolocalisé ne correspond à ce filtre.' : 'Aucun événement précisément géolocalisé pour ce pays.');
     } else {
         const plotted = filteredPoints
-            .map(p => { const xy = projection([p.lon, p.lat]); return xy ? { ...p, x: xy[0], y: xy[1] } : null; })
+            .map(p => { const xy = projectPoint(p.lon, p.lat); return xy ? { ...p, x: xy[0], y: xy[1] } : null; })
             .filter(Boolean);
 
         const maxCount = d3.max(plotted, p => p.count) || 1;
@@ -1758,6 +2047,10 @@ function drawEuropeCountryDetail(container, features, detail, yearInfo, easterEg
                 zoomLayer.selectAll('circle.evt').attr('r', p => screenRadius(p.count, k) / k).attr('stroke-width', 1 / k);
                 zoomLayer.selectAll('path.territory').attr('stroke-width', 1.2 / k);
                 zoomLayer.selectAll('path.subdivision').attr('stroke-width', 0.6 / k);
+                zoomLayer.selectAll('path.dom-territory').attr('stroke-width', 1 / k);
+                zoomLayer.selectAll('rect.dom-inset-frame, circle.dom-ring').attr('stroke-width', 0.8 / k);
+                zoomLayer.selectAll('circle.dom-ring').attr('r', 6 / k);
+                zoomLayer.selectAll('.dom-inset text').style('font-size', function() { return `${this.dataset.fs / k}px`; });
                 zoomLayer.selectAll('text.subdivision-label')
                     .style('opacity', k >= SUBDIVISION_LABEL_MIN_ZOOM ? 1 : 0)
                     .style('font-size', `${SUBDIVISION_LABEL_FONT_SIZE / k}px`)

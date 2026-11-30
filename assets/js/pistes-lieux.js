@@ -26,10 +26,12 @@ import { normalizePlace, deptCode } from './geo.js';
 import { estimateBirthYear, lastKnownAliveYear } from './inference.js';
 
 export const ROLE_LABELS = {
-    self: 'Personne', spouse: 'Conjoint(e)', child: 'Enfant', parent: 'Parent', sibling: 'Frère/sœur', inlaw: 'Beau-parent'
+    self: 'Personne', spouse: 'Conjoint(e)', child: 'Enfant', parent: 'Parent', sibling: 'Frère/sœur', inlaw: 'Beau-parent',
+    nearby: 'Commune proche (attraction)'
 };
 export const ROLE_COLORS = {
-    self: '#c0392b', spouse: '#8e44ad', child: '#2980b9', parent: '#27ae60', sibling: '#7f8c8d', inlaw: '#d35400'
+    self: '#c0392b', spouse: '#8e44ad', child: '#2980b9', parent: '#27ae60', sibling: '#7f8c8d', inlaw: '#d35400',
+    nearby: '#f1c40f'
 };
 export const EVENT_LABELS = {
     BIRT: 'naissance', BAPM: 'baptême', MARR: 'mariage', DEAT: 'décès', BURI: 'inhumation',
@@ -45,9 +47,11 @@ const TD_KIND = { DEAT: 'décès', BURI: 'décès', BIRT: 'naissances', MARR: 'm
 // Poids de base par événement cherché, puis par (rôle du proche, type d'indice). « Lieu déjà saisi »
 // (l'événement lui-même a un lieu mais pas de date) est traité à part, au poids le plus fort.
 const DEATH_W = {
-    self:    { BURI: 7, RESI: 5, CENS: 5, MARR: 3, BIRT: 2, BAPM: 1 },
+    self:    { BURI: 7, RESI: 5, CENS: 5, MARR: 4, BIRT: 2, BAPM: 1 },
     spouse:  { DEAT: 5, BURI: 4, RESI: 3, CENS: 3, BIRT: 1, BAPM: 0.5 },
-    child:   { MARR: 3, RESI: 3, CENS: 3, DEAT: 2, BIRT: 2, BURI: 1.5, BAPM: 1 },
+    // Naissance et mariage des enfants : les meilleurs indices du domicile du couple (le mariage d'une
+    // fille se fait chez ses parents, d'où un bonus plus bas), devant la commune du propre mariage.
+    child:   { MARR: 6, BIRT: 5, BAPM: 4, RESI: 4, CENS: 4, DEAT: 2, BURI: 1.5 },
     parent:  { DEAT: 2, BURI: 1.5, MARR: 1, RESI: 1, CENS: 1, BIRT: 0.5, BAPM: 0.5 },
     // Naissances de la fratrie ignorées : elles ne font que redire le domicile des parents.
     sibling: { MARR: 1, DEAT: 1, RESI: 1, CENS: 1, BURI: 0.5 }
@@ -215,6 +219,7 @@ export function collectPlaceLeads(p, map, fams, target, opts = {}) {
                 && (e.type === 'DEAT' || e.type === 'BURI')
                 && e.year != null && person.birth?.year != null && e.year - person.birth.year < 15) return;
             w *= factor;
+            if ((target === 'DEAT' || target === 'BURI') && role === 'child' && e.type === 'MARR' && person.sex === 'F') w *= 1.3;
             // Indice contemporain de l'événement cherché (à 10 ans près) : il compte davantage.
             if (win && e.year != null && e.year >= win.from - 10 && e.year <= win.to + 10) w *= 1.5;
             events.push({ ...e, role, relLabel, personId: person.id, personName: person.name, weight: w });
@@ -288,19 +293,21 @@ export function aggregateCommunes(entries, minWeight = 2) {
     const byKey = new Map();
     entries.forEach(({ person, leads, label }) => {
         leads.communes.forEach(c => {
-            if (c.weight < minWeight) return;
+            // Avec probabilités (communes proches calculées) : seuil de 5 % ; sinon poids minimal.
+            if (c.prob != null ? c.prob < 0.05 : c.weight < minWeight) return;
             if (!byKey.has(c.key)) {
                 byKey.set(c.key, { key: c.key, label: c.label, dept: c.dept, beProvince: c.beProvince, country: c.country, lat: c.lat, lon: c.lon, weight: 0, persons: [] });
             }
             const a = byKey.get(c.key);
             if (a.lat == null && c.lat != null) { a.lat = c.lat; a.lon = c.lon; }
             a.weight += c.weight;
-            a.persons.push({ person, label: label || null, target: leads.target, tdKind: leads.tdKind, weight: c.weight, decades: leads.decades, window: leads.window, reasons: c.events.slice(0, 4) });
+            a.prob = (a.prob || 0) + (c.prob || 0);
+            a.persons.push({ person, label: label || null, target: leads.target, tdKind: leads.tdKind, weight: c.weight, prob: c.prob ?? null, nearby: c.nearby || null, decades: leads.decades, window: leads.window, reasons: c.events.slice(0, 4) });
         });
     });
     return [...byKey.values()].map(a => {
         a.weight = Math.round(a.weight * 10) / 10;
-        a.persons.sort((x, y) => y.weight - x.weight);
+        a.persons.sort((x, y) => (y.prob ?? 0) - (x.prob ?? 0) || y.weight - x.weight);
         // Tables à consulter dans cette commune, par nature (décès, naissances, mariages).
         const byKind = new Map();
         a.persons.forEach(x => {
@@ -312,7 +319,8 @@ export function aggregateCommunes(entries, minWeight = 2) {
             .filter(t => t.decades.length);
         a.decades = a.tables.flatMap(t => t.decades); // compat
         return a;
-    }).sort((x, y) => y.persons.length - x.persons.length || y.weight - x.weight || x.label.localeCompare(y.label, 'fr'));
+    // Rang : somme des probabilités (≈ nombre de personnes qu'on s'attend à trouver dans la commune).
+    }).sort((x, y) => (y.prob || 0) - (x.prob || 0) || y.persons.length - x.persons.length || y.weight - x.weight || x.label.localeCompare(y.label, 'fr'));
 }
 export function formatTables(tables) {
     return tables.map(t => `${t.kind} : ${formatDecades(t.decades)}`).join(' ; ');
@@ -322,4 +330,146 @@ export function describeEvent(e) {
     const what = EVENT_LABELS[e.type] || e.type;
     const who = e.role === 'self' ? '' : ` (${e.relLabel} ${e.personName})`;
     return `${what}${e.year != null ? ' ' + e.year : ''}${who}`;
+}
+
+// --- COMMUNES PROCHES ET PROBABILITÉS ---
+// Modèle gravitaire simple (heuristique, non calibré). Chaque commune connue (« ancre » a) garde le
+// poids w(a) de ses indices et diffuse en plus β·w(a) vers les 8 communes les plus attractives situées
+// à moins de 40 km, réparti au prorata de l'attraction k(a,c) = exp(−d(a,c) / 8 km) · borne(pop(c)/pop(a) ; 0,05 ; 50)
+// (bassin d'attraction : à distance égale, la ville plus peuplée que la commune d'ancrage — hôpital,
+// hospice, enfants installés en ville — capte la plus grosse part). Score :
+//   s(c) = w(c) + Σ_a≠c β·w(a) · k(a,c) / Σ_{8 meilleures c'} k(a,c')
+// Seules les meilleures communes proches sont affichées (3 au moins, jusqu'à 8 au-dessus de 0,5 %) ; la part diffusée vers les autres, plus une
+// réserve E = max(15 % du total ; 3) pour les communes sans aucun indice, forment « ailleurs ».
+// P(c) = s(c) / (Σ w + Σ β·w diffusé + E).
+export const NEARBY_RADIUS_KM = 40;
+const DIST_SCALE_KM = 8;
+const NEARBY_BETA = { DEAT: 0.5, BURI: 0.4, TUTELLE: 0.3, MARR: 0.25, BIRT: 0.2, BAPM: 0.15 };
+const MAX_NEARBY = 8;
+const MIN_NEARBY = 3;
+const TOP_PER_ANCHOR = 8;
+const DEFAULT_POP = 2000; // population supposée d'une ancre absente de la base (hameau, arrondissement…)
+
+export function haversineKm(lat1, lon1, lat2, lon2) {
+    const R = 6371, rad = Math.PI / 180;
+    const dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(a));
+}
+// Population au recensement le plus proche de `year` (ou au plus récent si year inconnu).
+export function popAt(pop, year) {
+    if (!pop || !pop.length) return null;
+    if (year == null) return { year: pop[pop.length - 1][0], value: pop[pop.length - 1][1] };
+    let best = pop[0];
+    pop.forEach(pt => { if (Math.abs(pt[0] - year) < Math.abs(best[0] - year)) best = pt; });
+    return { year: best[0], value: best[1] };
+}
+// Année de référence pour la population : milieu de la fenêtre, plafonné à 1975.
+function refYear(win) {
+    if (!win) return null;
+    return Math.min(Math.round((win.from + win.to) / 2), 1975);
+}
+
+// candidates : communes de la base autour des ancres, [{ name, keys: ['nom normalisé|dept', …], dept,
+// deptLabel, lat, lon, pop: [[année, habitants], …] }] (cf. communes-proches.js). Mute `leads` :
+// pose .pop / .score / .prob sur les communes connues, ajoute les communes proches retenues
+// (rôle 'nearby'), trie par probabilité et pose leads.elsewhereProb.
+export function addNearbyAndProbabilities(leads, candidates, opts = {}) {
+    const beta = opts.beta ?? NEARBY_BETA[leads.target] ?? 0.3;
+    const radius = opts.radiusKm ?? NEARBY_RADIUS_KM;
+    const year = refYear(leads.window);
+    const candByKey = new Map();
+    (candidates || []).forEach(c => c.keys.forEach(k => { if (!candByKey.has(k)) candByKey.set(k, c); }));
+
+    const known = leads.communes;
+    const knownKeys = new Set(known.map(c => c.key));
+    const knownCities = known.map(c => c.key.split('|')[0]);
+    known.forEach(c => {
+        const cand = candByKey.get(c.key);
+        c.pop = cand ? popAt(cand.pop, year) : null;
+        if (c.lat == null && cand) { c.lat = cand.lat; c.lon = cand.lon; }
+    });
+    const anchors = known.filter(c => c.lat != null && c.weight > 0);
+    const kRatio = (popC, popA) => Math.min(50, Math.max(0.05, (popC ?? DEFAULT_POP) / (popA ?? DEFAULT_POP)));
+
+    // Cibles possibles : toutes les communes de la base (avec population) + les communes connues
+    // localisées absentes de la base. Une commune connue est retrouvée dans la base par sa clé.
+    const targets = new Map(); // clé -> { known?, cand?, lat, lon, popValue }
+    known.forEach(c => { if (c.lat != null) targets.set(c.key, { known: c, lat: c.lat, lon: c.lon, popValue: c.pop?.value }); });
+    (candidates || []).forEach(cand => {
+        if (!cand.pop?.length) return;
+        const k = cand.keys.find(x => knownKeys.has(x));
+        if (k) return; // déjà là comme commune connue
+        const norm = cand.keys[0].split('|')[0];
+        // « Paris » quand on connaît déjà « Paris 18e arrondissement » : déjà couvert.
+        if (knownCities.some(x => x.startsWith(norm + ' '))) return;
+        if (targets.has(cand.keys[0])) return;
+        targets.set(cand.keys[0], { cand, lat: cand.lat, lon: cand.lon, popValue: popAt(cand.pop, year)?.value });
+    });
+
+    const received = new Map(); // clé -> { s, best: { amount, from, distKm } }
+    let diffused = 0;
+    anchors.forEach(a => {
+        const share = beta * a.weight;
+        const ks = [];
+        targets.forEach((t, key) => {
+            if (key === a.key) return;
+            const d = haversineKm(a.lat, a.lon, t.lat, t.lon);
+            if (d > radius) return;
+            ks.push([key, d, Math.exp(-d / DIST_SCALE_KM) * kRatio(t.popValue, a.pop?.value)]);
+        });
+        // Seules les TOP_PER_ANCHOR communes les plus attractives se partagent la part diffusée : sinon
+        // elle se dilue entre des centaines de petites communes (40 km de rayon) et plus aucune ne ressort.
+        ks.sort((x, y) => y[2] - x[2]);
+        const top = ks.slice(0, TOP_PER_ANCHOR);
+        const sum = top.reduce((x, [, , k]) => x + k, 0);
+        if (!sum) return;
+        diffused += share;
+        top.forEach(([key, d, k]) => {
+            const amount = share * k / sum;
+            const r = received.get(key) || { s: 0, best: null };
+            r.s += amount;
+            if (!r.best || amount > r.best.amount) r.best = { amount, from: a.label, distKm: Math.round(d) };
+            received.set(key, r);
+        });
+    });
+
+    known.forEach(c => { c.score = c.weight + (received.get(c.key)?.s || 0); });
+    const nearby = [];
+    received.forEach((r, key) => {
+        const t = targets.get(key);
+        if (!t.cand) return;
+        nearby.push({
+            key, label: t.cand.name, dept: t.cand.deptLabel, beProvince: null, country: 'France',
+            lat: t.lat, lon: t.lon, weight: 0, events: [], roles: ['nearby'], mainRole: 'nearby',
+            pop: popAt(t.cand.pop, year), score: r.s, nearby: { from: r.best.from, distKm: r.best.distKm }
+        });
+    });
+    nearby.sort((a, b) => b.score - a.score);
+    const totalWeight = known.reduce((x, c) => x + c.weight, 0);
+    const total = totalWeight + diffused;
+    const elsewhereReserve = Math.max(0.15 * total, 3);
+    const denom = total + elsewhereReserve;
+    // Toujours les 3 meilleures communes proches (même diluées : banlieue dense, ancre déjà grande ville),
+    // puis jusqu'à 8 au total tant qu'elles dépassent 0,5 %.
+    const kept = nearby.slice(0, MAX_NEARBY).filter((n, i) => i < MIN_NEARBY || n.score / denom >= 0.005);
+    const all = [...known, ...kept];
+    all.forEach(c => { c.prob = c.score / denom; c.score = Math.round(c.score * 10) / 10; });
+    all.sort((a, b) => b.prob - a.prob || a.label.localeCompare(b.label, 'fr'));
+    leads.communes = all;
+    leads.elsewhereProb = Math.max(0, 1 - all.reduce((x, c) => x + c.prob, 0));
+    leads.popYear = year;
+    return leads;
+}
+
+export function formatProb(p) {
+    if (p == null) return '';
+    const pct = p * 100;
+    return pct >= 10 ? `${Math.round(pct)} %` : (pct >= 1 ? `${pct.toFixed(1).replace('.', ',')} %` : '< 1 %');
+}
+export function describeNearby(c) {
+    return c.nearby ? `à ${c.nearby.distKm} km de ${c.nearby.from}` : '';
+}
+export function formatPop(pop) {
+    return pop ? `${pop.value.toLocaleString('fr-FR')} hab. (${pop.year})` : '';
 }

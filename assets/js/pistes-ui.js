@@ -19,7 +19,11 @@
 
 import { escapeHtml, downloadCsv } from './utils.js';
 import { enrichGeoObjects } from './maps.js';
-import { describeEvent, formatDecades, formatTables, ROLE_LABELS, ROLE_COLORS, TARGET_LABELS } from './pistes-lieux.js';
+import {
+    describeEvent, formatDecades, formatTables, ROLE_LABELS, ROLE_COLORS, TARGET_LABELS,
+    addNearbyAndProbabilities, NEARBY_RADIUS_KM, formatProb, formatPop, describeNearby
+} from './pistes-lieux.js';
+import { loadCommunesAround } from './communes-proches.js';
 
 // MapLibre (~800 Ko) n'est chargé qu'à la première carte demandée.
 let mapLibrePromise = null;
@@ -53,10 +57,21 @@ const OSM_STYLE = {
 
 // Géocode d'abord tous les lieux cités (fichiers communes_geo par département), puis recalcule : le
 // regroupement par commune reprend alors les coordonnées trouvées. compute(item) -> leads.
-export async function leadsWithCoords(items, compute) {
+// Avec nearby (défaut) : ajoute les communes proches et une probabilité par commune
+// (addNearbyAndProbabilities, pistes-lieux.js), à partir des communes de la base autour des 6 lieux
+// les plus lourds de chaque recherche.
+export async function leadsWithCoords(items, compute, { nearby = true } = {}) {
     const first = items.map(compute);
     await enrichGeoObjects(first.flatMap(l => l.events.map(e => e.geo)));
-    return items.map(compute);
+    const leadsList = items.map(compute);
+    if (nearby) {
+        for (const leads of leadsList) {
+            const anchors = leads.communes.filter(c => c.lat != null).slice(0, 6);
+            const candidates = anchors.length ? await loadCommunesAround(anchors, NEARBY_RADIUS_KM) : [];
+            addNearbyAndProbabilities(leads, candidates);
+        }
+    }
+    return leadsList;
 }
 
 function deptDisplay(c) { return c.dept || c.beProvince || c.country || ''; }
@@ -75,7 +90,7 @@ export function windowText(leads) {
     return w.from === w.to ? String(w.from) : `${w.from}-${w.to}`;
 }
 
-const HINT = 'Le poids classe les communes d\'après ce que chaque indice dit du lieu de l\'événement cherché (lieu déjà saisi sans date, inhumation, dernière résidence, décès du conjoint, naissance des frères et sœurs, paroisse de l\'épouse…) ; un indice contemporain de l\'événement compte davantage. Ce n\'est pas une probabilité : jugez sur les indices. Tables décennales : 1793-1802, puis 1803-1812, 1813-1822… jusqu\'à 1963-1972.';
+const HINT = 'Probabilité : modèle heuristique, non calibré. Chaque commune connue reçoit le poids de ses indices (lieu déjà saisi sans date, inhumation, naissance et mariage des enfants, dernière résidence, mariage, décès du conjoint…, un indice contemporain de l\'événement comptant davantage) ; elle en diffuse une part aux communes voisines (en jaune) selon la distance (décroissance sur ≈ 8 km, rayon de 40 km) et leur population par rapport à elle (bassin d\'attraction : hôpital, enfants installés en ville). Une part « ailleurs » est réservée aux communes sans indice. Tables décennales : 1793-1802, puis 1803-1812, 1813-1822… jusqu\'à 1963-1972.';
 
 // Crée le panneau dans `root` (vide) et renvoie { showLeads, showAggregate, hide }.
 export function createPlacesPanel(root) {
@@ -141,6 +156,7 @@ export function createPlacesPanel(root) {
             const div = document.createElement('div');
             div.className = 'pl-pin';
             div.style.background = pt.color;
+            if (pt.nearby) div.classList.add('pl-pin-nearby');
             div.style.width = div.style.height = `${pt.size}px`;
             div.textContent = pt.text;
             div.addEventListener('mouseenter', () => highlightRow(pt.rowIdx));
@@ -177,35 +193,44 @@ export function createPlacesPanel(root) {
             if (win?.afterTD && leads.target === 'DEAT') sub += ' ; après 1970 : fichier INSEE (matchID)';
         }
         if (!leads.communes.length) sub += '<br>Aucun lieu connu pour cette personne ni ses proches.';
+        if (leads.elsewhereProb != null && leads.communes.length) sub += `<br>Autres communes (sans indice, y compris les petites communes voisines non listées) : ≈ ${formatProb(leads.elsewhereProb)}`;
         subEl.innerHTML = sub + extraSub;
-        theadEl.innerHTML = '<tr><th>#</th><th>Commune</th><th>Département / pays</th><th>Poids</th><th>Indices</th></tr>';
+        const hasProb = leads.communes.some(c => c.prob != null);
+        theadEl.innerHTML = `<tr><th>#</th><th>Commune</th><th>Département / pays</th>${hasProb ? '<th>Probabilité</th><th>Population</th>' : ''}<th>Poids indices</th><th>Indices</th></tr>`;
         tbodyEl.innerHTML = leads.communes.map((c, i) => `
-            <tr data-idx="${i}">
+            <tr data-idx="${i}"${c.nearby ? ' class="pl-nearby"' : ''}>
                 <td>${i + 1}</td>
                 <td><strong>${escapeHtml(c.label)}</strong>${c.lat == null ? ' <span class="hint" title="Commune non reconnue dans la base des communes : absente de la carte">(non localisée)</span>' : ''}</td>
                 <td>${escapeHtml(deptDisplay(c))}</td>
-                <td>${c.weight}</td>
-                <td>${c.events.map(e => `<div class="pl-ev"><span class="pl-dot" style="background:${ROLE_COLORS[e.role]}"></span>${escapeHtml(describeEvent(e))}</div>`).join('')}</td>
+                ${hasProb ? `<td class="pl-prob"><div class="pl-probbar"><span style="width:${Math.round(100 * (c.prob || 0))}%"></span></div>${formatProb(c.prob)}</td><td class="pl-td">${escapeHtml(formatPop(c.pop))}</td>` : ''}
+                <td>${c.nearby ? '—' : c.weight}</td>
+                <td>${c.nearby
+                    ? `<div class="pl-ev"><span class="pl-dot" style="background:${ROLE_COLORS.nearby}"></span><em>commune proche, ${escapeHtml(describeNearby(c))}</em></div>`
+                    : c.events.map(e => `<div class="pl-ev"><span class="pl-dot" style="background:${ROLE_COLORS[e.role]}"></span>${escapeHtml(describeEvent(e))}</div>`).join('')}</td>
             </tr>`).join('');
         const roles = [...new Set(leads.communes.flatMap(c => c.roles))];
         legendEl.innerHTML = roles.map(r => `<span><span class="pl-dot" style="background:${ROLE_COLORS[r]}"></span>${escapeHtml(ROLE_LABELS[r])}</span>`).join('')
             + '<span>— couleur : proche qui apporte le plus de poids à la commune ; numéro : rang</span>';
 
-        const maxW = Math.max(1, ...leads.communes.map(c => c.weight));
+        // Taille du point : probabilité (à défaut, poids des indices).
+        const sizeOf = c => hasProb ? (c.prob || 0) : c.weight;
+        const maxS = Math.max(1e-9, ...leads.communes.map(sizeOf));
         const points = [];
         leads.communes.forEach((c, i) => {
             if (c.lat == null) return;
+            const head = `<strong>${i + 1}. ${escapeHtml(c.label)}</strong>${c.prob != null ? ` — ${formatProb(c.prob)}` : ` (poids ${c.weight})`}${c.pop ? `<br><span style="color:#666">${escapeHtml(formatPop(c.pop))}</span>` : ''}`;
             points.push({
-                lat: c.lat, lon: c.lon, color: ROLE_COLORS[c.mainRole], text: String(i + 1), rowIdx: i,
-                size: Math.round(18 + 14 * Math.sqrt(c.weight / maxW)),
-                html: `<strong>${i + 1}. ${escapeHtml(c.label)}</strong> (poids ${c.weight})<br>${c.events.map(e => escapeHtml(describeEvent(e))).join('<br>')}`
+                lat: c.lat, lon: c.lon, color: ROLE_COLORS[c.mainRole], text: String(i + 1), rowIdx: i, nearby: !!c.nearby,
+                size: Math.round(16 + 16 * Math.sqrt(sizeOf(c) / maxS)),
+                html: `${head}<br>${c.nearby ? `<em>Commune proche, ${escapeHtml(describeNearby(c))}</em>` : c.events.map(e => escapeHtml(describeEvent(e))).join('<br>')}`
             });
         });
         csv = {
             filename: `pistes_${csvSafe(leads.target)}_${csvSafe(person.surname || person.id)}.csv`,
-            headers: ['Rang', 'Commune', 'Departement/pays', 'Latitude', 'Longitude', 'Poids', 'Indices', 'Periode', `Tables decennales${leads.tdKind ? ' des ' + leads.tdKind : ''}`],
-            rows: leads.communes.map((c, i) => [i + 1, c.label, deptDisplay(c), c.lat ?? '', c.lon ?? '', c.weight,
-                c.events.map(describeEvent).join(' ; '), windowText(leads), formatDecades(leads.decades)])
+            headers: ['Rang', 'Commune', 'Departement/pays', 'Latitude', 'Longitude', 'Probabilite', 'Population', 'Poids indices', 'Indices', 'Periode', `Tables decennales${leads.tdKind ? ' des ' + leads.tdKind : ''}`],
+            rows: leads.communes.map((c, i) => [i + 1, c.label, deptDisplay(c), c.lat ?? '', c.lon ?? '',
+                c.prob != null ? Math.round(c.prob * 1000) / 10 : '', c.pop ? `${c.pop.value} (${c.pop.year})` : '', c.nearby ? '' : c.weight,
+                c.nearby ? `commune proche, ${describeNearby(c)}` : c.events.map(describeEvent).join(' ; '), windowText(leads), formatDecades(leads.decades)])
         };
         await drawMap(points);
     }
@@ -213,34 +238,41 @@ export function createPlacesPanel(root) {
     // Vue agrégée : agg = aggregateCommunes(...). Chaque recherche peut porter un `label` (ex. « Décès »).
     async function showAggregate({ title, agg, filename = 'communes_a_consulter.csv' }) {
         open(title);
-        subEl.textContent = `${agg.length} commune(s), classées par nombre de recherches à y faire. Une commune n'est retenue pour une recherche que si son poids y atteint 2 (une simple naissance d'un frère ne suffit pas).`;
-        theadEl.innerHTML = '<tr><th>#</th><th>Commune</th><th>Département / pays</th><th>Recherches</th><th>À chercher (poids · période · indices)</th><th>Tables décennales</th></tr>';
+        const hasProb = agg.some(a => a.prob);
+        subEl.textContent = hasProb
+            ? `${agg.length} commune(s), classées par nombre de personnes qu'on s'attend à y trouver (somme des probabilités). Une commune n'est retenue pour une recherche que si sa probabilité y atteint 5 %.`
+            : `${agg.length} commune(s), classées par nombre de recherches à y faire. Une commune n'est retenue pour une recherche que si son poids y atteint 2.`;
+        theadEl.innerHTML = `<tr><th>#</th><th>Commune</th><th>Département / pays</th><th>Recherches</th>${hasProb ? '<th title="Somme des probabilités : nombre de personnes qu\'on s\'attend à trouver dans la commune">Attendues</th>' : ''}<th>À chercher (${hasProb ? 'probabilité' : 'poids'} · période · indices)</th><th>Tables décennales</th></tr>`;
         tbodyEl.innerHTML = agg.map((a, i) => `
             <tr data-idx="${i}">
                 <td>${i + 1}</td>
                 <td><strong>${escapeHtml(a.label)}</strong>${a.lat == null ? ' <span class="hint">(non localisée)</span>' : ''}</td>
                 <td>${escapeHtml(deptDisplay(a))}</td>
                 <td>${a.persons.length}</td>
-                <td>${a.persons.map(x => `<div class="pl-ev">${x.label ? `<em>${escapeHtml(x.label)}</em> · ` : ''}<strong>${escapeHtml(x.person.name)}</strong> · ${x.weight}${x.window ? ` · ${x.window.from === x.window.to ? x.window.from : x.window.from + '-' + x.window.to}` : ''} <span class="hint">(${escapeHtml(x.reasons.map(describeEvent).join(', '))})</span></div>`).join('')}</td>
+                ${hasProb ? `<td>${(a.prob || 0).toFixed(1).replace('.', ',')}</td>` : ''}
+                <td>${a.persons.map(x => `<div class="pl-ev">${x.label ? `<em>${escapeHtml(x.label)}</em> · ` : ''}<strong>${escapeHtml(x.person.name)}</strong> · ${x.prob != null ? formatProb(x.prob) : x.weight}${x.window ? ` · ${x.window.from === x.window.to ? x.window.from : x.window.from + '-' + x.window.to}` : ''} <span class="hint">(${escapeHtml(x.nearby ? 'commune proche, ' + describeNearby(x) : x.reasons.map(describeEvent).join(', '))})</span></div>`).join('')}</td>
                 <td class="pl-td">${escapeHtml(formatTables(a.tables) || '—')}</td>
             </tr>`).join('');
         legendEl.innerHTML = '<span>Taille du point : nombre de recherches à faire dans la commune ; numéro : rang</span>';
-        const maxN = Math.max(1, ...agg.map(a => a.persons.length));
+        const aSize = a => hasProb ? (a.prob || 0) : a.persons.length;
+        const maxN = Math.max(1e-9, ...agg.map(aSize));
         const points = [];
         agg.forEach((a, i) => {
             if (a.lat == null) return;
             points.push({
                 lat: a.lat, lon: a.lon, color: '#c0392b', text: String(i + 1), rowIdx: i,
-                size: Math.round(18 + 16 * Math.sqrt(a.persons.length / maxN)),
+                size: Math.round(18 + 16 * Math.sqrt(aSize(a) / maxN)),
                 html: `<strong>${i + 1}. ${escapeHtml(a.label)}</strong> — ${a.persons.length} recherche(s)<br>${a.persons.slice(0, 12).map(x => escapeHtml((x.label ? x.label + ' · ' : '') + x.person.name)).join('<br>')}${a.persons.length > 12 ? '<br>…' : ''}${a.tables.length ? `<br><em>${escapeHtml(formatTables(a.tables))}</em>` : ''}`
             });
         });
         csv = {
             filename,
-            headers: ['Rang', 'Commune', 'Departement/pays', 'Nb recherches', 'Recherche', 'ID', 'Nom', 'Prenom', 'Poids', 'Periode de', 'a', 'Tables decennales', 'Indices'],
-            rows: agg.flatMap((a, i) => a.persons.map(x => [i + 1, a.label, deptDisplay(a), a.persons.length,
-                x.label || TARGET_LABELS[x.target] || '', x.person.id, x.person.surname || '', x.person.given || '', x.weight,
-                x.window?.from ?? '', x.window?.to ?? '', x.tdKind ? `${x.tdKind} : ${formatDecades(x.decades)}` : '', x.reasons.map(describeEvent).join(' ; ')]))
+            headers: ['Rang', 'Commune', 'Departement/pays', 'Nb recherches', 'Personnes attendues', 'Recherche', 'ID', 'Nom', 'Prenom', 'Probabilite', 'Poids', 'Periode de', 'a', 'Tables decennales', 'Indices'],
+            rows: agg.flatMap((a, i) => a.persons.map(x => [i + 1, a.label, deptDisplay(a), a.persons.length, a.prob ? Math.round(a.prob * 10) / 10 : '',
+                x.label || TARGET_LABELS[x.target] || '', x.person.id, x.person.surname || '', x.person.given || '',
+                x.prob != null ? Math.round(x.prob * 1000) / 10 : '', x.nearby ? '' : x.weight,
+                x.window?.from ?? '', x.window?.to ?? '', x.tdKind ? `${x.tdKind} : ${formatDecades(x.decades)}` : '',
+                x.nearby ? `commune proche, ${describeNearby(x)}` : x.reasons.map(describeEvent).join(' ; ')]))
         };
         await drawMap(points);
     }

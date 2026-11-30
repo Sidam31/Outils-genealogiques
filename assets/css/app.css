@@ -544,3 +544,9 @@ text.gen-6, text.gen-7, text.gen-8 { font-size: 6px; }
 .pl-tbody tr[data-idx] { cursor: pointer; }
 .pl-tbody tr.pl-row-active { background: #fff6d6; }
 .pl-panel .maplibregl-popup-content { font-size: 0.8rem; max-width: 320px; }
+.pl-pin-nearby { color: #333; border-style: dashed; border-color: #8a6d00; }
+.pl-tbody tr.pl-nearby { background: #fffbea; }
+.pl-tbody tr.pl-nearby.pl-row-active { background: #fff6d6; }
+.pl-prob { white-space: nowrap; font-weight: bold; font-size: 0.85rem; }
+.pl-probbar { width: 60px; height: 6px; background: #eee; border-radius: 3px; overflow: hidden; margin-bottom: 2px; }
+.pl-probbar span { display: block; height: 100%; background: var(--accent); }
