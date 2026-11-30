@@ -79,16 +79,22 @@ export function renderHeader(activePage) {
     mainNav.addEventListener('click', e => { if(e.target.closest('a')) closeNav(); });
     document.addEventListener('click', e => { if(!header.contains(e.target)) closeNav(); });
 
-    const fitHeader = () => {
-        header.classList.remove('compact');
-        closeNav();
+    // Repli par étapes tant que l'en-tête ne tient pas sur une ligne : d'abord les onglets dans le
+    // burger, puis "Changer de fichier", et en dernier les crédits (voir app.css, header.compact).
+    const fits = () => {
         const kids = Array.from(header.children).filter(el => el.offsetParent !== null);
         // Comparaison des centres verticaux (align-items:center décale les tops d'éléments de
         // hauteurs différentes même sur une seule ligne) : un vrai retour à la ligne décale d'une
         // hauteur de ligne entière.
         const mid = el => el.offsetTop + el.offsetHeight / 2;
         const m0 = mid(kids[0]);
-        if(kids.some(el => Math.abs(mid(el) - m0) > 12) || header.scrollWidth > header.clientWidth) header.classList.add('compact');
+        return !kids.some(el => Math.abs(mid(el) - m0) > 12) && header.scrollWidth <= header.clientWidth;
+    };
+    const STAGES = ['compact', 'hide-change', 'hide-credit'];
+    const fitHeader = () => {
+        header.classList.remove(...STAGES);
+        closeNav();
+        for(const cls of STAGES) { if(fits()) break; header.classList.add(cls); }
         document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
     };
     fitHeader();

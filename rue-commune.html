@@ -174,6 +174,25 @@
   #appHeader .app-credit { font-size: 0.78rem; color: #999; }
   #appHeader .app-credit a { color: #999; text-decoration: none; }
   #appHeader .app-credit a:hover { color: #2c3e50; text-decoration: underline; }
+  /* Cette page ne charge pas assets/css/app.css : reprise des règles de l'en-tête commun (burger,
+     repli par étapes, panneau latéral) — à garder alignées avec la section MENU BURGER d'app.css. */
+  #appHeader { position: relative; z-index: 30; margin: calc(-1 * clamp(1.2rem,4vw,3rem)) -1.2rem 1.4rem; }
+  #appHeader h1 { white-space: nowrap; }
+  #appHeader nav.tabs a.tab-btn { white-space: nowrap; }
+  #appHeader .app-credit a { display: inline-flex; align-items: center; gap: 4px; }
+  #appHeader .app-credit .cdg-logo { width: 14px; height: 14px; }
+  #appHeader button { font-family: inherit; min-height: 34px; padding: 5px 10px; border: 1px solid #dcdfe4; border-radius: 6px; background: #fff; color: #2c3e50; font-weight: 600; cursor: pointer; }
+  .side-toggle.hidden, .side-panel, .nav-burger, .nav-extra { display: none; }
+  #appHeader.compact .nav-burger { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 34px; padding: 0; font-size: 1.1rem; line-height: 1; order: 10; }
+  #appHeader.compact nav.tabs { display: none; position: absolute; top: 100%; right: 10px; min-width: 240px; z-index: 50; flex-direction: column; gap: 4px; background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 8px; margin-top: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+  #appHeader.compact nav.tabs.open { display: flex; }
+  #appHeader.compact nav.tabs a.tab-btn { width: 100%; }
+  #appHeader.compact.hide-change .nav-extra, #appHeader.compact.hide-credit .nav-extra { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #eee; margin-top: 4px; padding-top: 8px; }
+  #appHeader.compact .nav-extra > .tab-btn, #appHeader.compact .nav-extra > .app-credit { display: none; }
+  #appHeader.compact.hide-change .nav-extra > .tab-btn { display: inline-flex; }
+  #appHeader.compact.hide-credit .nav-extra > .app-credit { display: block; }
+  #appHeader.hide-change #changeFileCtrl, #appHeader.hide-credit .app-credit.header-extra { display: none; }
+  #appHeader .ctrl > .tab-btn { text-decoration: none; display: inline-flex; align-items: center; padding: 7px 14px; border: 1px solid #dcdfe4; border-radius: 6px; background: #fff; font-weight: 600; font-size: 0.85rem; color: #555; }
 </style>
 </head>
 <body>

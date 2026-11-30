@@ -77,8 +77,15 @@ header.compact nav.tabs {
 }
 header.compact nav.tabs.open { display: flex; }
 header.compact nav.tabs a.tab-btn { width: 100%; box-sizing: border-box; }
-header.compact .nav-extra { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #eee; margin-top: 4px; padding-top: 8px; }
-header.compact .header-extra { display: none; }
+/* Repli par étapes (nav.js > fitHeader) : compact = onglets dans le burger ; hide-change = le
+   bouton "Changer de fichier" passe aussi dans le menu ; hide-credit = les crédits aussi. Le menu
+   ne montre que ce qui n'est plus visible dans l'en-tête. */
+header.compact .nav-burger { order: 10; }
+header.compact.hide-change .nav-extra, header.compact.hide-credit .nav-extra { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #eee; margin-top: 4px; padding-top: 8px; }
+header.compact .nav-extra > .tab-btn, header.compact .nav-extra > .app-credit { display: none; }
+header.compact.hide-change .nav-extra > .tab-btn { display: inline-flex; }
+header.compact.hide-credit .nav-extra > .app-credit { display: block; }
+header.hide-change #changeFileCtrl, header.hide-credit .app-credit.header-extra { display: none; }
 
 .side-toggle:not(.hidden) { display: inline-flex; align-items: center; gap: 4px; }
 .side-panel {
