@@ -391,10 +391,12 @@ function init(DB) {
     'Les anciens noms (révolutionnaires, Empire, Restauration) issus de la table des changements de noms de Lazare renvoient vers le nom de 1844. ' +
     'Une poignée de voies supprimées avant 1844 figurent à part, marquées « supprimée », avec leur date et leur devenir. ' +
     'Une couche complémentaire issue de Wikipédia relie les voies à leur nom actuel (« devenu ») et ajoute des voies postérieures à 1844 ou des communes annexées en 1860, marquées « hors 1844 ». ' +
+    'Les adresses du cadastre Vasserot (1810-1836) précisent la position des voies, le quartier de chaque plage de numéros (côté pair et côté impair) et ajoutent quelques voies absentes des autres sources. ' +
     'Chaque entrée indique de quelle(s) source(s) elle provient.' +
     '<div class="sources"><p class="sources-h">Sources</p><ul>' +
     '<li><span class="s-tag">Lazare 1844</span> Félix &amp; Louis Lazare, <em>Dictionnaire administratif et historique des rues de Paris et de ses monuments</em> (1844) — noms, quartiers, changements de noms, voies supprimées. <a href="https://fr.wikisource.org/wiki/Dictionnaire_administratif_et_historique_des_rues_de_Paris_et_de_ses_monuments" target="_blank" rel="noopener">Wikisource</a></li>' +
     '<li><span class="s-tag">Perrot 1834</span> A.-M. Perrot, <em>Petit Atlas pittoresque des quarante-huit quartiers de la ville de Paris</em> (1834) — arrondissement et quartier. <a href="https://commons.wikimedia.org/wiki/File:Petit_atlas_pittoresque_-_56._Composite_text_-_Rue_de_Paris_-_David_Rumsey.jpg" target="_blank" rel="noopener">Wikimedia Commons / David Rumsey</a></li>' +
+    '<li><span class="s-tag">Vasserot 1810-1836</span> A.-L. Bethe / ALPAGE, <em>Vasserot Addresses (1810-1836)</em> — numéros de rue relevés sur le cadastre par îlots de Philibert Vasserot : position des voies, quartier par plage de numéros, voies absentes de Lazare et Perrot. <a href="https://purl.stanford.edu/pn650tp5621" target="_blank" rel="noopener">Stanford Digital Repository</a>, licence <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a> ; les données qui en sont tirées (fichier <a href="assets/data/rues-paris-lazare-1844.json">rues-paris-lazare-1844.json</a>, champs geoSource « vasserot », numeros_vasserot, vasserot) sont redistribuées sous la même licence.</li>' +
     '<li><span class="s-tag">Wikipédia</span> <em>Liste des anciens noms de voies de Paris</em> — noms actuels (« devenu ») et voies postérieures à 1844. <a href="https://fr.wikipedia.org/wiki/Liste_des_anciens_noms_de_voies_de_Paris" target="_blank" rel="noopener">fr.wikipedia.org</a></li>' +
     '<li><span class="s-tag">Ville de Paris</span> <em>Dénominations des emprises des voies actuelles</em> — voie actuelle correspondante (statut, arrêté de dénomination, historique) et position. <a href="https://opendata.paris.fr/explore/dataset/denominations-emprises-voies-actuelles/information/" target="_blank" rel="noopener">Open Data Paris</a></li>' +
     '<li><span class="s-tag">Consultation</span> Apur — <em>Cassini / Grand Paris</em>, visualisation cartographique de l’évolution des voies. <a href="https://www.apur.org/dataviz/cassini-grand-paris/" target="_blank" rel="noopener">apur.org</a></li>' +
@@ -464,7 +466,7 @@ function init(DB) {
 
   // Arrondissement ACTUEL (20 arrondissements depuis 1860) : distinct de s.arr, qui est l'ancien
   // (12 arrondissements, Lazare/Perrot). Champ arr_actuel, calculé par scripts_py/enrich_arr_actuels.py
-  // (arr_actuel_source : voie | nom | devenu | position — cette dernière est approximative).
+  // (arr_actuel_source : voie | nom | devenu | position | vasserot — position : approximatif ; vasserot : d'après les adresses du cadastre 1810-1836).
   function arrsActuels(s){
     if(s._arrNow) return s._arrNow;
     return s._arrNow = s.arr_actuel || [];
@@ -547,7 +549,8 @@ function init(DB) {
     }
     const now = arrsActuels(item);
     const nowHtml = now.length ? `auj. ${now.map(a=>a+'ᵉ').join(' / ')} arr.${item.arr_actuel_source==='position'?' (d’après la position)':''}` : '';
-    const numHtml = numerosParQuartier(item);
+    const numVassHtml = numerosVasserot(item);
+    const numHtml = numVassHtml ? '' : numerosParQuartier(item);
     const src = (item.sources||[]).join(' · ');
     // ancien_noms : string[] (anciennes voies supprimées, pas encore datées) ou
     // {nom, annee, periode, confidence}[] (cf. scripts/enrich-ancien-noms-dates.mjs et
@@ -584,6 +587,7 @@ function init(DB) {
       ${item.supprimee&&item.note?`<p class="gone-note">${esc(item.note)}</p>`:''}
       ${anc.length?`<p class="anc"><span class="anc-label">anc.</span> ${ancHtml}</p>`:''}
       ${vars.length?`<p class="variants">${varsHtml}</p>`:''}
+      ${numVassHtml?`<p class="numeros" title="${esc(NUM_VASS_TITLE)}"><span class="anc-label">n°</span> ${numVassHtml}</p>`:''}
       ${numHtml?`<p class="numeros" title="${esc(NUM_TITLE)}"><span class="anc-label">n°</span> ${numHtml}</p>`:''}
       ${geoParts.length?`<p class="geo">${geoParts.join(' · ')}</p>`:''}
       <p class="src">${esc(src)}</p>
@@ -593,6 +597,19 @@ function init(DB) {
   // Zones de numéros de bâtiment → quartier (champ repartition_numeros, déduit des adresses des
   // décès à la Pitié 1809-1825). p = probabilité lissée que le quartier soit le bon dans la zone.
   const NUM_TITLE = "Déduit des adresses de décès à la Pitié (1809-1825) ; p = probabilité estimée, frontières approximatives";
+  // Numéros relevés sur le cadastre Vasserot (1810-1836, ALPAGE, ODbL) : quartier de chaque plage,
+  // côté pair et côté impair séparément (la limite de quartier suit souvent l'axe de la rue).
+  const NUM_VASS_TITLE = "Relevé sur le cadastre Vasserot (1810-1836), A.-L. Bethe / ALPAGE, licence ODbL : quartier de chaque plage de numéros, par côté de la rue";
+  function numerosVasserot(item){
+    const z = item.numeros_vasserot;
+    if(!z || !z.length) return '';
+    const plage = x => x.de===x.a ? `${x.de}` : `${x.de}–${x.a}`;
+    return ['pair','impair'].map(cote => {
+      const zc = z.filter(x => x.cote===cote);
+      if(!zc.length) return '';
+      return `<span class="anc-year">${cote}s</span> ` + zc.map(x => `${plage(x)} : ${esc(x.quartier)}`).join(', ');
+    }).filter(Boolean).join(' · ');
+  }
   function numerosParQuartier(item){
     const z = item.repartition_numeros && item.repartition_numeros.zones;
     if(!z || !z.length) return '';
@@ -692,7 +709,7 @@ function init(DB) {
         source: 'streets',
         paint: {
           'circle-radius': ['match', ['get','geoSource'], 'quartier', 5, 6],
-          'circle-color': ['match', ['get','geoSource'], 'wikidata','#3b82f6', 'wikipedia','#3b82f6', 'osm','#95a5a6', 'quartier','#e67e22', '#999999'],
+          'circle-color': ['match', ['get','geoSource'], 'wikidata','#3b82f6', 'wikipedia','#3b82f6', 'vasserot','#16a34a', 'osm','#95a5a6', 'quartier','#e67e22', '#999999'],
           'circle-opacity': ['match', ['get','geoSource'], 'quartier', 0.55, 1],
           'circle-stroke-color': '#fff',
           'circle-stroke-width': 1.5
@@ -704,7 +721,8 @@ function init(DB) {
         const p = e.features[0].properties;
         const precisionNote = p.geoSource==='quartier'
           ? `<br><em>position approximative — centre du quartier ${esc(p.geoQuartier||'')}</em>`
-          : (p.geoSource==='osm' ? `<br><em>position approximative (OpenStreetMap)</em>` : '');
+          : (p.geoSource==='osm' ? `<br><em>position approximative (OpenStreetMap)</em>`
+          : (p.geoSource==='vasserot' ? `<br><em>adresse relevée sur le cadastre Vasserot (1810-1836)</em>` : ''));
         popup = new maplibregl.Popup({ closeButton:false, closeOnClick:false, maxWidth:'260px' })
           .setLngLat(e.features[0].geometry.coordinates)
           .setHTML(`<strong>${esc(p.name)}</strong>${esc(p.meta||'')}${precisionNote}${p.numeros?`<br><small>n° ${p.numeros}</small>`:''}${p.wikipedia?`<br><a href="${p.wikipedia}" target="_blank" rel="noopener">Wikipédia ↗</a>`:''}`)
@@ -730,7 +748,7 @@ function init(DB) {
         wikipedia: s.wikipedia || null,
         geoSource: s.geoSource || null,
         geoQuartier: s.geoQuartier || null,
-        numeros: numerosParQuartier(s) || null
+        numeros: numerosVasserot(s) || numerosParQuartier(s) || null
       }
     }));
     mapInstance.getSource('streets').setData({ type:'FeatureCollection', features });
@@ -741,7 +759,7 @@ function init(DB) {
     if(mapInstance) renderMapMarkers();
     mapNoteEl.textContent = items.length
       ? (mapDataCache.length
-          ? `${mapDataCache.length} voie(s) localisée(s) sur ${items.length} affichée(s). Bleu = article Wikipédia disponible · gris = position approximative (OpenStreetMap) · orange = centre du quartier seulement (voie non localisée précisément).`
+          ? `${mapDataCache.length} voie(s) localisée(s) sur ${items.length} affichée(s). Bleu = article Wikipédia disponible · vert = adresse du cadastre Vasserot 1810-1836 · gris = position approximative (OpenStreetMap) · orange = centre du quartier seulement (voie non localisée précisément).`
           : `Aucune des ${items.length} voie(s) affichée(s) n'a de coordonnées connues.`)
       : '';
   }

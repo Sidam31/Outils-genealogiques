@@ -145,7 +145,7 @@ Les styles sont tous dans `assets/css/app.css`. Les images et logos sont dans `a
 | `successions_{dept}.json`, `successions_{dept}_bureaux.json` | Registres des successions et bureaux de l'Enregistrement, avec liens vers les portails d'archives |
 | `contrats_mariage_{dept}.json` | Tables des contrats de mariage |
 | `tables_deces_75.json` | Tables décennales et tables de décès de Paris (Archives de Paris) |
-| `rues-paris-lazare-1844.json` | Voies de Paris d'après Lazare (1844) : anciens noms, quartiers, géocodage Wikidata/OSM |
+| `rues-paris-lazare-1844.json` | Voies de Paris d'après Lazare (1844) : anciens noms, quartiers, géocodage Wikidata/OSM, adresses du cadastre Vasserot (1810-1836) |
 | `toulouse-recensement.json` | Rues des recensements de Toulouse, 1872–1936 (AD Haute-Garonne, 1F49–1F97) |
 | `adn_scm_v4.json` | Shared cM Project v4 : moyenne, plage à 99 % et histogramme par lien de parenté |
 
@@ -320,6 +320,7 @@ Cela évite notamment le contour du Groenland, publié sous CC BY-SA 3.0.
 | | Wikipédia, « Liste des anciens noms de voies de Paris » | CC BY-SA 4.0 |
 | | Ville de Paris, « Dénominations des emprises des voies actuelles » (Open Data Paris) | ODbL |
 | | Géocodage [Wikidata](https://www.wikidata.org) / [OpenStreetMap](https://www.openstreetmap.org/copyright) (Nominatim) | CC0 / ODbL |
+| | A.-L. Bethe / ALPAGE, [*Vasserot Addresses (1810-1836)*](https://purl.stanford.edu/pn650tp5621) : positions, quartier par plage de numéros, voies ajoutées (`scripts_py/enrich_vasserot.py`) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
 | Notaires (`notaires/`) | [FranceGenWeb](https://www.francegenweb.eu/notaires/) | conditions de FranceGenWeb |
 | Successions, contrats de mariage, tables de décès de Paris, recensements de Toulouse | Inventaires en ligne des Archives départementales et des Archives de Paris (cotes et liens) | conditions de réutilisation de chaque service d'archives |
 
