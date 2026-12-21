@@ -571,6 +571,12 @@ export const SUCCESSION_DEPTS = {
         // facette RECH_TYPE, config '92_declarations' du scraper) : 3564 registres numérisés, liens
         // ark pérennes. Proposés en plus des tables, pour le même bureau (voir pickDeclarations).
         declarationsUrl: './assets/data/successions_92_declarations.json',
+        // Rattachement officiel commune -> bureau PAR PÉRIODE (transcription du "Tableau de
+        // rattachement des communes aux bureaux de l'Enregistrement" des AD92, màj 6/10/2016,
+        // https://archives.hauts-de-seine.fr/data/enregistrement_tableau_de_rattachement_des_communes_modif.pdf) :
+        // prime sur la correspondance par nom et sur le repli géographique (Clichy avant 1905 ->
+        // Neuilly, Asnières avant 1905 -> Courbevoie, Rueil avant 1914 -> Marly, Yvelines...).
+        communesUrl: './assets/data/successions_92_communes.json',
         catalogUrl: 'https://archives.hauts-de-seine.fr/archive/recherche/enregistrements/n:96',
     },
     '86': {
@@ -1389,7 +1395,8 @@ function loadFacetIndex(config) {
         fetchJson(config.registersUrl),
         config.bureauxUrl ? fetchJson(config.bureauxUrl).catch(() => ({})) : Promise.resolve({}),
         config.declarationsUrl ? fetchJson(config.declarationsUrl).catch(() => []) : Promise.resolve(null),
-    ]).then(([registers, bureaux, declarations]) => {
+        config.communesUrl ? fetchJson(config.communesUrl).catch(() => ({})) : Promise.resolve(null),
+    ]).then(([registers, bureaux, declarations, communes]) => {
         const indexByPlace = list => {
             const index = new Map();
             list.forEach(r => {
@@ -1408,7 +1415,8 @@ function loadFacetIndex(config) {
         Object.entries(bureaux).forEach(([communeNorm, entry]) => {
             bureauIndex.set(normalizePlace(communeNorm), entry);
         });
-        return { registerIndex, bureauIndex, declarationIndex };
+        const communeHistory = communes ? new Map(Object.entries(communes).map(([c, h]) => [normalizePlace(c), h])) : null;
+        return { registerIndex, bureauIndex, declarationIndex, communeHistory };
     });
 }
 
@@ -1554,6 +1562,30 @@ function lyonWideRegisters(idx) {
 }
 function resolveFacet(idx, geo, year, person) {
     const candidates = cityCandidates(geo);
+    // Rattachement officiel par période (config.communesUrl, Hauts-de-Seine) : quand la commune y
+    // figure pour cette année, c'est LE bon bureau - même si la commune a elle-même un bureau à
+    // son nom, qui n'existait pas encore à cette date (Clichy 1850 -> Neuilly-sur-Seine).
+    if (idx.communeHistory) {
+        for (const candidate of candidates) {
+            const history = idx.communeHistory.get(normalizePlace(candidate));
+            const h = history && history.find(e => year >= e.yearStart && year <= e.yearEnd);
+            if (!h) continue;
+            const parentNote = candidate !== geo.city ? ` (via le lieu parent "${candidate}")` : '';
+            const recs = idx.registerIndex.get(normalizePlace(h.bureau));
+            if (recs && recs.length) {
+                const picked = pickRegisters(filterByLetter(recs, person.surname), year);
+                return {
+                    matchType: 'exact', registers: picked.registers, yearGap: picked.yearGap, bureauInfo: null,
+                    contextLabel: normalizePlace(h.bureau) === normalizePlace(candidate) && !parentNote ? null
+                        : `En ${year}, ${candidate} relevait du bureau d'enregistrement : ${h.bureau} (tableau de rattachement des AD)${parentNote}`,
+                };
+            }
+            return {
+                matchType: 'none', registers: [], yearGap: 0, bureauInfo: null,
+                contextLabel: `En ${year}, ${candidate} relevait du bureau d'enregistrement : ${h.bureau} — registres absents de cette série${parentNote}`,
+            };
+        }
+    }
     for (const candidate of candidates) {
         const exact = idx.registerIndex.get(normalizePlace(candidate));
         if (exact && exact.length) {

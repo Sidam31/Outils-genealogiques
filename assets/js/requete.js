@@ -295,7 +295,8 @@ async function querySuccession(q) {
     const [lead] = computeSuccessionLeads([p], indexes, {});
     if (lead) {
         out.piste = leadOut(lead);
-        if (lead.matchType === 'none') out.avertissements.push(`Commune « ${geo.city} » non reconnue dans ce département : vérifier l'orthographe ou donner la commune de rattachement ; repli_url ouvre la série.`);
+        if (lead.matchType === 'none' && lead.contextLabel) out.avertissements.push(`${lead.contextLabel} ; repli_url ouvre la série.`);
+        else if (lead.matchType === 'none') out.avertissements.push(`Commune « ${geo.city} » non reconnue dans ce département : vérifier l'orthographe ou donner la commune de rattachement ; repli_url ouvre la série.`);
         if (lead.matchType === 'bureau') out.avertissements.push('Bureau déduit par proximité géographique : approximatif.');
         if (lead.yearGap > 0) out.avertissements.push(`Aucun registre ne couvre ${year} pour ce lieu : registre le plus proche (écart ${lead.yearGap} an(s)).`);
     }

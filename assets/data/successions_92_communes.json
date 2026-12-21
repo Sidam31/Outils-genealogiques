@@ -1,0 +1,444 @@
+{
+  "Antony": [
+    {
+      "bureau": "Sceaux",
+      "yearStart": 1791,
+      "yearEnd": 1807
+    },
+    {
+      "bureau": "Sceaux",
+      "yearStart": 1808,
+      "yearEnd": 9999
+    }
+  ],
+  "Asnières-sur-Seine": [
+    {
+      "bureau": "Courbevoie",
+      "yearStart": 1791,
+      "yearEnd": 1904
+    },
+    {
+      "bureau": "Asnières-sur-Seine",
+      "yearStart": 1905,
+      "yearEnd": 9999
+    }
+  ],
+  "Bagneux": [
+    {
+      "bureau": "Sceaux",
+      "yearStart": 1791,
+      "yearEnd": 1807
+    },
+    {
+      "bureau": "Sceaux",
+      "yearStart": 1807,
+      "yearEnd": 1904
+    },
+    {
+      "bureau": "Montrouge",
+      "yearStart": 1905,
+      "yearEnd": 9999
+    }
+  ],
+  "Bois-Colombes": [
+    {
+      "bureau": "Colombes",
+      "yearStart": 1896,
+      "yearEnd": 9999
+    }
+  ],
+  "Boulogne-Billancourt": [
+    {
+      "bureau": "Neuilly-sur-Seine",
+      "yearStart": 1791,
+      "yearEnd": 1904
+    },
+    {
+      "bureau": "Boulogne-Billancourt",
+      "yearStart": 1905,
+      "yearEnd": 9999
+    }
+  ],
+  "Bourg-la-Reine": [
+    {
+      "bureau": "Sceaux",
+      "yearStart": 1791,
+      "yearEnd": 1807
+    },
+    {
+      "bureau": "Sceaux",
+      "yearStart": 1808,
+      "yearEnd": 9999
+    }
+  ],
+  "Châtenay-Malabry": [
+    {
+      "bureau": "Sceaux",
+      "yearStart": 1791,
+      "yearEnd": 1807
+    },
+    {
+      "bureau": "Sceaux",
+      "yearStart": 1808,
+      "yearEnd": 9999
+    }
+  ],
+  "Châtillon": [
+    {
+      "bureau": "Sceaux",
+      "yearStart": 1791,
+      "yearEnd": 1807
+    },
+    {
+      "bureau": "Sceaux",
+      "yearStart": 1808,
+      "yearEnd": 1904
+    },
+    {
+      "bureau": "Vanves",
+      "yearStart": 1905,
+      "yearEnd": 9999
+    }
+  ],
+  "Chaville": [
+    {
+      "bureau": "Sèvres",
+      "yearStart": 1791,
+      "yearEnd": 9999
+    }
+  ],
+  "Clamart": [
+    {
+      "bureau": "Sceaux",
+      "yearStart": 1791,
+      "yearEnd": 1807
+    },
+    {
+      "bureau": "Sceaux",
+      "yearStart": 1808,
+      "yearEnd": 1904
+    },
+    {
+      "bureau": "Vanves",
+      "yearStart": 1905,
+      "yearEnd": 1969
+    },
+    {
+      "bureau": "Issy-les-Moulineaux",
+      "yearStart": 1970,
+      "yearEnd": 9999
+    }
+  ],
+  "Clichy": [
+    {
+      "bureau": "Neuilly-sur-Seine",
+      "yearStart": 1791,
+      "yearEnd": 1904
+    },
+    {
+      "bureau": "Clichy",
+      "yearStart": 1905,
+      "yearEnd": 9999
+    }
+  ],
+  "Colombes": [
+    {
+      "bureau": "Neuilly-sur-Seine",
+      "yearStart": 1791,
+      "yearEnd": 1801
+    },
+    {
+      "bureau": "Colombes",
+      "yearStart": 1802,
+      "yearEnd": 9999
+    }
+  ],
+  "Courbevoie": [
+    {
+      "bureau": "Neuilly-sur-Seine",
+      "yearStart": 1791,
+      "yearEnd": 1801
+    },
+    {
+      "bureau": "Nanterre",
+      "yearStart": 1802,
+      "yearEnd": 1829
+    },
+    {
+      "bureau": "Courbevoie",
+      "yearStart": 1830,
+      "yearEnd": 9999
+    }
+  ],
+  "Fontenay-aux-Roses": [
+    {
+      "bureau": "Sceaux",
+      "yearStart": 1791,
+      "yearEnd": 1807
+    },
+    {
+      "bureau": "Sceaux",
+      "yearStart": 1808,
+      "yearEnd": 9999
+    }
+  ],
+  "Garches": [
+    {
+      "bureau": "Sèvres",
+      "yearStart": 1791,
+      "yearEnd": 9999
+    }
+  ],
+  "La Garenne-Colombes": [
+    {
+      "bureau": "Colombes",
+      "yearStart": 1910,
+      "yearEnd": 9999
+    }
+  ],
+  "Gennevilliers": [
+    {
+      "bureau": "Asnières-sur-Seine",
+      "yearStart": 1791,
+      "yearEnd": 1973
+    },
+    {
+      "bureau": "Clichy",
+      "yearStart": 1974,
+      "yearEnd": 1977
+    },
+    {
+      "bureau": "Gennevilliers",
+      "yearStart": 1978,
+      "yearEnd": 1994
+    },
+    {
+      "bureau": "Clichy",
+      "yearStart": 1995,
+      "yearEnd": 2005
+    },
+    {
+      "bureau": "Levallois-Perret",
+      "yearStart": 2006,
+      "yearEnd": 9999
+    }
+  ],
+  "Issy-les-Moulineaux": [
+    {
+      "bureau": "Sceaux",
+      "yearStart": 1791,
+      "yearEnd": 1807
+    },
+    {
+      "bureau": "Sceaux",
+      "yearStart": 1808,
+      "yearEnd": 1904
+    },
+    {
+      "bureau": "Vanves",
+      "yearStart": 1905,
+      "yearEnd": 1969
+    },
+    {
+      "bureau": "Issy-les-Moulineaux",
+      "yearStart": 1970,
+      "yearEnd": 9999
+    }
+  ],
+  "Levallois-Perret": [
+    {
+      "bureau": "Neuilly-sur-Seine",
+      "yearStart": 1866,
+      "yearEnd": 1908
+    },
+    {
+      "bureau": "Levallois-Perret",
+      "yearStart": 1909,
+      "yearEnd": 9999
+    }
+  ],
+  "Malakoff": [
+    {
+      "bureau": "Sceaux",
+      "yearStart": 1883,
+      "yearEnd": 1902
+    },
+    {
+      "bureau": "Vanves",
+      "yearStart": 1903,
+      "yearEnd": 1982
+    }
+  ],
+  "Marnes-la-Coquette": [
+    {
+      "bureau": "Sèvres",
+      "yearStart": 1791,
+      "yearEnd": 9999
+    }
+  ],
+  "Meudon": [
+    {
+      "bureau": "Sèvres",
+      "yearStart": 1791,
+      "yearEnd": 9999
+    }
+  ],
+  "Montrouge": [
+    {
+      "bureau": "Sceaux",
+      "yearStart": 1791,
+      "yearEnd": 1807
+    },
+    {
+      "bureau": "Sceaux",
+      "yearStart": 1808,
+      "yearEnd": 1916
+    },
+    {
+      "bureau": "Montrouge",
+      "yearStart": 1917,
+      "yearEnd": 9999
+    }
+  ],
+  "Nanterre": [
+    {
+      "bureau": "Neuilly-sur-Seine",
+      "yearStart": 1791,
+      "yearEnd": 1807
+    },
+    {
+      "bureau": "Courbevoie",
+      "yearStart": 1808,
+      "yearEnd": 1908
+    },
+    {
+      "bureau": "Nanterre",
+      "yearStart": 1909,
+      "yearEnd": 9999
+    }
+  ],
+  "Neuilly-sur-Seine": [
+    {
+      "bureau": "Neuilly-sur-Seine",
+      "yearStart": 1791,
+      "yearEnd": 9999
+    }
+  ],
+  "Le Plessis-Robinson": [
+    {
+      "bureau": "Sceaux",
+      "yearStart": 1791,
+      "yearEnd": 1807
+    },
+    {
+      "bureau": "Sceaux",
+      "yearStart": 1808,
+      "yearEnd": 9999
+    }
+  ],
+  "Puteaux": [
+    {
+      "bureau": "Neuilly-sur-Seine",
+      "yearStart": 1791,
+      "yearEnd": 1904
+    },
+    {
+      "bureau": "Suresnes",
+      "yearStart": 1905,
+      "yearEnd": 9999
+    }
+  ],
+  "Rueil-Malmaison": [
+    {
+      "bureau": "Marly (Yvelines)",
+      "yearStart": 1791,
+      "yearEnd": 1913
+    },
+    {
+      "bureau": "Rueil-Malmaison",
+      "yearStart": 1914,
+      "yearEnd": 9999
+    }
+  ],
+  "Saint-Cloud": [
+    {
+      "bureau": "Sèvres",
+      "yearStart": 1791,
+      "yearEnd": 9999
+    }
+  ],
+  "Sceaux": [
+    {
+      "bureau": "Sceaux",
+      "yearStart": 1791,
+      "yearEnd": 9999
+    }
+  ],
+  "Sèvres": [
+    {
+      "bureau": "Sèvres",
+      "yearStart": 1791,
+      "yearEnd": 9999
+    }
+  ],
+  "Suresnes": [
+    {
+      "bureau": "Neuilly-sur-Seine",
+      "yearStart": 1791,
+      "yearEnd": 1801
+    },
+    {
+      "bureau": "Nanterre",
+      "yearStart": 1802,
+      "yearEnd": 1829
+    },
+    {
+      "bureau": "Courbevoie",
+      "yearStart": 1830,
+      "yearEnd": 1909
+    },
+    {
+      "bureau": "Suresnes",
+      "yearStart": 1910,
+      "yearEnd": 9999
+    }
+  ],
+  "Vanves": [
+    {
+      "bureau": "Sceaux",
+      "yearStart": 1791,
+      "yearEnd": 1807
+    },
+    {
+      "bureau": "Sceaux",
+      "yearStart": 1808,
+      "yearEnd": 1904
+    },
+    {
+      "bureau": "Vanves",
+      "yearStart": 1905,
+      "yearEnd": 9999
+    }
+  ],
+  "Vaucresson": [
+    {
+      "bureau": "Sèvres",
+      "yearStart": 1791,
+      "yearEnd": 9999
+    }
+  ],
+  "Ville-d'Avray": [
+    {
+      "bureau": "Sèvres",
+      "yearStart": 1791,
+      "yearEnd": 9999
+    }
+  ],
+  "Villeneuve-la-Garenne": [
+    {
+      "bureau": "Asnières-sur-Seine",
+      "yearStart": 1929,
+      "yearEnd": 9999
+    }
+  ]
+}
