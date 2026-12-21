@@ -283,6 +283,9 @@ export class GedcomParser {
         }
         else if(lvl===2) {
             if(t!=='PLAC') this._curPlaceStub = null; // DATE/ADDR/SOUR... referment le contexte du lieu précédent
+            // "2 SOUR" sous un événement : l'événement est sourcé (option « sans source = non valide »
+            // de qualite.html, voir quality.js eventStatus).
+            if(t==='SOUR' && ['BIRT','DEAT','BURI','BAPM','CHR'].includes(i._ctx)) i.events[i._ctx==='CHR' ? 'BAPM' : i._ctx].hasSour = true;
             // GIVN/SURN (sous NAME) priment sur le repli "Prénom /NOM/" du niveau 1 ci-dessus.
             if(t==='GIVN' && i._ctx==='NAME' && v && v.trim() && i._curNameBuf) i._curNameBuf.given = v.trim();
             if(t==='SURN' && i._ctx==='NAME' && v && v.trim() && i._curNameBuf) i._curNameBuf.surname = v.trim();
@@ -480,6 +483,7 @@ export class GedcomParser {
         else if(lvl===2 && (f._ctx==='MARR' || f._ctx==='DIV')) {
             if(t!=='PLAC') this._curPlaceStub = null;
             const target = f._ctx==='MARR' ? f.marr : f.div;
+            if(t==='SOUR') target.hasSour = true;
             if(t==='DATE') {
                 target.year=this.getYear(v);
                 target.approx=this.isApproxDate(v);

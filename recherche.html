@@ -1288,7 +1288,13 @@ const fa = (() => {
         const links = r.registers.map(reg =>
             `<a class="btn-link" href="${reg.url}" target="_blank" rel="noopener">⚰ ${escapeHtml(reg.cote)}${distinctPlaces.size > 1 ? ' — ' + escapeHtml(reg.place) : ''} [${reg.yearStart}-${reg.yearEnd}]</a>${digitizedBadge(reg)}`
         ).join('');
-        return `${warn}<div class="city-buttons">${links}</div>`;
+        // Registres des déclarations elles-mêmes (Hauts-de-Seine pour l'instant, voir
+        // pickDeclarations dans successions.js) : l'acte complet, avec les héritiers.
+        const decls = (r.declarations || []).map(reg =>
+            `<a class="btn-link" href="${reg.url}" target="_blank" rel="noopener">📜 ${escapeHtml(reg.cote)}${distinctPlaces.size > 1 ? ' — ' + escapeHtml(reg.place) : ''} [${reg.yearStart}-${reg.yearEnd}]</a>${digitizedBadge(reg)}`
+        ).join('');
+        const declsBlock = decls ? `<div style="font-size:0.8rem; color:#555; margin:4px 0 2px;">Déclarations de succession (année du décès et suivante) :</div><div class="city-buttons">${decls}</div>` : '';
+        return `${warn}<div class="city-buttons">${links}</div>${declsBlock}`;
     }
 
     // Conjoint(e)(s) de p (une par famille "fams", en général une seule sauf remariage) via la map

@@ -18,43 +18,55 @@ import { getEventLabel } from './utils.js';
 import { estimateBirthYear } from './inference.js';
 
 // --- QUALITY ANALYSIS (charts + report, ported from seraphin_studio.html) ---
-// filters : { minAgeDeat, minAgeMarr, maxYearBapm, maxYearBuri } — mêmes règles pour la liste des
+// filters : { minAgeDeat, minAgeMarr, maxYearBapm, maxYearBuri, requireSource } — mêmes règles pour la liste des
 // problèmes et pour les taux de complétion (eventStatus), pour que les deux restent cohérents.
 export const COMPLETION_EVENTS = ['BIRT', 'BAPM', 'MARR', 'DEAT', 'BURI'];
 
 // Statut d'un événement pour une personne : null si l'événement n'est pas attendu (filtres d'âge /
-// d'année, pas de famille pour le mariage), sinon { tag, dated, placed, famId? }.
+// d'année, pas de famille pour le mariage), sinon { tag, dated, placed, unsourced, famId?, unions? }.
 export function eventStatus(p, fams, evtType, filters, currentYear = new Date().getFullYear()) {
     const by = p.birth?.year;
     if (evtType === 'MARR') {
         if (!p.fams.length) return null;
         if (by != null && currentYear - by < filters.minAgeMarr) return null;
-        let tag = true, dated = true, placed = true, famId = null;
-        p.fams.forEach(fid => {
-            const fam = fams.get(fid);
-            if (!fam) return;
-            if (!fam.marr.hasTag) { if (tag) famId = fid; tag = false; dated = false; }
-            else if (!fam.marr.hasDate) { if (dated && tag) famId = famId || fid; dated = false; }
-            if (!fam.marr.geo) placed = false;
-        });
-        return { tag, dated, placed, famId };
+        // Agrégat sur toutes les unions (taux de complétion) ; le détail union par union, utilisé
+        // pour la liste des problèmes, est dans `unions` (une entrée par famille).
+        const unions = p.fams.map(fid => fams.get(fid) ? { famId: fid, ...marrStatus(fams.get(fid), filters) } : null).filter(Boolean);
+        if (!unions.length) return null;
+        const first = unions.find(u => !u.dated);
+        return {
+            tag: unions.every(u => u.tag), dated: !first, placed: unions.every(u => u.placed),
+            unsourced: !!first?.unsourced, famId: first?.famId || null, unions
+        };
     }
     if (evtType === 'DEAT' && by != null && currentYear - by < filters.minAgeDeat) return null;
     if (evtType === 'BAPM' && filters.maxYearBapm != null && by != null && by > filters.maxYearBapm) return null;
     if (evtType === 'BURI' && filters.maxYearBuri != null && by != null && by > filters.maxYearBuri) return null;
     const e = p.events[evtType];
-    return { tag: !!e.hasTag, dated: !!(e.hasTag && e.hasDate), placed: !!(e.hasTag && e.geo) };
+    const dated = !!(e.hasTag && e.hasDate);
+    // filters.requireSource : un événement daté mais sans « 2 SOUR » ne compte pas comme valide.
+    const unsourced = !!filters.requireSource && dated && !e.hasSour;
+    return { tag: !!e.hasTag, dated: dated && !unsourced, placed: !!(e.hasTag && e.geo), unsourced };
 }
+
+// Statut du mariage d'une famille (mêmes règles que eventStatus pour les événements individuels).
+function marrStatus(fam, filters) {
+    const m = fam.marr || {};
+    const dated = !!(m.hasTag && m.hasDate);
+    const unsourced = !!filters.requireSource && dated && !m.hasSour;
+    return { tag: !!m.hasTag, dated: dated && !unsourced, placed: !!(m.hasTag && m.geo), unsourced };
+}
+const issueText = st => st.unsourced ? 'Source manquante' : st.tag ? 'Date manquante' : 'Événement manquant';
 
 // scopeSet : Set d'IDs à analyser (null = tout le fichier). sosaMap : Map id -> numéro Sosa
 // (null si pas de racine choisie) ; quand fourni, chaque problème porte son numéro Sosa et la
 // liste est triée par Sosa croissant plutôt que par ordre de rencontre dans le fichier.
 // Chaque problème porte une clé stable `key` (id|type) pour le suivi (statut, note).
-export function computeQualityIssues(list, fams, scopeSet, sosaMap, opts, minAgeDeat, minAgeMarr, maxYearBapm, maxYearBuri, maxAgeTutelle) {
+export function computeQualityIssues(list, fams, scopeSet, sosaMap, opts, minAgeDeat, minAgeMarr, maxYearBapm, maxYearBuri, maxAgeTutelle, requireSource = false) {
     const issues = [];
     const currentYear = new Date().getFullYear();
     const byId = new Map(list.map(p => [p.id, p]));
-    const filters = { minAgeDeat, minAgeMarr, maxYearBapm, maxYearBuri };
+    const filters = { minAgeDeat, minAgeMarr, maxYearBapm, maxYearBuri, requireSource };
 
     list.forEach(p => {
         if (scopeSet && !scopeSet.has(p.id)) return;
@@ -64,11 +76,29 @@ export function computeQualityIssues(list, fams, scopeSet, sosaMap, opts, minAge
             if (!opts[evtType]) return;
             const st = eventStatus(p, fams, evtType, filters, currentYear);
             if (!st || st.dated) return;
-            const fam = evtType === 'MARR' ? ' (Famille)' : '';
-            issues.push({
-                key: `${p.id}|${evtType}`, id: p.id, name: p.name, birthYear: p.birth.year, birthApprox: p.birth.approx,
-                type: evtType, issue: (st.tag ? 'Date manquante' : 'Événement manquant') + fam, sosa,
-                famId: st.famId || null
+            const base = { id: p.id, name: p.name, birthYear: p.birth.year, birthApprox: p.birth.approx, type: evtType, sosa };
+            if (evtType !== 'MARR') {
+                issues.push({ ...base, key: `${p.id}|${evtType}`, issue: issueText(st), famId: null });
+                return;
+            }
+            // Mariage : un problème par union (une personne mariée deux fois peut avoir un mariage
+            // daté et l'autre non, ou deux mariages à chercher), avec le nom du conjoint. Clé :
+            // `id|MARR` pour une personne à une seule union (clé historique), `id|MARR|famId` sinon ;
+            // legacyKey = ancienne clé unique, reprise par qualite.html pour l'union qu'elle désignait.
+            const multi = st.unions.length > 1;
+            st.unions.forEach(u => {
+                if (u.dated) return;
+                const fam = fams.get(u.famId);
+                const spouseId = fam.husb === p.id ? fam.wife : fam.husb;
+                const spouse = spouseId ? byId.get(spouseId) : null;
+                const kids = (fam.children || []).map(c => byId.get(c)?.birth?.year).filter(y => y != null);
+                const kidsTxt = kids.length ? `, enfants nés ${Math.min(...kids)}${kids.length > 1 && Math.max(...kids) !== Math.min(...kids) ? '–' + Math.max(...kids) : ''}` : '';
+                issues.push({
+                    ...base, key: multi ? `${p.id}|MARR|${u.famId}` : `${p.id}|MARR`,
+                    legacyKey: multi && u.famId === st.famId ? `${p.id}|MARR` : null,
+                    issue: `${issueText(u)} — avec ${spouse ? spouse.name : 'conjoint inconnu'}${kidsTxt}${multi ? ` (union ${p.fams.indexOf(u.famId) + 1}/${p.fams.length})` : ''}`,
+                    famId: u.famId, spouseId: spouseId || null
+                });
             });
         });
     });

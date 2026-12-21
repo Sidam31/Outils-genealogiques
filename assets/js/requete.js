@@ -254,6 +254,7 @@ function leadOut(r) {
         contexte: r.contextLabel || null,
         bureau_repli: r.bureauInfo || null,
         registres: r.registers.map(registerOut),
+        declarations: (r.declarations || []).map(registerOut), // registres des déclarations elles-mêmes (92)
         repli_url: r.fallbackUrl || null,
     };
 }

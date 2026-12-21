@@ -81,6 +81,9 @@
                 <label><input type="checkbox" id="checkBuri"> Inhumation (BURI)</label>
                 <label><input type="checkbox" id="checkTutelle"> Tutelle probable (père)</label>
             </div>
+            <div class="checkbox-group">
+                <label title="Un événement daté mais sans citation de source (« 2 SOUR ») est signalé « Source manquante » et ne compte pas comme complété"><input type="checkbox" id="checkRequireSource"> Considérer les événements sans source comme non valides</label>
+            </div>
 
             <div class="age-filter-container" id="deathFilterConfig">
                 <label for="minAgeDeat">
@@ -129,8 +132,8 @@
             <div class="map-scope-row">
                 <label for="qualityAncestorOnly"><input type="checkbox" id="qualityAncestorOnly"> Uniquement les ascendants de :</label>
                 <div class="ctrl">
-                    <input type="text" id="qualityPersonSearch" placeholder="Rechercher une personne..." disabled>
-                    <ul id="qualityPersonResults"></ul>
+                    <input type="text" id="qualityPersonSearch" placeholder="Taper au moins 2 lettres du nom…" disabled>
+                    <ul id="qualityPersonResults" class="person-picker-results"></ul>
                 </div>
                 <span id="qualityPersonSelected" class="map-person-selected"></span>
             </div>
@@ -314,11 +317,24 @@ const qualityPersonSelectedEl = document.getElementById('qualityPersonSelected')
 const qualityAncestorOnlyEl = document.getElementById('qualityAncestorOnly');
 const tbody = document.querySelector('#qualityTable tbody');
 
-qualityAncestorOnlyEl.addEventListener('change', e => { qualityPersonSearchEl.disabled = !e.target.checked; });
+// Personne de référence (ascendants de…) et case cochée conservées d'une visite à l'autre : sans
+// cela le navigateur restaurait la case cochée mais le champ restait vide (et désactivé).
+const ROOT_KEY = 'visugedcom_qualite_racine';
+const yearsOf = p => `${p.birth?.year ? '° ' + p.birth.year : '° ?'}${p.death?.year ? ' – † ' + p.death.year : ''}`;
+function saveRoot() {
+    localStorage.setItem(ROOT_KEY, JSON.stringify({ id: qualityPersonId, on: qualityAncestorOnlyEl.checked }));
+}
+function syncScopeUi() {
+    qualityPersonSearchEl.disabled = !qualityAncestorOnlyEl.checked;
+    const p = qualityPersonId && map.get(qualityPersonId);
+    qualityPersonSelectedEl.textContent = p ? `→ ${p.name} (${yearsOf(p)}, ${p.id})` : (qualityAncestorOnlyEl.checked ? 'aucune personne choisie' : '');
+}
+qualityAncestorOnlyEl.addEventListener('change', () => { syncScopeUi(); saveRoot(); });
 createPersonPicker({
     searchEl: qualityPersonSearchEl, resultsEl: qualityPersonResultsEl, selectedEl: qualityPersonSelectedEl,
     getList: () => list,
-    onSelect: p => { qualityPersonId = p.id; }
+    formatLabel: p => `${p.name} (${yearsOf(p)}) · ${p.id}`,
+    onSelect: p => { qualityPersonId = p.id; syncScopeUi(); saveRoot(); }
 });
 wireClickAway(qualityPersonResultsEl);
 
@@ -348,6 +364,10 @@ analyzeBtn.addEventListener('click', () => {
     placesPanel.hide();
 
     setTimeout(() => {
+        if (qualityAncestorOnlyEl.checked && !qualityPersonId) {
+            qualityStatus.textContent = "« Uniquement les ascendants de » est coché : choisissez d'abord une personne (ou décochez la case).";
+            return;
+        }
         const useAncestorScope = qualityAncestorOnlyEl.checked && qualityPersonId;
         const sosaMap = useAncestorScope ? getSosaMap(map, qualityPersonId) : null;
         const scopeSet = useAncestorScope ? new Set(sosaMap.keys()) : null;
@@ -366,13 +386,20 @@ analyzeBtn.addEventListener('click', () => {
         const maxYearBapm = maxYearBapmRaw ? parseInt(maxYearBapmRaw) : null;
         const maxYearBuri = maxYearBuriRaw ? parseInt(maxYearBuriRaw) : null;
         const maxAgeTutelle = parseInt(document.getElementById('maxAgeTutelle').value) || 25;
+        const requireSource = document.getElementById('checkRequireSource').checked;
 
-        qualityIssues = computeQualityIssues(list, fams, scopeSet, sosaMap, opts, minAgeDeat, minAgeMarr, maxYearBapm, maxYearBuri, maxAgeTutelle);
+        qualityIssues = computeQualityIssues(list, fams, scopeSet, sosaMap, opts, minAgeDeat, minAgeMarr, maxYearBapm, maxYearBuri, maxAgeTutelle, requireSource);
         leadsCache.clear();
         suivi = loadSuivi();
+        // Mariages : une ligne par union désormais (clé id|MARR|famId pour plusieurs unions) ; le
+        // statut / la note saisis sous l'ancienne clé unique id|MARR sont repris pour l'union qu'elle visait.
+        qualityIssues.forEach(i => {
+            if (i.legacyKey && suivi[i.legacyKey] && !suivi[i.key]) { suivi[i.key] = { ...suivi[i.legacyKey] }; delete suivi[i.legacyKey]; }
+        });
+        localStorage.setItem(SUIVI_KEY, JSON.stringify(suivi));
         qualityStatus.textContent = `Terminé. ${qualityIssues.length} problème(s) trouvé(s).`;
 
-        renderCompletion(computeCompletion(list, fams, scopeSet, sosaMap, opts, { minAgeDeat, minAgeMarr, maxYearBapm, maxYearBuri }));
+        renderCompletion(computeCompletion(list, fams, scopeSet, sosaMap, opts, { minAgeDeat, minAgeMarr, maxYearBapm, maxYearBuri, requireSource }));
 
         // Filtres dépendant de l'analyse : types présents, générations (si Sosa).
         const types = [...new Set(qualityIssues.map(i => i.type))];
@@ -488,7 +515,7 @@ function renderTable() {
     tbody.innerHTML = slice.map(item => {
         const s = getSuivi(item.key);
         const leads = leadsFor(item);
-        const classIssue = item.issue.includes('manquant') ? 'tag-missing' : 'date-empty';
+        const classIssue = item.issue.startsWith('Événement manquant') ? 'tag-missing' : 'date-empty';
         const birthDisplay = item.birthYear ? (item.birthApprox ? `ca ${item.birthYear}` : item.birthYear) : '-';
         const k = escapeHtml(item.key);
         return `<tr class="st-${s.status || 'todo'}">
@@ -564,6 +591,14 @@ bootstrap({
     onData: data => {
         list = data.list; map = data.map; fams = data.fams;
         analyzeBtn.disabled = !list.length;
+        try {
+            const saved = JSON.parse(localStorage.getItem(ROOT_KEY) || 'null');
+            if (saved) {
+                qualityPersonId = saved.id && map.has(saved.id) ? saved.id : null;
+                qualityAncestorOnlyEl.checked = !!saved.on;
+            }
+        } catch (e) { /* clé illisible : on repart de zéro */ }
+        syncScopeUi();
         qualityStatus.textContent = list.length
             ? `Fichier chargé (${list.length} individus). Cliquez sur "Analyser le fichier".`
             : 'Chargez un fichier GEDCOM depuis l\'accueil.';

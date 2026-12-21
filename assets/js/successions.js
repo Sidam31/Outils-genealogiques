@@ -567,6 +567,10 @@ export const SUCCESSION_DEPTS = {
         maxYear: 1969,
         registersUrl: './assets/data/successions_92.json',
         bureauxUrl: './assets/data/successions_92_bureaux.json',
+        // Registres des déclarations de successions elles-mêmes (même fonds, autre valeur de la
+        // facette RECH_TYPE, config '92_declarations' du scraper) : 3564 registres numérisés, liens
+        // ark pérennes. Proposés en plus des tables, pour le même bureau (voir pickDeclarations).
+        declarationsUrl: './assets/data/successions_92_declarations.json',
         catalogUrl: 'https://archives.hauts-de-seine.fr/archive/recherche/enregistrements/n:96',
     },
     '86': {
@@ -1384,22 +1388,48 @@ function loadFacetIndex(config) {
     return Promise.all([
         fetchJson(config.registersUrl),
         config.bureauxUrl ? fetchJson(config.bureauxUrl).catch(() => ({})) : Promise.resolve({}),
-    ]).then(([registers, bureaux]) => {
-        const registerIndex = new Map();
-        registers.forEach(r => {
-            r.letterFilter = letterFilterFromCote(r.cote);
-            bureauNamesFromPlace(r.place).forEach(name => {
-                const key = normalizePlace(name);
-                if (!registerIndex.has(key)) registerIndex.set(key, []);
-                registerIndex.get(key).push(r);
+        config.declarationsUrl ? fetchJson(config.declarationsUrl).catch(() => []) : Promise.resolve(null),
+    ]).then(([registers, bureaux, declarations]) => {
+        const indexByPlace = list => {
+            const index = new Map();
+            list.forEach(r => {
+                r.letterFilter = letterFilterFromCote(r.cote);
+                bureauNamesFromPlace(r.place).forEach(name => {
+                    const key = normalizePlace(name);
+                    if (!index.has(key)) index.set(key, []);
+                    index.get(key).push(r);
+                });
             });
-        });
+            return index;
+        };
+        const registerIndex = indexByPlace(registers);
+        const declarationIndex = declarations ? indexByPlace(declarations) : null;
         const bureauIndex = new Map();
         Object.entries(bureaux).forEach(([communeNorm, entry]) => {
             bureauIndex.set(normalizePlace(communeNorm), entry);
         });
-        return { registerIndex, bureauIndex };
+        return { registerIndex, bureauIndex, declarationIndex };
     });
+}
+
+// Registres de déclarations (départements dont config.declarationsUrl est renseigné) pour le ou les
+// bureaux des tables déjà retenues : la déclaration est déposée dans les 6 mois (jusqu'à 2 ans en
+// pratique) après le décès, donc on prend les registres couvrant [année du décès, +1]. Pas de repli
+// sur le registre le plus proche : une déclaration hors de cette fenêtre ne concerne pas ce décès
+// (rien plutôt qu'une fausse piste). Après 1900 il y a souvent plusieurs registres par an : tous listés.
+const DECLARATION_DELAY_YEARS = 1;
+function pickDeclarations(idx, registers, year) {
+    if (!idx.declarationIndex || !registers.length) return [];
+    const seen = new Set();
+    const candidates = [];
+    registers.forEach(reg => bureauNamesFromPlace(reg.place).forEach(name => {
+        (idx.declarationIndex.get(normalizePlace(name)) || []).forEach(d => {
+            if (!seen.has(d)) { seen.add(d); candidates.push(d); }
+        });
+    }));
+    if (!candidates.length) return [];
+    const inWindow = candidates.filter(d => d.yearEnd >= year && d.yearStart <= year + DECLARATION_DELAY_YEARS);
+    return inWindow.sort((a, b) => a.yearStart - b.yearStart || a.yearEnd - b.yearEnd);
 }
 
 // kind 'bureau-letter' (Tarn) : registres groupés par bureau PUIS par initiale de patronyme, et
@@ -1696,6 +1726,7 @@ export function computeSuccessionLeads(list, indexes, opts) {
         results.push({
             person: p, year, city: geo.city, dept: dc, deptLabel: config.label,
             ...resolved,
+            declarations: config.kind === 'facet' ? pickDeclarations(idx, resolved.registers, year) : [],
             // Le repli dépend de ce que le portail sait faire, pas de la mécanique de
             // correspondance (kind) : formUuid signale un portail à recherche par facettes
             // (Nord — peut filtrer par année seule), les autres sont des arbres de classement
