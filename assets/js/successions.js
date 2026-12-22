@@ -377,6 +377,9 @@ export const SUCCESSION_DEPTS = {
         maxYear: 1968,
         registersUrl: './assets/data/successions_73.json',
         bureauxUrl: './assets/data/successions_73_bureaux.json',
+        // Registres des déclarations de successions elles-mêmes : seulement 24 numérisés (Chambéry,
+        // Grésy-sur-Isère) sur ~2 900 catalogués, proposés en plus des tables (voir pickDeclarations).
+        declarationsUrl: './assets/data/successions_73_declarations.json',
         // Portail "Mnesys" (huitième logiciel) : liens de visionneuse "ark:" indépendants de toute
         // session, contrairement à son cousin apparent qui a bloqué la Charente-Maritime.
         catalogUrl: 'https://recherche-archives.savoie.fr/?id=search1398427899lBzVcZ',
@@ -1150,6 +1153,9 @@ export const SUCCESSION_DEPTS = {
         maxYear: 1968,
         registersUrl: './assets/data/successions_23.json',
         bureauxUrl: './assets/data/successions_23_bureaux.json',
+        // Registres des déclarations de successions elles-mêmes : seulement 20 numérisés (9 bureaux,
+        // 1822-1974) sur 2 606 catalogués, proposés en plus des tables (voir pickDeclarations).
+        declarationsUrl: './assets/data/successions_23_declarations.json',
         catalogUrl: 'https://archives.creuse.fr/rechercher/archives-numerisees/tables-du-controle-des-actes-et-de-lenregistrement-1',
     },
     '26': {
