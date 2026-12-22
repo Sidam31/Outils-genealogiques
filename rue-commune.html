@@ -465,7 +465,7 @@ function init(DB) {
   for(let a=1;a<=12;a++){ if(arrCounts[a]) arrFiltersEl.appendChild(makeArrChip(a+'ᵉ anc.', a)); }
 
   // Arrondissement ACTUEL (20 arrondissements depuis 1860) : distinct de s.arr, qui est l'ancien
-  // (12 arrondissements, Lazare/Perrot). Champ arr_actuel, calculé par scripts_py/enrich_arr_actuels.py
+  // (12 arrondissements, Lazare/Perrot). Champ arr_actuel
   // (arr_actuel_source : voie | nom | devenu | position | vasserot — position : approximatif ; vasserot : d'après les adresses du cadastre 1810-1836).
   function arrsActuels(s){
     if(s._arrNow) return s._arrNow;
@@ -558,7 +558,7 @@ function init(DB) {
     // ex. "Révolution", sans année précise rue par rue).
     const ANC_TITLES = {
       wikipedia: "Date d'après Wikipédia (Liste des anciens noms de voies de Paris)",
-      scraped: "Date extraite automatiquement du Dictionnaire Lazare 1844 — non vérifiée, indicative",
+      extraite: "Date extraite automatiquement du Dictionnaire Lazare 1844 — non vérifiée, indicative",
       lacombe: "D'après Paul Lacombe, Les Noms des rues de Paris sous la Révolution — pas d'année précise par rue"
     };
     const anc = (item.ancien_noms||[]);
@@ -567,7 +567,7 @@ function init(DB) {
       const label = a.annee || a.periode;
       if(!label) return esc(a.nom);
       const title = ANC_TITLES[a.confidence] || '';
-      return `${esc(a.nom)} <span class="anc-year" title="${esc(title)}">→ ${esc(String(label))}${a.confidence==='scraped'?' ?':''}</span>`;
+      return `${esc(a.nom)} <span class="anc-year" title="${esc(title)}">→ ${esc(String(label))}${a.confidence==='extraite'?' ?':''}</span>`;
     }).join(' · ');
     const dev = (item.devenu||[]).filter(d=>d.nom_actuel);
     const devHtml = dev.map(d=>esc(d.nom_actuel)+(d.annee?` <span class="dev-year">(${d.annee})</span>`:'')).join(' · ');
@@ -830,7 +830,7 @@ function init(DB) {
 
   // La base (~36 500 communes, Cassini/EHESS via communes_evolution, + identifiant SocFace pour les
   // communes appariées) vit dans un fichier JSON PAR DÉPARTEMENT (assets/data/communes_population/
-  // {dept}.json, cf. scripts_py/build_communes_population.py) plutôt qu'un seul fichier national :
+  // {dept}.json) plutôt qu'un seul fichier national :
   // même découpage que communes_geo/, ça permet aux autres pages de ne charger que les départements
   // dont elles ont besoin. Cette page-ci affiche une recherche floue sur toute la France, donc charge
   // malgré tout l'index complet des départements (assets/data/communes_population/index.json) — mais
@@ -853,7 +853,7 @@ function init(DB) {
 
 // rows: [dept, insee, name, population, altNames?, socfaceId?] à plat, toutes communes confondues
 // (voir la Promise.all ci-dessus) — chaque tuple vient d'un fichier assets/data/communes_population/
-// {dept}.json (cf. build_communes_population.py pour le format exact).
+// {dept}.json (format détaillé dans assets/js/communes-population.js).
 function init(rows) {
   const communes = rows.map(([dept, insee, name, population, altNames, socfaceId]) => {
     const c = { dept, insee, name, population, altNames: altNames || [], socface: socfaceId != null ? socfaceId : null };
@@ -1064,7 +1064,7 @@ function init(rows) {
 
   // Lien direct vers la page SocFace de la commune (registres de recensement nominatifs numérisés,
   // 1836-1936, cf. https://socface.teklia.com) quand elle a pu être appariée par nom à l'identifiant
-  // interne SocFace (voir build_communes_population.py) — absent pour les communes fusionnées/
+  // interne SocFace — absent pour les communes fusionnées/
   // renommées depuis Cassini ou dans un département pas encore disponible sur SocFace.
   function socfaceUrl(item){
     return item.socface != null ? `https://socface.teklia.com/town/${item.dept.padStart(3,'0')}/${item.socface}` : null;
@@ -1100,8 +1100,7 @@ function init(rows) {
 
   // --- Carte (MapLibre + tuiles OpenStreetMap) ---
   // Les coordonnées ne sont pas embarquées dans communes_population.json (elles vivent, par
-  // département, dans assets/data/communes_geo/{dept}.json — cf. scripts_py/build_communes_geo.py,
-  // déjà utilisé par assets/js/maps.js pour la même base). On ne télécharge donc que les fichiers
+  // département, dans assets/data/communes_geo/{dept}.json — déjà utilisé par assets/js/maps.js pour la même base). On ne télécharge donc que les fichiers
   // départements réellement nécessaires à ce qui est affiché, mis en cache une fois récupérés.
   const geoCache = new Map(); // dept -> Promise<Map<nom normalisé, [lat,lon]>>
   function ensureDeptGeo(dept){
@@ -1461,8 +1460,8 @@ function init(rows) {
   const footEl = document.getElementById('toulouseFoot');
 
   // L'index (une ligne par rue x recensement, indiquant la cote et les "vues" du registre numérisé
-  // où elle apparaît) vit dans un fichier JSON séparé, généré depuis le classeur Excel des AD31 par
-  // scripts_py/build_toulouse_rues.py — même logique que les autres bases de ce tab (fichier séparé,
+  // où elle apparaît) vit dans un fichier JSON séparé, généré depuis le classeur Excel des AD31 —
+  // même logique que les autres bases de ce tab (fichier séparé,
   // plus facile à régénérer et à mettre en cache indépendamment du code de la page).
   await window.tabShown('toulouse');
   q.disabled = true;

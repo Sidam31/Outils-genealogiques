@@ -1,0 +1,3426 @@
+[
+  {
+    "place": "Bourdeaux",
+    "cote": "3 Q 77",
+    "yearStart": 1825,
+    "yearEnd": 1832,
+    "url": "https://archives.ladrome.fr/ark:/24626/g724v3dh69qf",
+    "digitized": true
+  },
+  {
+    "place": "Bourdeaux",
+    "cote": "3 Q 78",
+    "yearStart": 1832,
+    "yearEnd": 1835,
+    "url": "https://archives.ladrome.fr/ark:/24626/0cbjsmdxf4w8",
+    "digitized": true
+  },
+  {
+    "place": "Bourdeaux",
+    "cote": "3 Q 79",
+    "yearStart": 1835,
+    "yearEnd": 1839,
+    "url": "https://archives.ladrome.fr/ark:/24626/kcb86s0jz9p3",
+    "digitized": true
+  },
+  {
+    "place": "Bourdeaux",
+    "cote": "3 Q 80",
+    "yearStart": 1839,
+    "yearEnd": 1844,
+    "url": "https://archives.ladrome.fr/ark:/24626/fpkmcv80dw7j",
+    "digitized": true
+  },
+  {
+    "place": "Bourdeaux",
+    "cote": "3 Q 81",
+    "yearStart": 1844,
+    "yearEnd": 1848,
+    "url": "https://archives.ladrome.fr/ark:/24626/zrf5dqnjxk02",
+    "digitized": true
+  },
+  {
+    "place": "Bourdeaux",
+    "cote": "3 Q 82",
+    "yearStart": 1848,
+    "yearEnd": 1852,
+    "url": "https://archives.ladrome.fr/ark:/24626/7h1j6bcx42pr",
+    "digitized": true
+  },
+  {
+    "place": "Bourg-de-Péage",
+    "cote": "3 Q 9019",
+    "yearStart": 1841,
+    "yearEnd": 1843,
+    "url": "https://archives.ladrome.fr/ark:/24626/t8r27mlxzkvp",
+    "digitized": true
+  },
+  {
+    "place": "Bourg-de-Péage",
+    "cote": "3 Q 9020",
+    "yearStart": 1843,
+    "yearEnd": 1847,
+    "url": "https://archives.ladrome.fr/ark:/24626/fnscb136zp2v",
+    "digitized": true
+  },
+  {
+    "place": "Buis-les-Baronnies",
+    "cote": "3 Q 5264",
+    "yearStart": 1807,
+    "yearEnd": 1807,
+    "url": "https://archives.ladrome.fr/ark:/24626/8qgtdlz71sr4",
+    "digitized": true
+  },
+  {
+    "place": "Buis-les-Baronnies",
+    "cote": "3 Q 5265",
+    "yearStart": 1807,
+    "yearEnd": 1809,
+    "url": "https://archives.ladrome.fr/ark:/24626/qrcv2jfs0593",
+    "digitized": true
+  },
+  {
+    "place": "Buis-les-Baronnies",
+    "cote": "3 Q 5266",
+    "yearStart": 1809,
+    "yearEnd": 1810,
+    "url": "https://archives.ladrome.fr/ark:/24626/ct5fh07b4k2w",
+    "digitized": true
+  },
+  {
+    "place": "Buis-les-Baronnies",
+    "cote": "3 Q 5267",
+    "yearStart": 1810,
+    "yearEnd": 1815,
+    "url": "https://archives.ladrome.fr/ark:/24626/vztlsq7fhrp1",
+    "digitized": true
+  },
+  {
+    "place": "Buis-les-Baronnies",
+    "cote": "3 Q 5268",
+    "yearStart": 1815,
+    "yearEnd": 1818,
+    "url": "https://archives.ladrome.fr/ark:/24626/8kzg47xh2w69",
+    "digitized": true
+  },
+  {
+    "place": "Buis-les-Baronnies",
+    "cote": "3 Q 5269",
+    "yearStart": 1818,
+    "yearEnd": 1822,
+    "url": "https://archives.ladrome.fr/ark:/24626/cwm5371rh8bp",
+    "digitized": true
+  },
+  {
+    "place": "Buis-les-Baronnies",
+    "cote": "3 Q 5270",
+    "yearStart": 1822,
+    "yearEnd": 1825,
+    "url": "https://archives.ladrome.fr/ark:/24626/jtk8c2l0q4sb",
+    "digitized": true
+  },
+  {
+    "place": "Buis-les-Baronnies",
+    "cote": "3 Q 5271",
+    "yearStart": 1825,
+    "yearEnd": 1829,
+    "url": "https://archives.ladrome.fr/ark:/24626/w4h62xk7ng3v",
+    "digitized": true
+  },
+  {
+    "place": "Buis-les-Baronnies",
+    "cote": "3 Q 5272",
+    "yearStart": 1829,
+    "yearEnd": 1832,
+    "url": "https://archives.ladrome.fr/ark:/24626/v28bg54mdsqh",
+    "digitized": true
+  },
+  {
+    "place": "Buis-les-Baronnies",
+    "cote": "3 Q 5273",
+    "yearStart": 1832,
+    "yearEnd": 1835,
+    "url": "https://archives.ladrome.fr/ark:/24626/84qmhlwztnbv",
+    "digitized": true
+  },
+  {
+    "place": "Buis-les-Baronnies",
+    "cote": "3 Q 5274",
+    "yearStart": 1835,
+    "yearEnd": 1837,
+    "url": "https://archives.ladrome.fr/ark:/24626/bznkgrqt5p86",
+    "digitized": true
+  },
+  {
+    "place": "Buis-les-Baronnies",
+    "cote": "3 Q 5275",
+    "yearStart": 1837,
+    "yearEnd": 1841,
+    "url": "https://archives.ladrome.fr/ark:/24626/bzqxpt86cfwm",
+    "digitized": true
+  },
+  {
+    "place": "Buis-les-Baronnies",
+    "cote": "3 Q 5276",
+    "yearStart": 1841,
+    "yearEnd": 1843,
+    "url": "https://archives.ladrome.fr/ark:/24626/jqs79zrgf820",
+    "digitized": true
+  },
+  {
+    "place": "Buis-les-Baronnies",
+    "cote": "3 Q 5277",
+    "yearStart": 1843,
+    "yearEnd": 1845,
+    "url": "https://archives.ladrome.fr/ark:/24626/908lnc2bpfsk",
+    "digitized": true
+  },
+  {
+    "place": "Buis-les-Baronnies",
+    "cote": "3 Q 5278",
+    "yearStart": 1845,
+    "yearEnd": 1847,
+    "url": "https://archives.ladrome.fr/ark:/24626/s7vj4rkfh56p",
+    "digitized": true
+  },
+  {
+    "place": "Buis-les-Baronnies",
+    "cote": "3 Q 5279",
+    "yearStart": 1847,
+    "yearEnd": 1849,
+    "url": "https://archives.ladrome.fr/ark:/24626/9r3q8gl2bx45",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 330",
+    "yearStart": 1806,
+    "yearEnd": 1806,
+    "url": "https://archives.ladrome.fr/ark:/24626/4s91gbjvlt0m",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 331",
+    "yearStart": 1806,
+    "yearEnd": 1807,
+    "url": "https://archives.ladrome.fr/ark:/24626/wr9b13qn4t0v",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 332",
+    "yearStart": 1807,
+    "yearEnd": 1808,
+    "url": "https://archives.ladrome.fr/ark:/24626/hxn8m6ptz01c",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 333",
+    "yearStart": 1808,
+    "yearEnd": 1808,
+    "url": "https://archives.ladrome.fr/ark:/24626/tfv3pb8d9rnc",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 334",
+    "yearStart": 1808,
+    "yearEnd": 1809,
+    "url": "https://archives.ladrome.fr/ark:/24626/m2sv4dr7381h",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 335",
+    "yearStart": 1809,
+    "yearEnd": 1811,
+    "url": "https://archives.ladrome.fr/ark:/24626/l3cg5z78tx6k",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 336",
+    "yearStart": 1811,
+    "yearEnd": 1813,
+    "url": "https://archives.ladrome.fr/ark:/24626/79mh3cjx1r6k",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 337",
+    "yearStart": 1813,
+    "yearEnd": 1816,
+    "url": "https://archives.ladrome.fr/ark:/24626/tpg1nd3q2csz",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 338",
+    "yearStart": 1816,
+    "yearEnd": 1819,
+    "url": "https://archives.ladrome.fr/ark:/24626/h3b9krdw5qj2",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 339",
+    "yearStart": 1819,
+    "yearEnd": 1822,
+    "url": "https://archives.ladrome.fr/ark:/24626/qs2fpvmx8k03",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 340",
+    "yearStart": 1822,
+    "yearEnd": 1824,
+    "url": "https://archives.ladrome.fr/ark:/24626/nvpcxdjts78w",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 341",
+    "yearStart": 1824,
+    "yearEnd": 1826,
+    "url": "https://archives.ladrome.fr/ark:/24626/fhg5j8qvt4db",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 342",
+    "yearStart": 1826,
+    "yearEnd": 1829,
+    "url": "https://archives.ladrome.fr/ark:/24626/xmnrl1h6g074",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 343",
+    "yearStart": 1829,
+    "yearEnd": 1832,
+    "url": "https://archives.ladrome.fr/ark:/24626/40vct987k5gb",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 344",
+    "yearStart": 1832,
+    "yearEnd": 1833,
+    "url": "https://archives.ladrome.fr/ark:/24626/hntzs7c09mbg",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 345",
+    "yearStart": 1833,
+    "yearEnd": 1836,
+    "url": "https://archives.ladrome.fr/ark:/24626/spktxz50mcf9",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 346",
+    "yearStart": 1836,
+    "yearEnd": 1839,
+    "url": "https://archives.ladrome.fr/ark:/24626/7xp0bhwlj4km",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 347",
+    "yearStart": 1839,
+    "yearEnd": 1840,
+    "url": "https://archives.ladrome.fr/ark:/24626/cm5p4b8wqhz2",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 348",
+    "yearStart": 1840,
+    "yearEnd": 1842,
+    "url": "https://archives.ladrome.fr/ark:/24626/k5m0dz8pg7j4",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 349",
+    "yearStart": 1842,
+    "yearEnd": 1843,
+    "url": "https://archives.ladrome.fr/ark:/24626/fs9gq8t2jvrw",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 350",
+    "yearStart": 1843,
+    "yearEnd": 1847,
+    "url": "https://archives.ladrome.fr/ark:/24626/f1pw5r30q9bl",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 351",
+    "yearStart": 1847,
+    "yearEnd": 1849,
+    "url": "https://archives.ladrome.fr/ark:/24626/dlz5q741gwtb",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 352",
+    "yearStart": 1849,
+    "yearEnd": 1850,
+    "url": "https://archives.ladrome.fr/ark:/24626/8s2lgmqdp37w",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 353",
+    "yearStart": 1850,
+    "yearEnd": 1852,
+    "url": "https://archives.ladrome.fr/ark:/24626/q7fwml140h98",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 354",
+    "yearStart": 1852,
+    "yearEnd": 1854,
+    "url": "https://archives.ladrome.fr/ark:/24626/4tpw103jmqfr",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 355",
+    "yearStart": 1854,
+    "yearEnd": 1855,
+    "url": "https://archives.ladrome.fr/ark:/24626/p65rvfd1wtbn",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 356",
+    "yearStart": 1855,
+    "yearEnd": 1857,
+    "url": "https://archives.ladrome.fr/ark:/24626/xfb4w80hlvs9",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 357",
+    "yearStart": 1857,
+    "yearEnd": 1859,
+    "url": "https://archives.ladrome.fr/ark:/24626/xh8bt6zpkvm5",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 358",
+    "yearStart": 1859,
+    "yearEnd": 1860,
+    "url": "https://archives.ladrome.fr/ark:/24626/m1g7qptbxvlj",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 359",
+    "yearStart": 1860,
+    "yearEnd": 1861,
+    "url": "https://archives.ladrome.fr/ark:/24626/c0z41lb9726g",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 360",
+    "yearStart": 1861,
+    "yearEnd": 1863,
+    "url": "https://archives.ladrome.fr/ark:/24626/b4lhp62mtw3n",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 361",
+    "yearStart": 1863,
+    "yearEnd": 1864,
+    "url": "https://archives.ladrome.fr/ark:/24626/czs3j6d94vn7",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 362",
+    "yearStart": 1864,
+    "yearEnd": 1865,
+    "url": "https://archives.ladrome.fr/ark:/24626/st2mrpkw8f7x",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 363",
+    "yearStart": 1865,
+    "yearEnd": 1867,
+    "url": "https://archives.ladrome.fr/ark:/24626/qxh7502nw489",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 364",
+    "yearStart": 1867,
+    "yearEnd": 1868,
+    "url": "https://archives.ladrome.fr/ark:/24626/3072mbwvftd6",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 365",
+    "yearStart": 1868,
+    "yearEnd": 1869,
+    "url": "https://archives.ladrome.fr/ark:/24626/1xn4qkvmzjcg",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 366",
+    "yearStart": 1869,
+    "yearEnd": 1870,
+    "url": "https://archives.ladrome.fr/ark:/24626/3nks7jzg2lcf",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 367",
+    "yearStart": 1870,
+    "yearEnd": 1872,
+    "url": "https://archives.ladrome.fr/ark:/24626/43ksn6qb5g1v",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 368",
+    "yearStart": 1872,
+    "yearEnd": 1873,
+    "url": "https://archives.ladrome.fr/ark:/24626/2tdjwx0m8h35",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 369",
+    "yearStart": 1873,
+    "yearEnd": 1874,
+    "url": "https://archives.ladrome.fr/ark:/24626/7fq0m9tnj612",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 370",
+    "yearStart": 1874,
+    "yearEnd": 1877,
+    "url": "https://archives.ladrome.fr/ark:/24626/5chx08lztfkg",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 371",
+    "yearStart": 1877,
+    "yearEnd": 1878,
+    "url": "https://archives.ladrome.fr/ark:/24626/pm6vt7kfsxgr",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 372",
+    "yearStart": 1878,
+    "yearEnd": 1879,
+    "url": "https://archives.ladrome.fr/ark:/24626/76rbdsh2mj5f",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 373",
+    "yearStart": 1879,
+    "yearEnd": 1880,
+    "url": "https://archives.ladrome.fr/ark:/24626/qtjznr2s619d",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 374",
+    "yearStart": 1880,
+    "yearEnd": 1881,
+    "url": "https://archives.ladrome.fr/ark:/24626/z1bk352dgwvc",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 375",
+    "yearStart": 1881,
+    "yearEnd": 1882,
+    "url": "https://archives.ladrome.fr/ark:/24626/dr27fpq5vj94",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 376",
+    "yearStart": 1882,
+    "yearEnd": 1883,
+    "url": "https://archives.ladrome.fr/ark:/24626/3hxrswjb64kl",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 377",
+    "yearStart": 1883,
+    "yearEnd": 1885,
+    "url": "https://archives.ladrome.fr/ark:/24626/nmb6z287sk3h",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 378",
+    "yearStart": 1885,
+    "yearEnd": 1886,
+    "url": "https://archives.ladrome.fr/ark:/24626/ct4s63x5wmdq",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 379",
+    "yearStart": 1886,
+    "yearEnd": 1887,
+    "url": "https://archives.ladrome.fr/ark:/24626/n8w52k9lqz40",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 380",
+    "yearStart": 1887,
+    "yearEnd": 1888,
+    "url": "https://archives.ladrome.fr/ark:/24626/jwv8374d9nt6",
+    "digitized": true
+  },
+  {
+    "place": "Chabeuil",
+    "cote": "3 Q 381",
+    "yearStart": 1888,
+    "yearEnd": 1889,
+    "url": "https://archives.ladrome.fr/ark:/24626/6hkm7fpztcjg",
+    "digitized": true
+  },
+  {
+    "place": "Châtillon-en-Diois",
+    "cote": "3 Q 7231",
+    "yearStart": 1792,
+    "yearEnd": 1792,
+    "url": "https://archives.ladrome.fr/ark:/24626/85swxhlp2167",
+    "digitized": true
+  },
+  {
+    "place": "Châtillon-en-Diois",
+    "cote": "3 Q 7234",
+    "yearStart": 1807,
+    "yearEnd": 1807,
+    "url": "https://archives.ladrome.fr/ark:/24626/p9bv4x7krdcl",
+    "digitized": true
+  },
+  {
+    "place": "Châtillon-en-Diois",
+    "cote": "3 Q 7235",
+    "yearStart": 1807,
+    "yearEnd": 1807,
+    "url": "https://archives.ladrome.fr/ark:/24626/sm5hnbl6pz2x",
+    "digitized": true
+  },
+  {
+    "place": "Châtillon-en-Diois",
+    "cote": "3 Q 7236",
+    "yearStart": 1807,
+    "yearEnd": 1810,
+    "url": "https://archives.ladrome.fr/ark:/24626/cnvb72jmxp0k",
+    "digitized": true
+  },
+  {
+    "place": "Châtillon-en-Diois",
+    "cote": "3 Q 7237",
+    "yearStart": 1810,
+    "yearEnd": 1812,
+    "url": "https://archives.ladrome.fr/ark:/24626/013qlf59nzxc",
+    "digitized": true
+  },
+  {
+    "place": "Châtillon-en-Diois",
+    "cote": "3 Q 7238",
+    "yearStart": 1812,
+    "yearEnd": 1820,
+    "url": "https://archives.ladrome.fr/ark:/24626/bh4s50g2rdw8",
+    "digitized": true
+  },
+  {
+    "place": "Châtillon-en-Diois",
+    "cote": "3 Q 7239",
+    "yearStart": 1820,
+    "yearEnd": 1826,
+    "url": "https://archives.ladrome.fr/ark:/24626/3xnv0sfmt5r9",
+    "digitized": true
+  },
+  {
+    "place": "Châtillon-en-Diois",
+    "cote": "3 Q 7240",
+    "yearStart": 1826,
+    "yearEnd": 1830,
+    "url": "https://archives.ladrome.fr/ark:/24626/7cxtl289bgns",
+    "digitized": true
+  },
+  {
+    "place": "Châtillon-en-Diois",
+    "cote": "3 Q 7241",
+    "yearStart": 1830,
+    "yearEnd": 1832,
+    "url": "https://archives.ladrome.fr/ark:/24626/fg37x20p58q9",
+    "digitized": true
+  },
+  {
+    "place": "Châtillon-en-Diois",
+    "cote": "3 Q 7242",
+    "yearStart": 1832,
+    "yearEnd": 1833,
+    "url": "https://archives.ladrome.fr/ark:/24626/7lv1w0bx8nhp",
+    "digitized": true
+  },
+  {
+    "place": "Châtillon-en-Diois",
+    "cote": "3 Q 7243",
+    "yearStart": 1833,
+    "yearEnd": 1835,
+    "url": "https://archives.ladrome.fr/ark:/24626/nwjmhgrf72sp",
+    "digitized": true
+  },
+  {
+    "place": "Châtillon-en-Diois",
+    "cote": "3 Q 7244",
+    "yearStart": 1835,
+    "yearEnd": 1837,
+    "url": "https://archives.ladrome.fr/ark:/24626/6tmqhgp4fwsb",
+    "digitized": true
+  },
+  {
+    "place": "Châtillon-en-Diois",
+    "cote": "3 Q 7245",
+    "yearStart": 1837,
+    "yearEnd": 1839,
+    "url": "https://archives.ladrome.fr/ark:/24626/wnv7dbscx2t1",
+    "digitized": true
+  },
+  {
+    "place": "Châtillon-en-Diois",
+    "cote": "3 Q 7246",
+    "yearStart": 1839,
+    "yearEnd": 1841,
+    "url": "https://archives.ladrome.fr/ark:/24626/9f2bd380cspr",
+    "digitized": true
+  },
+  {
+    "place": "Châtillon-en-Diois",
+    "cote": "3 Q 7247",
+    "yearStart": 1841,
+    "yearEnd": 1842,
+    "url": "https://archives.ladrome.fr/ark:/24626/8bwq1vr4tkgn",
+    "digitized": true
+  },
+  {
+    "place": "Châtillon-en-Diois",
+    "cote": "3 Q 7248",
+    "yearStart": 1842,
+    "yearEnd": 1844,
+    "url": "https://archives.ladrome.fr/ark:/24626/81k2fwjt4zp0",
+    "digitized": true
+  },
+  {
+    "place": "Châtillon-en-Diois",
+    "cote": "3 Q 7249",
+    "yearStart": 1844,
+    "yearEnd": 1847,
+    "url": "https://archives.ladrome.fr/ark:/24626/dpkxjl5rc7fw",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6900",
+    "yearStart": 1793,
+    "yearEnd": 1793,
+    "url": "https://archives.ladrome.fr/ark:/24626/n9bgxcv3f6ms",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6905",
+    "yearStart": 1806,
+    "yearEnd": 1806,
+    "url": "https://archives.ladrome.fr/ark:/24626/8wp4rt3zdlns",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6906",
+    "yearStart": 1806,
+    "yearEnd": 1807,
+    "url": "https://archives.ladrome.fr/ark:/24626/m30xvk2hrb9d",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6907",
+    "yearStart": 1807,
+    "yearEnd": 1808,
+    "url": "https://archives.ladrome.fr/ark:/24626/znp38v9l201k",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6908",
+    "yearStart": 1808,
+    "yearEnd": 1809,
+    "url": "https://archives.ladrome.fr/ark:/24626/z94821qbtdsh",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6909",
+    "yearStart": 1809,
+    "yearEnd": 1809,
+    "url": "https://archives.ladrome.fr/ark:/24626/8061r7xk4zgp",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6910",
+    "yearStart": 1809,
+    "yearEnd": 1810,
+    "url": "https://archives.ladrome.fr/ark:/24626/4xqf78b93lks",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6911",
+    "yearStart": 1810,
+    "yearEnd": 1812,
+    "url": "https://archives.ladrome.fr/ark:/24626/b6cd19s32nlr",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6912",
+    "yearStart": 1812,
+    "yearEnd": 1814,
+    "url": "https://archives.ladrome.fr/ark:/24626/9pjx6t7nd543",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6913",
+    "yearStart": 1814,
+    "yearEnd": 1816,
+    "url": "https://archives.ladrome.fr/ark:/24626/qh4brfdzw6nl",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6914",
+    "yearStart": 1816,
+    "yearEnd": 1818,
+    "url": "https://archives.ladrome.fr/ark:/24626/9cbj1v48q75r",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6915",
+    "yearStart": 1818,
+    "yearEnd": 1820,
+    "url": "https://archives.ladrome.fr/ark:/24626/wxjplt93cq2z",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6916",
+    "yearStart": 1820,
+    "yearEnd": 1821,
+    "url": "https://archives.ladrome.fr/ark:/24626/4l9bx0rd8v2h",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6917",
+    "yearStart": 1821,
+    "yearEnd": 1823,
+    "url": "https://archives.ladrome.fr/ark:/24626/3vkbwrdx05c6",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6918",
+    "yearStart": 1823,
+    "yearEnd": 1825,
+    "url": "https://archives.ladrome.fr/ark:/24626/72dp39cwm16q",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6919",
+    "yearStart": 1825,
+    "yearEnd": 1827,
+    "url": "https://archives.ladrome.fr/ark:/24626/1wvl2dp7sxch",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6920",
+    "yearStart": 1827,
+    "yearEnd": 1830,
+    "url": "https://archives.ladrome.fr/ark:/24626/hr0pb5z8g2fq",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6921",
+    "yearStart": 1830,
+    "yearEnd": 1832,
+    "url": "https://archives.ladrome.fr/ark:/24626/6f37vt8p0srg",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6922",
+    "yearStart": 1832,
+    "yearEnd": 1835,
+    "url": "https://archives.ladrome.fr/ark:/24626/lpbhn17cr869",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6923",
+    "yearStart": 1835,
+    "yearEnd": 1837,
+    "url": "https://archives.ladrome.fr/ark:/24626/6w513mkxzvsq",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6924",
+    "yearStart": 1837,
+    "yearEnd": 1838,
+    "url": "https://archives.ladrome.fr/ark:/24626/lgmhw06xs5qt",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6925",
+    "yearStart": 1838,
+    "yearEnd": 1841,
+    "url": "https://archives.ladrome.fr/ark:/24626/stwmn2jq56hr",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6926",
+    "yearStart": 1841,
+    "yearEnd": 1843,
+    "url": "https://archives.ladrome.fr/ark:/24626/c0rk6zjn1bxw",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6927",
+    "yearStart": 1843,
+    "yearEnd": 1846,
+    "url": "https://archives.ladrome.fr/ark:/24626/p5b417n3dw6z",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6928",
+    "yearStart": 1846,
+    "yearEnd": 1848,
+    "url": "https://archives.ladrome.fr/ark:/24626/bq1tj9lfmp38",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6929",
+    "yearStart": 1848,
+    "yearEnd": 1850,
+    "url": "https://archives.ladrome.fr/ark:/24626/w0vdn91tf42r",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6930",
+    "yearStart": 1850,
+    "yearEnd": 1853,
+    "url": "https://archives.ladrome.fr/ark:/24626/02fc5x31kqm8",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6931",
+    "yearStart": 1853,
+    "yearEnd": 1855,
+    "url": "https://archives.ladrome.fr/ark:/24626/j5px6vw03qfc",
+    "digitized": true
+  },
+  {
+    "place": "Crest",
+    "cote": "3 Q 6932",
+    "yearStart": 1855,
+    "yearEnd": 1857,
+    "url": "https://archives.ladrome.fr/ark:/24626/kqx6fg19d3jh",
+    "digitized": true
+  },
+  {
+    "place": "Die",
+    "cote": "3 Q 8265",
+    "yearStart": 1792,
+    "yearEnd": 1792,
+    "url": "https://archives.ladrome.fr/ark:/24626/5w0d7lx34mbc",
+    "digitized": true
+  },
+  {
+    "place": "Die",
+    "cote": "3 Q 8270",
+    "yearStart": 1806,
+    "yearEnd": 1806,
+    "url": "https://archives.ladrome.fr/ark:/24626/btplz7msd941",
+    "digitized": true
+  },
+  {
+    "place": "Die",
+    "cote": "3 Q 8271",
+    "yearStart": 1806,
+    "yearEnd": 1807,
+    "url": "https://archives.ladrome.fr/ark:/24626/hcs17xpd65kt",
+    "digitized": true
+  },
+  {
+    "place": "Die",
+    "cote": "3 Q 8272",
+    "yearStart": 1807,
+    "yearEnd": 1811,
+    "url": "https://archives.ladrome.fr/ark:/24626/1gc38twdrs9j",
+    "digitized": true
+  },
+  {
+    "place": "Die",
+    "cote": "3 Q 8273",
+    "yearStart": 1811,
+    "yearEnd": 1815,
+    "url": "https://archives.ladrome.fr/ark:/24626/3hbpldcfgq98",
+    "digitized": true
+  },
+  {
+    "place": "Die",
+    "cote": "3 Q 8274",
+    "yearStart": 1815,
+    "yearEnd": 1819,
+    "url": "https://archives.ladrome.fr/ark:/24626/3r70gbs2fxz9",
+    "digitized": true
+  },
+  {
+    "place": "Die",
+    "cote": "3 Q 8275",
+    "yearStart": 1819,
+    "yearEnd": 1823,
+    "url": "https://archives.ladrome.fr/ark:/24626/xwd2k1cgt4h8",
+    "digitized": true
+  },
+  {
+    "place": "Die",
+    "cote": "3 Q 8276",
+    "yearStart": 1823,
+    "yearEnd": 1827,
+    "url": "https://archives.ladrome.fr/ark:/24626/q27tkhwl5nbz",
+    "digitized": true
+  },
+  {
+    "place": "Die",
+    "cote": "3 Q 8277",
+    "yearStart": 1827,
+    "yearEnd": 1831,
+    "url": "https://archives.ladrome.fr/ark:/24626/v5wqchj86xns",
+    "digitized": true
+  },
+  {
+    "place": "Die",
+    "cote": "3 Q 8278",
+    "yearStart": 1831,
+    "yearEnd": 1835,
+    "url": "https://archives.ladrome.fr/ark:/24626/nv50crs39h1d",
+    "digitized": true
+  },
+  {
+    "place": "Die",
+    "cote": "3 Q 8279",
+    "yearStart": 1835,
+    "yearEnd": 1839,
+    "url": "https://archives.ladrome.fr/ark:/24626/lq89pj5bnvst",
+    "digitized": true
+  },
+  {
+    "place": "Die",
+    "cote": "3 Q 8280",
+    "yearStart": 1839,
+    "yearEnd": 1843,
+    "url": "https://archives.ladrome.fr/ark:/24626/0flxd7nmwg58",
+    "digitized": true
+  },
+  {
+    "place": "Die",
+    "cote": "3 Q 8281",
+    "yearStart": 1843,
+    "yearEnd": 1849,
+    "url": "https://archives.ladrome.fr/ark:/24626/h4871j03dlwc",
+    "digitized": true
+  },
+  {
+    "place": "Dieulefit",
+    "cote": "3 Q 585",
+    "yearStart": 1807,
+    "yearEnd": 1807,
+    "url": "https://archives.ladrome.fr/ark:/24626/p03d1cx5fb67",
+    "digitized": true
+  },
+  {
+    "place": "Dieulefit",
+    "cote": "3 Q 586",
+    "yearStart": 1807,
+    "yearEnd": 1809,
+    "url": "https://archives.ladrome.fr/ark:/24626/kgb43sqwtfdx",
+    "digitized": true
+  },
+  {
+    "place": "Dieulefit",
+    "cote": "3 Q 587",
+    "yearStart": 1809,
+    "yearEnd": 1812,
+    "url": "https://archives.ladrome.fr/ark:/24626/cwd2bk9p8mln",
+    "digitized": true
+  },
+  {
+    "place": "Dieulefit",
+    "cote": "3 Q 588",
+    "yearStart": 1812,
+    "yearEnd": 1816,
+    "url": "https://archives.ladrome.fr/ark:/24626/wqj1tl6kh408",
+    "digitized": true
+  },
+  {
+    "place": "Dieulefit",
+    "cote": "3 Q 589",
+    "yearStart": 1816,
+    "yearEnd": 1822,
+    "url": "https://archives.ladrome.fr/ark:/24626/fk1mdhg0s4v5",
+    "digitized": true
+  },
+  {
+    "place": "Dieulefit",
+    "cote": "3 Q 590",
+    "yearStart": 1822,
+    "yearEnd": 1828,
+    "url": "https://archives.ladrome.fr/ark:/24626/dx2r4cj0l8gz",
+    "digitized": true
+  },
+  {
+    "place": "Dieulefit",
+    "cote": "3 Q 591",
+    "yearStart": 1828,
+    "yearEnd": 1830,
+    "url": "https://archives.ladrome.fr/ark:/24626/mbh518403gk2",
+    "digitized": true
+  },
+  {
+    "place": "Dieulefit",
+    "cote": "3 Q 592",
+    "yearStart": 1830,
+    "yearEnd": 1832,
+    "url": "https://archives.ladrome.fr/ark:/24626/2159w86mnv7b",
+    "digitized": true
+  },
+  {
+    "place": "Dieulefit",
+    "cote": "3 Q 593",
+    "yearStart": 1832,
+    "yearEnd": 1834,
+    "url": "https://archives.ladrome.fr/ark:/24626/9hvqnwbklxjc",
+    "digitized": true
+  },
+  {
+    "place": "Dieulefit",
+    "cote": "3 Q 594",
+    "yearStart": 1834,
+    "yearEnd": 1837,
+    "url": "https://archives.ladrome.fr/ark:/24626/d3lrzwb8n5sx",
+    "digitized": true
+  },
+  {
+    "place": "Dieulefit",
+    "cote": "3 Q 595",
+    "yearStart": 1837,
+    "yearEnd": 1839,
+    "url": "https://archives.ladrome.fr/ark:/24626/hc5nktmw320s",
+    "digitized": true
+  },
+  {
+    "place": "Dieulefit",
+    "cote": "3 Q 596",
+    "yearStart": 1839,
+    "yearEnd": 1841,
+    "url": "https://archives.ladrome.fr/ark:/24626/q6m1jcz0gk78",
+    "digitized": true
+  },
+  {
+    "place": "Dieulefit",
+    "cote": "3 Q 597",
+    "yearStart": 1841,
+    "yearEnd": 1843,
+    "url": "https://archives.ladrome.fr/ark:/24626/qtcxhs27mkjp",
+    "digitized": true
+  },
+  {
+    "place": "Dieulefit",
+    "cote": "3 Q 598",
+    "yearStart": 1843,
+    "yearEnd": 1846,
+    "url": "https://archives.ladrome.fr/ark:/24626/chkjd1x23tlq",
+    "digitized": true
+  },
+  {
+    "place": "Dieulefit",
+    "cote": "3 Q 599",
+    "yearStart": 1846,
+    "yearEnd": 1849,
+    "url": "https://archives.ladrome.fr/ark:/24626/cg0kdq725l3x",
+    "digitized": true
+  },
+  {
+    "place": "Grand-Serre",
+    "cote": "3 Q 4858",
+    "yearStart": 1791,
+    "yearEnd": 1791,
+    "url": "https://archives.ladrome.fr/ark:/24626/0cmghj3vlxtk",
+    "digitized": true
+  },
+  {
+    "place": "Grand-Serre",
+    "cote": "3 Q 4863",
+    "yearStart": 1807,
+    "yearEnd": 1807,
+    "url": "https://archives.ladrome.fr/ark:/24626/8vd9xhnc6pj4",
+    "digitized": true
+  },
+  {
+    "place": "Grand-Serre",
+    "cote": "3 Q 4864",
+    "yearStart": 1807,
+    "yearEnd": 1808,
+    "url": "https://archives.ladrome.fr/ark:/24626/fcs72x5jklrm",
+    "digitized": true
+  },
+  {
+    "place": "Grand-Serre",
+    "cote": "3 Q 4865",
+    "yearStart": 1808,
+    "yearEnd": 1810,
+    "url": "https://archives.ladrome.fr/ark:/24626/j15f403w7z82",
+    "digitized": true
+  },
+  {
+    "place": "Grand-Serre",
+    "cote": "3 Q 4866",
+    "yearStart": 1810,
+    "yearEnd": 1816,
+    "url": "https://archives.ladrome.fr/ark:/24626/mvnxdpjs5fgk",
+    "digitized": true
+  },
+  {
+    "place": "Grand-Serre",
+    "cote": "3 Q 4867",
+    "yearStart": 1816,
+    "yearEnd": 1819,
+    "url": "https://archives.ladrome.fr/ark:/24626/64l0zqc3dh79",
+    "digitized": true
+  },
+  {
+    "place": "Grand-Serre",
+    "cote": "3 Q 4868",
+    "yearStart": 1819,
+    "yearEnd": 1824,
+    "url": "https://archives.ladrome.fr/ark:/24626/5xhq12wgdk04",
+    "digitized": true
+  },
+  {
+    "place": "Grand-Serre",
+    "cote": "3 Q 4869",
+    "yearStart": 1824,
+    "yearEnd": 1828,
+    "url": "https://archives.ladrome.fr/ark:/24626/rshvkq9jgb05",
+    "digitized": true
+  },
+  {
+    "place": "Grand-Serre",
+    "cote": "3 Q 4870",
+    "yearStart": 1828,
+    "yearEnd": 1832,
+    "url": "https://archives.ladrome.fr/ark:/24626/4gz8btskq56h",
+    "digitized": true
+  },
+  {
+    "place": "Grand-Serre",
+    "cote": "3 Q 4871",
+    "yearStart": 1832,
+    "yearEnd": 1834,
+    "url": "https://archives.ladrome.fr/ark:/24626/m43npkqdz6ws",
+    "digitized": true
+  },
+  {
+    "place": "Grand-Serre",
+    "cote": "3 Q 4872",
+    "yearStart": 1834,
+    "yearEnd": 1838,
+    "url": "https://archives.ladrome.fr/ark:/24626/ckzwjsrml7bv",
+    "digitized": true
+  },
+  {
+    "place": "Grand-Serre",
+    "cote": "3 Q 4873",
+    "yearStart": 1838,
+    "yearEnd": 1841,
+    "url": "https://archives.ladrome.fr/ark:/24626/9q16k0x5js8c",
+    "digitized": true
+  },
+  {
+    "place": "Grand-Serre",
+    "cote": "3 Q 4874",
+    "yearStart": 1841,
+    "yearEnd": 1844,
+    "url": "https://archives.ladrome.fr/ark:/24626/d45thkl0p7zg",
+    "digitized": true
+  },
+  {
+    "place": "Grand-Serre",
+    "cote": "3 Q 4875",
+    "yearStart": 1844,
+    "yearEnd": 1848,
+    "url": "https://archives.ladrome.fr/ark:/24626/z3kh80fm2brv",
+    "digitized": true
+  },
+  {
+    "place": "Grand-Serre",
+    "cote": "3 Q 4902",
+    "yearStart": 1925,
+    "yearEnd": 1925,
+    "url": "https://archives.ladrome.fr/ark:/24626/q0wlrf67kvb8",
+    "digitized": true
+  },
+  {
+    "place": "Grignan",
+    "cote": "3 Q 744",
+    "yearStart": 1809,
+    "yearEnd": 1812,
+    "url": "https://archives.ladrome.fr/ark:/24626/zljrpfm8vt19",
+    "digitized": true
+  },
+  {
+    "place": "Grignan",
+    "cote": "3 Q 745",
+    "yearStart": 1817,
+    "yearEnd": 1820,
+    "url": "https://archives.ladrome.fr/ark:/24626/13mvslqkjgp7",
+    "digitized": true
+  },
+  {
+    "place": "Grignan",
+    "cote": "3 Q 746",
+    "yearStart": 1820,
+    "yearEnd": 1824,
+    "url": "https://archives.ladrome.fr/ark:/24626/l731xmtg6bk2",
+    "digitized": true
+  },
+  {
+    "place": "La Chapelle-en-Vercors",
+    "cote": "3 Q 9260",
+    "yearStart": 1833,
+    "yearEnd": 1836,
+    "url": "https://archives.ladrome.fr/ark:/24626/gt71rc5q2fdz",
+    "digitized": true
+  },
+  {
+    "place": "La Chapelle-en-Vercors",
+    "cote": "3 Q 9261",
+    "yearStart": 1836,
+    "yearEnd": 1841,
+    "url": "https://archives.ladrome.fr/ark:/24626/ntpdq8k9hfsv",
+    "digitized": true
+  },
+  {
+    "place": "La Chapelle-en-Vercors",
+    "cote": "3 Q 9262",
+    "yearStart": 1841,
+    "yearEnd": 1845,
+    "url": "https://archives.ladrome.fr/ark:/24626/8b5sq07z9f26",
+    "digitized": true
+  },
+  {
+    "place": "La Chapelle-en-Vercors",
+    "cote": "3 Q 9263",
+    "yearStart": 1845,
+    "yearEnd": 1849,
+    "url": "https://archives.ladrome.fr/ark:/24626/p5jb3whmf827",
+    "digitized": true
+  },
+  {
+    "place": "La Motte-Chalancon",
+    "cote": "3 Q 7668",
+    "yearStart": 1807,
+    "yearEnd": 1807,
+    "url": "https://archives.ladrome.fr/ark:/24626/mwqg12xt69dr",
+    "digitized": true
+  },
+  {
+    "place": "La Motte-Chalancon",
+    "cote": "3 Q 7669",
+    "yearStart": 1807,
+    "yearEnd": 1809,
+    "url": "https://archives.ladrome.fr/ark:/24626/zplhc713fwq6",
+    "digitized": true
+  },
+  {
+    "place": "La Motte-Chalancon",
+    "cote": "3 Q 7670",
+    "yearStart": 1809,
+    "yearEnd": 1811,
+    "url": "https://archives.ladrome.fr/ark:/24626/g0rsv2clk89h",
+    "digitized": true
+  },
+  {
+    "place": "La Motte-Chalancon",
+    "cote": "3 Q 7671",
+    "yearStart": 1811,
+    "yearEnd": 1816,
+    "url": "https://archives.ladrome.fr/ark:/24626/t4nv37h592kp",
+    "digitized": true
+  },
+  {
+    "place": "La Motte-Chalancon",
+    "cote": "3 Q 7672",
+    "yearStart": 1816,
+    "yearEnd": 1822,
+    "url": "https://archives.ladrome.fr/ark:/24626/x1khv4m86p7w",
+    "digitized": true
+  },
+  {
+    "place": "La Motte-Chalancon",
+    "cote": "3 Q 7673",
+    "yearStart": 1822,
+    "yearEnd": 1827,
+    "url": "https://archives.ladrome.fr/ark:/24626/23dz659whm8k",
+    "digitized": true
+  },
+  {
+    "place": "La Motte-Chalancon",
+    "cote": "3 Q 7674",
+    "yearStart": 1828,
+    "yearEnd": 1830,
+    "url": "https://archives.ladrome.fr/ark:/24626/bzmf6d95cjt7",
+    "digitized": true
+  },
+  {
+    "place": "La Motte-Chalancon",
+    "cote": "3 Q 7675",
+    "yearStart": 1830,
+    "yearEnd": 1832,
+    "url": "https://archives.ladrome.fr/ark:/24626/3wx84z61dks0",
+    "digitized": true
+  },
+  {
+    "place": "La Motte-Chalancon",
+    "cote": "3 Q 7676",
+    "yearStart": 1832,
+    "yearEnd": 1834,
+    "url": "https://archives.ladrome.fr/ark:/24626/ct26pk4sfx0m",
+    "digitized": true
+  },
+  {
+    "place": "La Motte-Chalancon",
+    "cote": "3 Q 7677",
+    "yearStart": 1834,
+    "yearEnd": 1836,
+    "url": "https://archives.ladrome.fr/ark:/24626/tk97lm4wvgrz",
+    "digitized": true
+  },
+  {
+    "place": "La Motte-Chalancon",
+    "cote": "3 Q 7678",
+    "yearStart": 1836,
+    "yearEnd": 1839,
+    "url": "https://archives.ladrome.fr/ark:/24626/qgs5mj9b62f7",
+    "digitized": true
+  },
+  {
+    "place": "La Motte-Chalancon",
+    "cote": "3 Q 7679",
+    "yearStart": 1839,
+    "yearEnd": 1841,
+    "url": "https://archives.ladrome.fr/ark:/24626/mq6tvglkc1fx",
+    "digitized": true
+  },
+  {
+    "place": "La Motte-Chalancon",
+    "cote": "3 Q 7680",
+    "yearStart": 1841,
+    "yearEnd": 1844,
+    "url": "https://archives.ladrome.fr/ark:/24626/9jlgrnpbs3xw",
+    "digitized": true
+  },
+  {
+    "place": "La Motte-Chalancon",
+    "cote": "3 Q 7681",
+    "yearStart": 1844,
+    "yearEnd": 1846,
+    "url": "https://archives.ladrome.fr/ark:/24626/bzdxf8p4hnwv",
+    "digitized": true
+  },
+  {
+    "place": "La Motte-Chalancon",
+    "cote": "3 Q 7682",
+    "yearStart": 1846,
+    "yearEnd": 1849,
+    "url": "https://archives.ladrome.fr/ark:/24626/3vjzml162hnq",
+    "digitized": true
+  },
+  {
+    "place": "Loriol-sur-Drôme",
+    "cote": "3 Q 775",
+    "yearStart": 1806,
+    "yearEnd": 1806,
+    "url": "https://archives.ladrome.fr/ark:/24626/09h6bcknm5qp",
+    "digitized": true
+  },
+  {
+    "place": "Loriol-sur-Drôme",
+    "cote": "3 Q 776",
+    "yearStart": 1806,
+    "yearEnd": 1811,
+    "url": "https://archives.ladrome.fr/ark:/24626/6xqr357g0md4",
+    "digitized": true
+  },
+  {
+    "place": "Loriol-sur-Drôme",
+    "cote": "3 Q 777",
+    "yearStart": 1811,
+    "yearEnd": 1818,
+    "url": "https://archives.ladrome.fr/ark:/24626/4vw1p9g6xqdj",
+    "digitized": true
+  },
+  {
+    "place": "Loriol-sur-Drôme",
+    "cote": "3 Q 778",
+    "yearStart": 1818,
+    "yearEnd": 1824,
+    "url": "https://archives.ladrome.fr/ark:/24626/q014bvmpwxjn",
+    "digitized": true
+  },
+  {
+    "place": "Loriol-sur-Drôme",
+    "cote": "3 Q 779",
+    "yearStart": 1824,
+    "yearEnd": 1829,
+    "url": "https://archives.ladrome.fr/ark:/24626/g35fm94bkl0q",
+    "digitized": true
+  },
+  {
+    "place": "Loriol-sur-Drôme",
+    "cote": "3 Q 780",
+    "yearStart": 1829,
+    "yearEnd": 1832,
+    "url": "https://archives.ladrome.fr/ark:/24626/5cjt78n6xpk9",
+    "digitized": true
+  },
+  {
+    "place": "Loriol-sur-Drôme",
+    "cote": "3 Q 781",
+    "yearStart": 1832,
+    "yearEnd": 1834,
+    "url": "https://archives.ladrome.fr/ark:/24626/n8pzsdxmchqw",
+    "digitized": true
+  },
+  {
+    "place": "Loriol-sur-Drôme",
+    "cote": "3 Q 782",
+    "yearStart": 1834,
+    "yearEnd": 1837,
+    "url": "https://archives.ladrome.fr/ark:/24626/nvt64jgcf7mx",
+    "digitized": true
+  },
+  {
+    "place": "Loriol-sur-Drôme",
+    "cote": "3 Q 783",
+    "yearStart": 1837,
+    "yearEnd": 1840,
+    "url": "https://archives.ladrome.fr/ark:/24626/pt97wb186dcr",
+    "digitized": true
+  },
+  {
+    "place": "Loriol-sur-Drôme",
+    "cote": "3 Q 784",
+    "yearStart": 1840,
+    "yearEnd": 1842,
+    "url": "https://archives.ladrome.fr/ark:/24626/m0f1cghnqw73",
+    "digitized": true
+  },
+  {
+    "place": "Loriol-sur-Drôme",
+    "cote": "3 Q 785",
+    "yearStart": 1842,
+    "yearEnd": 1847,
+    "url": "https://archives.ladrome.fr/ark:/24626/4f5wkhzrbxm6",
+    "digitized": true
+  },
+  {
+    "place": "Loriol-sur-Drôme",
+    "cote": "3 Q 3984",
+    "yearStart": 1862,
+    "yearEnd": 1864,
+    "url": "https://archives.ladrome.fr/ark:/24626/zjmcpxghrb4v",
+    "digitized": true
+  },
+  {
+    "place": "Luc-en-Diois",
+    "cote": "3 Q 7410",
+    "yearStart": 1846,
+    "yearEnd": 1849,
+    "url": "https://archives.ladrome.fr/ark:/24626/3j08s4vlbwzm",
+    "digitized": true
+  },
+  {
+    "place": "Marsanne",
+    "cote": "3 Q 947",
+    "yearStart": 1828,
+    "yearEnd": 1830,
+    "url": "https://archives.ladrome.fr/ark:/24626/dx34zcwjgtvp",
+    "digitized": true
+  },
+  {
+    "place": "Marsanne",
+    "cote": "3 Q 948",
+    "yearStart": 1830,
+    "yearEnd": 1833,
+    "url": "https://archives.ladrome.fr/ark:/24626/8xnfg1l7swk0",
+    "digitized": true
+  },
+  {
+    "place": "Marsanne",
+    "cote": "3 Q 949",
+    "yearStart": 1833,
+    "yearEnd": 1836,
+    "url": "https://archives.ladrome.fr/ark:/24626/fb25pj04xmch",
+    "digitized": true
+  },
+  {
+    "place": "Marsanne",
+    "cote": "3 Q 950",
+    "yearStart": 1836,
+    "yearEnd": 1838,
+    "url": "https://archives.ladrome.fr/ark:/24626/4prlxmbnj0kg",
+    "digitized": true
+  },
+  {
+    "place": "Marsanne",
+    "cote": "3 Q 951",
+    "yearStart": 1838,
+    "yearEnd": 1840,
+    "url": "https://archives.ladrome.fr/ark:/24626/d0lm9rfc4b81",
+    "digitized": true
+  },
+  {
+    "place": "Marsanne",
+    "cote": "3 Q 952",
+    "yearStart": 1840,
+    "yearEnd": 1841,
+    "url": "https://archives.ladrome.fr/ark:/24626/4z8h2dx09s1k",
+    "digitized": true
+  },
+  {
+    "place": "Marsanne",
+    "cote": "3 Q 953",
+    "yearStart": 1841,
+    "yearEnd": 1843,
+    "url": "https://archives.ladrome.fr/ark:/24626/zmgndqt6xbr0",
+    "digitized": true
+  },
+  {
+    "place": "Marsanne",
+    "cote": "3 Q 954",
+    "yearStart": 1843,
+    "yearEnd": 1846,
+    "url": "https://archives.ladrome.fr/ark:/24626/m7cxk08w1946",
+    "digitized": true
+  },
+  {
+    "place": "Marsanne",
+    "cote": "3 Q 955",
+    "yearStart": 1846,
+    "yearEnd": 1848,
+    "url": "https://archives.ladrome.fr/ark:/24626/k952rmtczw73",
+    "digitized": true
+  },
+  {
+    "place": "Montélimar",
+    "cote": "3 Q 1249",
+    "yearStart": 1807,
+    "yearEnd": 1807,
+    "url": "https://archives.ladrome.fr/ark:/24626/30clv6qxfn4r",
+    "digitized": true
+  },
+  {
+    "place": "Montélimar",
+    "cote": "3 Q 1250",
+    "yearStart": 1807,
+    "yearEnd": 1809,
+    "url": "https://archives.ladrome.fr/ark:/24626/52z31ldrtnk8",
+    "digitized": true
+  },
+  {
+    "place": "Montélimar",
+    "cote": "3 Q 1251",
+    "yearStart": 1809,
+    "yearEnd": 1810,
+    "url": "https://archives.ladrome.fr/ark:/24626/2vn7bw14f93s",
+    "digitized": true
+  },
+  {
+    "place": "Montélimar",
+    "cote": "3 Q 1252",
+    "yearStart": 1810,
+    "yearEnd": 1812,
+    "url": "https://archives.ladrome.fr/ark:/24626/clw5sgx6h7tz",
+    "digitized": true
+  },
+  {
+    "place": "Montélimar",
+    "cote": "3 Q 1253",
+    "yearStart": 1812,
+    "yearEnd": 1814,
+    "url": "https://archives.ladrome.fr/ark:/24626/v847xkdc1tn5",
+    "digitized": true
+  },
+  {
+    "place": "Montélimar",
+    "cote": "3 Q 1254",
+    "yearStart": 1814,
+    "yearEnd": 1817,
+    "url": "https://archives.ladrome.fr/ark:/24626/j34cnql6tr05",
+    "digitized": true
+  },
+  {
+    "place": "Montélimar",
+    "cote": "3 Q 1255",
+    "yearStart": 1817,
+    "yearEnd": 1821,
+    "url": "https://archives.ladrome.fr/ark:/24626/p2b5m7gx0169",
+    "digitized": true
+  },
+  {
+    "place": "Montélimar",
+    "cote": "3 Q 1256",
+    "yearStart": 1821,
+    "yearEnd": 1824,
+    "url": "https://archives.ladrome.fr/ark:/24626/2lcwfvqp3dgs",
+    "digitized": true
+  },
+  {
+    "place": "Montélimar",
+    "cote": "3 Q 1257",
+    "yearStart": 1824,
+    "yearEnd": 1827,
+    "url": "https://archives.ladrome.fr/ark:/24626/w65k9jrlq4tm",
+    "digitized": true
+  },
+  {
+    "place": "Montélimar",
+    "cote": "3 Q 1258",
+    "yearStart": 1827,
+    "yearEnd": 1830,
+    "url": "https://archives.ladrome.fr/ark:/24626/nd1j206zl39m",
+    "digitized": true
+  },
+  {
+    "place": "Montélimar",
+    "cote": "3 Q 1260",
+    "yearStart": 1835,
+    "yearEnd": 1837,
+    "url": "https://archives.ladrome.fr/ark:/24626/stqvj9mxw72c",
+    "digitized": true
+  },
+  {
+    "place": "Montélimar",
+    "cote": "3 Q 1261",
+    "yearStart": 1837,
+    "yearEnd": 1840,
+    "url": "https://archives.ladrome.fr/ark:/24626/6pgtz3m8c47l",
+    "digitized": true
+  },
+  {
+    "place": "Montélimar",
+    "cote": "3 Q 1262",
+    "yearStart": 1840,
+    "yearEnd": 1842,
+    "url": "https://archives.ladrome.fr/ark:/24626/14b72wzkqcs9",
+    "digitized": true
+  },
+  {
+    "place": "Montélimar",
+    "cote": "3 Q 1263",
+    "yearStart": 1842,
+    "yearEnd": 1846,
+    "url": "https://archives.ladrome.fr/ark:/24626/jc6xk5dhtngb",
+    "digitized": true
+  },
+  {
+    "place": "Montélimar",
+    "cote": "3 Q 1264",
+    "yearStart": 1846,
+    "yearEnd": 1849,
+    "url": "https://archives.ladrome.fr/ark:/24626/ktn419pvr627",
+    "digitized": true
+  },
+  {
+    "place": "Montélimar",
+    "cote": "3 Q 12276",
+    "yearStart": 1882,
+    "yearEnd": 1883,
+    "url": "https://archives.ladrome.fr/ark:/24626/nvl6ps820dqw",
+    "digitized": true
+  },
+  {
+    "place": "Montélimar",
+    "cote": "3 Q 12293",
+    "yearStart": 1898,
+    "yearEnd": 1898,
+    "url": "https://archives.ladrome.fr/ark:/24626/zqn8pgw4t2vl",
+    "digitized": true
+  },
+  {
+    "place": "Nyons",
+    "cote": "3 Q 6189",
+    "yearStart": 1807,
+    "yearEnd": 1807,
+    "url": "https://archives.ladrome.fr/ark:/24626/ph2kxbl9rn3f",
+    "digitized": true
+  },
+  {
+    "place": "Nyons",
+    "cote": "3 Q 6190",
+    "yearStart": 1807,
+    "yearEnd": 1808,
+    "url": "https://archives.ladrome.fr/ark:/24626/vchpr5jq47sd",
+    "digitized": true
+  },
+  {
+    "place": "Nyons",
+    "cote": "3 Q 6191",
+    "yearStart": 1808,
+    "yearEnd": 1810,
+    "url": "https://archives.ladrome.fr/ark:/24626/7tfm1hsrwj6x",
+    "digitized": true
+  },
+  {
+    "place": "Nyons",
+    "cote": "3 Q 6192",
+    "yearStart": 1810,
+    "yearEnd": 1813,
+    "url": "https://archives.ladrome.fr/ark:/24626/2d4ghr913lws",
+    "digitized": true
+  },
+  {
+    "place": "Nyons",
+    "cote": "3 Q 6193",
+    "yearStart": 1813,
+    "yearEnd": 1816,
+    "url": "https://archives.ladrome.fr/ark:/24626/2cxrbw1m8690",
+    "digitized": true
+  },
+  {
+    "place": "Nyons",
+    "cote": "3 Q 6194",
+    "yearStart": 1816,
+    "yearEnd": 1819,
+    "url": "https://archives.ladrome.fr/ark:/24626/h8blw7d39sv6",
+    "digitized": true
+  },
+  {
+    "place": "Nyons",
+    "cote": "3 Q 6195",
+    "yearStart": 1819,
+    "yearEnd": 1822,
+    "url": "https://archives.ladrome.fr/ark:/24626/7kn1wxb8z326",
+    "digitized": true
+  },
+  {
+    "place": "Nyons",
+    "cote": "3 Q 6196",
+    "yearStart": 1822,
+    "yearEnd": 1824,
+    "url": "https://archives.ladrome.fr/ark:/24626/vm4gx37btr8h",
+    "digitized": true
+  },
+  {
+    "place": "Nyons",
+    "cote": "3 Q 6197",
+    "yearStart": 1824,
+    "yearEnd": 1827,
+    "url": "https://archives.ladrome.fr/ark:/24626/l9p84bsnd2zj",
+    "digitized": true
+  },
+  {
+    "place": "Nyons",
+    "cote": "3 Q 6198",
+    "yearStart": 1827,
+    "yearEnd": 1830,
+    "url": "https://archives.ladrome.fr/ark:/24626/t47xj31ps6wg",
+    "digitized": true
+  },
+  {
+    "place": "Nyons",
+    "cote": "3 Q 6199",
+    "yearStart": 1830,
+    "yearEnd": 1832,
+    "url": "https://archives.ladrome.fr/ark:/24626/sqrtm3c618xg",
+    "digitized": true
+  },
+  {
+    "place": "Nyons",
+    "cote": "3 Q 6200",
+    "yearStart": 1832,
+    "yearEnd": 1834,
+    "url": "https://archives.ladrome.fr/ark:/24626/khwx19jdg4c3",
+    "digitized": true
+  },
+  {
+    "place": "Nyons",
+    "cote": "3 Q 6201",
+    "yearStart": 1834,
+    "yearEnd": 1837,
+    "url": "https://archives.ladrome.fr/ark:/24626/hw7ctbvsdqp0",
+    "digitized": true
+  },
+  {
+    "place": "Nyons",
+    "cote": "3 Q 6202",
+    "yearStart": 1837,
+    "yearEnd": 1840,
+    "url": "https://archives.ladrome.fr/ark:/24626/kzwdnx12sqf8",
+    "digitized": true
+  },
+  {
+    "place": "Nyons",
+    "cote": "3 Q 6203",
+    "yearStart": 1840,
+    "yearEnd": 1844,
+    "url": "https://archives.ladrome.fr/ark:/24626/dtm0bw9ls3g6",
+    "digitized": true
+  },
+  {
+    "place": "Nyons",
+    "cote": "3 Q 6204",
+    "yearStart": 1844,
+    "yearEnd": 1848,
+    "url": "https://archives.ladrome.fr/ark:/24626/4gtpbfr8qmv1",
+    "digitized": true
+  },
+  {
+    "place": "Pierrelatte",
+    "cote": "3 Q 12466",
+    "yearStart": 1938,
+    "yearEnd": 1939,
+    "url": "https://archives.ladrome.fr/ark:/24626/nd0wt7x4rg9j",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10541",
+    "yearStart": 1791,
+    "yearEnd": 1791,
+    "url": "https://archives.ladrome.fr/ark:/24626/gbfq1pc8wsvr",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10549",
+    "yearStart": 1806,
+    "yearEnd": 1806,
+    "url": "https://archives.ladrome.fr/ark:/24626/m70tpnqbc18g",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10550",
+    "yearStart": 1806,
+    "yearEnd": 1807,
+    "url": "https://archives.ladrome.fr/ark:/24626/vs9m06bc25zh",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10551",
+    "yearStart": 1807,
+    "yearEnd": 1808,
+    "url": "https://archives.ladrome.fr/ark:/24626/dprg5fqnlj81",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10552",
+    "yearStart": 1808,
+    "yearEnd": 1809,
+    "url": "https://archives.ladrome.fr/ark:/24626/0fcg9xm7vhpj",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10553",
+    "yearStart": 1809,
+    "yearEnd": 1810,
+    "url": "https://archives.ladrome.fr/ark:/24626/p3v6hbztr7c5",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10554",
+    "yearStart": 1810,
+    "yearEnd": 1810,
+    "url": "https://archives.ladrome.fr/ark:/24626/vt29l7db356n",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10555",
+    "yearStart": 1810,
+    "yearEnd": 1812,
+    "url": "https://archives.ladrome.fr/ark:/24626/1glb2pqcw470",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10556",
+    "yearStart": 1812,
+    "yearEnd": 1814,
+    "url": "https://archives.ladrome.fr/ark:/24626/9k15gf2tc80s",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10557",
+    "yearStart": 1814,
+    "yearEnd": 1816,
+    "url": "https://archives.ladrome.fr/ark:/24626/3cr459jlpm26",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10558",
+    "yearStart": 1816,
+    "yearEnd": 1818,
+    "url": "https://archives.ladrome.fr/ark:/24626/l4dkc2wh85z9",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10559",
+    "yearStart": 1818,
+    "yearEnd": 1820,
+    "url": "https://archives.ladrome.fr/ark:/24626/1fjdwlh0qs43",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10560",
+    "yearStart": 1820,
+    "yearEnd": 1822,
+    "url": "https://archives.ladrome.fr/ark:/24626/rldsgckmjvt0",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10561",
+    "yearStart": 1822,
+    "yearEnd": 1823,
+    "url": "https://archives.ladrome.fr/ark:/24626/m2q0xwg7rslz",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10562",
+    "yearStart": 1823,
+    "yearEnd": 1825,
+    "url": "https://archives.ladrome.fr/ark:/24626/hjckdg19zbpx",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10563",
+    "yearStart": 1825,
+    "yearEnd": 1826,
+    "url": "https://archives.ladrome.fr/ark:/24626/95zlxs3tv87q",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10564",
+    "yearStart": 1826,
+    "yearEnd": 1828,
+    "url": "https://archives.ladrome.fr/ark:/24626/fwbcgzp2976n",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10565",
+    "yearStart": 1828,
+    "yearEnd": 1830,
+    "url": "https://archives.ladrome.fr/ark:/24626/lsc0ngx18wf9",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10566",
+    "yearStart": 1830,
+    "yearEnd": 1832,
+    "url": "https://archives.ladrome.fr/ark:/24626/jgk1zc52l7xr",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10567",
+    "yearStart": 1832,
+    "yearEnd": 1833,
+    "url": "https://archives.ladrome.fr/ark:/24626/b1hfczdx8pv2",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10568",
+    "yearStart": 1833,
+    "yearEnd": 1834,
+    "url": "https://archives.ladrome.fr/ark:/24626/c6n8kv9jpwq7",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10569",
+    "yearStart": 1834,
+    "yearEnd": 1836,
+    "url": "https://archives.ladrome.fr/ark:/24626/1cstmf6vd2rz",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10570",
+    "yearStart": 1836,
+    "yearEnd": 1837,
+    "url": "https://archives.ladrome.fr/ark:/24626/n1jdl9hbwfqz",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10571",
+    "yearStart": 1837,
+    "yearEnd": 1839,
+    "url": "https://archives.ladrome.fr/ark:/24626/cvwj27t4h6mz",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10572",
+    "yearStart": 1839,
+    "yearEnd": 1840,
+    "url": "https://archives.ladrome.fr/ark:/24626/k3xdcfq6svjg",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10573",
+    "yearStart": 1840,
+    "yearEnd": 1842,
+    "url": "https://archives.ladrome.fr/ark:/24626/zm0t3b7fqvsj",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10574",
+    "yearStart": 1842,
+    "yearEnd": 1845,
+    "url": "https://archives.ladrome.fr/ark:/24626/xsbtl27139m5",
+    "digitized": true
+  },
+  {
+    "place": "Romans-sur-Isère",
+    "cote": "3 Q 10575",
+    "yearStart": 1845,
+    "yearEnd": 1848,
+    "url": "https://archives.ladrome.fr/ark:/24626/4r07jz3t85mc",
+    "digitized": true
+  },
+  {
+    "place": "Rémuzat",
+    "cote": "3 Q 5505",
+    "yearStart": 1824,
+    "yearEnd": 1831,
+    "url": "https://archives.ladrome.fr/ark:/24626/bdr9w24m0n6k",
+    "digitized": true
+  },
+  {
+    "place": "Rémuzat",
+    "cote": "3 Q 5506",
+    "yearStart": 1831,
+    "yearEnd": 1834,
+    "url": "https://archives.ladrome.fr/ark:/24626/s40vt9zrw8dx",
+    "digitized": true
+  },
+  {
+    "place": "Rémuzat",
+    "cote": "3 Q 5507",
+    "yearStart": 1834,
+    "yearEnd": 1837,
+    "url": "https://archives.ladrome.fr/ark:/24626/vgqb7lt1fnz9",
+    "digitized": true
+  },
+  {
+    "place": "Rémuzat",
+    "cote": "3 Q 5508",
+    "yearStart": 1837,
+    "yearEnd": 1840,
+    "url": "https://archives.ladrome.fr/ark:/24626/3kfmn2076qtj",
+    "digitized": true
+  },
+  {
+    "place": "Rémuzat",
+    "cote": "3 Q 5509",
+    "yearStart": 1840,
+    "yearEnd": 1844,
+    "url": "https://archives.ladrome.fr/ark:/24626/2psqf38b0x5d",
+    "digitized": true
+  },
+  {
+    "place": "Rémuzat",
+    "cote": "3 Q 5510",
+    "yearStart": 1844,
+    "yearEnd": 1848,
+    "url": "https://archives.ladrome.fr/ark:/24626/fwh701rx3cqz",
+    "digitized": true
+  },
+  {
+    "place": "Saillans",
+    "cote": "3 Q 7867",
+    "yearStart": 1809,
+    "yearEnd": 1813,
+    "url": "https://archives.ladrome.fr/ark:/24626/8vw792bjkhts",
+    "digitized": true
+  },
+  {
+    "place": "Saillans",
+    "cote": "3 Q 7868",
+    "yearStart": 1813,
+    "yearEnd": 1820,
+    "url": "https://archives.ladrome.fr/ark:/24626/v9tf4pw03n25",
+    "digitized": true
+  },
+  {
+    "place": "Saillans",
+    "cote": "3 Q 7869",
+    "yearStart": 1820,
+    "yearEnd": 1826,
+    "url": "https://archives.ladrome.fr/ark:/24626/hfb73rvs5861",
+    "digitized": true
+  },
+  {
+    "place": "Saillans",
+    "cote": "3 Q 7870",
+    "yearStart": 1826,
+    "yearEnd": 1834,
+    "url": "https://archives.ladrome.fr/ark:/24626/zw87xmhnqfp4",
+    "digitized": true
+  },
+  {
+    "place": "Saillans",
+    "cote": "3 Q 7871",
+    "yearStart": 1834,
+    "yearEnd": 1837,
+    "url": "https://archives.ladrome.fr/ark:/24626/vr1b94fngcj2",
+    "digitized": true
+  },
+  {
+    "place": "Saillans",
+    "cote": "3 Q 7872",
+    "yearStart": 1837,
+    "yearEnd": 1841,
+    "url": "https://archives.ladrome.fr/ark:/24626/s2t59wjrl07f",
+    "digitized": true
+  },
+  {
+    "place": "Saillans",
+    "cote": "3 Q 7873",
+    "yearStart": 1841,
+    "yearEnd": 1844,
+    "url": "https://archives.ladrome.fr/ark:/24626/rvx5z4c2mtnf",
+    "digitized": true
+  },
+  {
+    "place": "Saillans",
+    "cote": "3 Q 7874",
+    "yearStart": 1844,
+    "yearEnd": 1847,
+    "url": "https://archives.ladrome.fr/ark:/24626/d2kfxs89r7hn",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Donat-sur-l'Herbasse",
+    "cote": "3 Q 9525",
+    "yearStart": 1806,
+    "yearEnd": 1806,
+    "url": "https://archives.ladrome.fr/ark:/24626/vph58b3dq14s",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Donat-sur-l'Herbasse",
+    "cote": "3 Q 9526",
+    "yearStart": 1806,
+    "yearEnd": 1807,
+    "url": "https://archives.ladrome.fr/ark:/24626/7qs2vbm3nw80",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Donat-sur-l'Herbasse",
+    "cote": "3 Q 9527",
+    "yearStart": 1807,
+    "yearEnd": 1809,
+    "url": "https://archives.ladrome.fr/ark:/24626/qdxtf7zl1p3b",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Donat-sur-l'Herbasse",
+    "cote": "3 Q 9528",
+    "yearStart": 1809,
+    "yearEnd": 1813,
+    "url": "https://archives.ladrome.fr/ark:/24626/2zfbkstndhjc",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Donat-sur-l'Herbasse",
+    "cote": "3 Q 9529",
+    "yearStart": 1813,
+    "yearEnd": 1819,
+    "url": "https://archives.ladrome.fr/ark:/24626/zlw4br8f5nmt",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Donat-sur-l'Herbasse",
+    "cote": "3 Q 9530",
+    "yearStart": 1819,
+    "yearEnd": 1826,
+    "url": "https://archives.ladrome.fr/ark:/24626/6s14pkh8jr5t",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Donat-sur-l'Herbasse",
+    "cote": "3 Q 9531",
+    "yearStart": 1826,
+    "yearEnd": 1832,
+    "url": "https://archives.ladrome.fr/ark:/24626/6rnfcwb5hg14",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Donat-sur-l'Herbasse",
+    "cote": "3 Q 9532",
+    "yearStart": 1832,
+    "yearEnd": 1834,
+    "url": "https://archives.ladrome.fr/ark:/24626/74lg9xfm82vn",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Donat-sur-l'Herbasse",
+    "cote": "3 Q 9533",
+    "yearStart": 1834,
+    "yearEnd": 1838,
+    "url": "https://archives.ladrome.fr/ark:/24626/hv912n8kfrmd",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Donat-sur-l'Herbasse",
+    "cote": "3 Q 9534",
+    "yearStart": 1838,
+    "yearEnd": 1842,
+    "url": "https://archives.ladrome.fr/ark:/24626/5qpbs890w3hd",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Donat-sur-l'Herbasse",
+    "cote": "3 Q 9535",
+    "yearStart": 1842,
+    "yearEnd": 1845,
+    "url": "https://archives.ladrome.fr/ark:/24626/2d0cl8hs9g6p",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Donat-sur-l'Herbasse",
+    "cote": "3 Q 9536",
+    "yearStart": 1845,
+    "yearEnd": 1848,
+    "url": "https://archives.ladrome.fr/ark:/24626/9k5crl063j8g",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Jean-en-Royans",
+    "cote": "3 Q 9803",
+    "yearStart": 1806,
+    "yearEnd": 1806,
+    "url": "https://archives.ladrome.fr/ark:/24626/07k5hjlxc9gp",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Jean-en-Royans",
+    "cote": "3 Q 9804",
+    "yearStart": 1806,
+    "yearEnd": 1810,
+    "url": "https://archives.ladrome.fr/ark:/24626/78zmwlj3vsgt",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Jean-en-Royans",
+    "cote": "3 Q 9805",
+    "yearStart": 1810,
+    "yearEnd": 1816,
+    "url": "https://archives.ladrome.fr/ark:/24626/zn8lv4dqr7js",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Jean-en-Royans",
+    "cote": "3 Q 9806",
+    "yearStart": 1816,
+    "yearEnd": 1823,
+    "url": "https://archives.ladrome.fr/ark:/24626/t7vbrxh162k3",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Jean-en-Royans",
+    "cote": "3 Q 9807",
+    "yearStart": 1823,
+    "yearEnd": 1827,
+    "url": "https://archives.ladrome.fr/ark:/24626/3pnzhl09w4bc",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Jean-en-Royans",
+    "cote": "3 Q 9808",
+    "yearStart": 1827,
+    "yearEnd": 1832,
+    "url": "https://archives.ladrome.fr/ark:/24626/9tjvm7pkc5nd",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Jean-en-Royans",
+    "cote": "3 Q 9809",
+    "yearStart": 1832,
+    "yearEnd": 1835,
+    "url": "https://archives.ladrome.fr/ark:/24626/8f0sljcwx91d",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Jean-en-Royans",
+    "cote": "3 Q 9810",
+    "yearStart": 1835,
+    "yearEnd": 1837,
+    "url": "https://archives.ladrome.fr/ark:/24626/jnr2pmxc0619",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Jean-en-Royans",
+    "cote": "3 Q 9811",
+    "yearStart": 1837,
+    "yearEnd": 1841,
+    "url": "https://archives.ladrome.fr/ark:/24626/m2dbwfc3tn1s",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Jean-en-Royans",
+    "cote": "3 Q 9812",
+    "yearStart": 1841,
+    "yearEnd": 1845,
+    "url": "https://archives.ladrome.fr/ark:/24626/crbl0xvjzqp9",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Jean-en-Royans",
+    "cote": "3 Q 9813",
+    "yearStart": 1845,
+    "yearEnd": 1849,
+    "url": "https://archives.ladrome.fr/ark:/24626/s16m87vb54hg",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Paul-Trois-Châteaux",
+    "cote": "3 Q 1728",
+    "yearStart": 1793,
+    "yearEnd": 1793,
+    "url": "https://archives.ladrome.fr/ark:/24626/9qv5gxtls76b",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Paul-Trois-Châteaux",
+    "cote": "3 Q 1732",
+    "yearStart": 1806,
+    "yearEnd": 1806,
+    "url": "https://archives.ladrome.fr/ark:/24626/g58qx6wfvkjp",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Paul-Trois-Châteaux",
+    "cote": "3 Q 1733",
+    "yearStart": 1806,
+    "yearEnd": 1808,
+    "url": "https://archives.ladrome.fr/ark:/24626/kshqpgxjwb6n",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Paul-Trois-Châteaux",
+    "cote": "3 Q 1734",
+    "yearStart": 1808,
+    "yearEnd": 1811,
+    "url": "https://archives.ladrome.fr/ark:/24626/p9rsmlc0vnxz",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Paul-Trois-Châteaux",
+    "cote": "3 Q 1735",
+    "yearStart": 1811,
+    "yearEnd": 1815,
+    "url": "https://archives.ladrome.fr/ark:/24626/vdpc93fzgshx",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Paul-Trois-Châteaux",
+    "cote": "3 Q 1736",
+    "yearStart": 1815,
+    "yearEnd": 1818,
+    "url": "https://archives.ladrome.fr/ark:/24626/xs4p1tzv5mlf",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Paul-Trois-Châteaux",
+    "cote": "3 Q 1737",
+    "yearStart": 1818,
+    "yearEnd": 1821,
+    "url": "https://archives.ladrome.fr/ark:/24626/2p19k87wcm5l",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Paul-Trois-Châteaux",
+    "cote": "3 Q 1738",
+    "yearStart": 1821,
+    "yearEnd": 1824,
+    "url": "https://archives.ladrome.fr/ark:/24626/371mchlr0gwj",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Paul-Trois-Châteaux",
+    "cote": "3 Q 1739",
+    "yearStart": 1824,
+    "yearEnd": 1827,
+    "url": "https://archives.ladrome.fr/ark:/24626/ljt24cg05rf8",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Vallier",
+    "cote": "3 Q 4921",
+    "yearStart": 1807,
+    "yearEnd": 1807,
+    "url": "https://archives.ladrome.fr/ark:/24626/nm34brhcxzst",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Vallier",
+    "cote": "3 Q 4922",
+    "yearStart": 1807,
+    "yearEnd": 1809,
+    "url": "https://archives.ladrome.fr/ark:/24626/zjc2vntklpd8",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Vallier",
+    "cote": "3 Q 4923",
+    "yearStart": 1809,
+    "yearEnd": 1812,
+    "url": "https://archives.ladrome.fr/ark:/24626/r3xqnk1g5jf9",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Vallier",
+    "cote": "3 Q 4924",
+    "yearStart": 1812,
+    "yearEnd": 1819,
+    "url": "https://archives.ladrome.fr/ark:/24626/pr1h2bk67qvg",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Vallier",
+    "cote": "3 Q 4925",
+    "yearStart": 1819,
+    "yearEnd": 1823,
+    "url": "https://archives.ladrome.fr/ark:/24626/p87ndbrvjh14",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Vallier",
+    "cote": "3 Q 4926",
+    "yearStart": 1823,
+    "yearEnd": 1827,
+    "url": "https://archives.ladrome.fr/ark:/24626/hl673kgwxbr4",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Vallier",
+    "cote": "3 Q 4927",
+    "yearStart": 1827,
+    "yearEnd": 1829,
+    "url": "https://archives.ladrome.fr/ark:/24626/2q5n1szm4klp",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Vallier",
+    "cote": "3 Q 4928",
+    "yearStart": 1829,
+    "yearEnd": 1833,
+    "url": "https://archives.ladrome.fr/ark:/24626/tfgxk4hm50qn",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Vallier",
+    "cote": "3 Q 4929",
+    "yearStart": 1833,
+    "yearEnd": 1837,
+    "url": "https://archives.ladrome.fr/ark:/24626/bhwsl741crd6",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Vallier",
+    "cote": "3 Q 4930",
+    "yearStart": 1837,
+    "yearEnd": 1841,
+    "url": "https://archives.ladrome.fr/ark:/24626/jlqt0k528vwg",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Vallier",
+    "cote": "3 Q 4931",
+    "yearStart": 1841,
+    "yearEnd": 1842,
+    "url": "https://archives.ladrome.fr/ark:/24626/vfrb7ls6t93c",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Vallier",
+    "cote": "3 Q 4932",
+    "yearStart": 1842,
+    "yearEnd": 1846,
+    "url": "https://archives.ladrome.fr/ark:/24626/sx82k16q0bnt",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Vallier",
+    "cote": "3 Q 4933",
+    "yearStart": 1846,
+    "yearEnd": 1849,
+    "url": "https://archives.ladrome.fr/ark:/24626/khlb2gr3pdf4",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Vallier",
+    "cote": "3 Q 4632",
+    "yearStart": 1889,
+    "yearEnd": 1890,
+    "url": "https://archives.ladrome.fr/ark:/24626/rscg3h2854tv",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Vallier",
+    "cote": "3 Q 4633",
+    "yearStart": 1890,
+    "yearEnd": 1890,
+    "url": "https://archives.ladrome.fr/ark:/24626/zwqn4plmh0c5",
+    "digitized": true
+  },
+  {
+    "place": "Séderon",
+    "cote": "3 Q 4143",
+    "yearStart": 1806,
+    "yearEnd": 1806,
+    "url": "https://archives.ladrome.fr/ark:/24626/3z1209q6pcm5",
+    "digitized": true
+  },
+  {
+    "place": "Séderon",
+    "cote": "3 Q 4144",
+    "yearStart": 1806,
+    "yearEnd": 1809,
+    "url": "https://archives.ladrome.fr/ark:/24626/pr4bh8l3kgnc",
+    "digitized": true
+  },
+  {
+    "place": "Séderon",
+    "cote": "3 Q 4145",
+    "yearStart": 1809,
+    "yearEnd": 1811,
+    "url": "https://archives.ladrome.fr/ark:/24626/n380p7xh2rbc",
+    "digitized": true
+  },
+  {
+    "place": "Séderon",
+    "cote": "3 Q 4146",
+    "yearStart": 1811,
+    "yearEnd": 1816,
+    "url": "https://archives.ladrome.fr/ark:/24626/vgdpm7wt014b",
+    "digitized": true
+  },
+  {
+    "place": "Séderon",
+    "cote": "3 Q 4147",
+    "yearStart": 1816,
+    "yearEnd": 1821,
+    "url": "https://archives.ladrome.fr/ark:/24626/rbhjl534p9vt",
+    "digitized": true
+  },
+  {
+    "place": "Séderon",
+    "cote": "3 Q 4148",
+    "yearStart": 1821,
+    "yearEnd": 1825,
+    "url": "https://archives.ladrome.fr/ark:/24626/ls3tqd42bz76",
+    "digitized": true
+  },
+  {
+    "place": "Séderon",
+    "cote": "3 Q 4149",
+    "yearStart": 1825,
+    "yearEnd": 1828,
+    "url": "https://archives.ladrome.fr/ark:/24626/4dxg1qtzj5v8",
+    "digitized": true
+  },
+  {
+    "place": "Séderon",
+    "cote": "3 Q 4150",
+    "yearStart": 1828,
+    "yearEnd": 1831,
+    "url": "https://archives.ladrome.fr/ark:/24626/tgbvmw57xc1h",
+    "digitized": true
+  },
+  {
+    "place": "Séderon",
+    "cote": "3 Q 4151",
+    "yearStart": 1831,
+    "yearEnd": 1834,
+    "url": "https://archives.ladrome.fr/ark:/24626/pjsh8wkn5zf4",
+    "digitized": true
+  },
+  {
+    "place": "Séderon",
+    "cote": "3 Q 4152",
+    "yearStart": 1834,
+    "yearEnd": 1836,
+    "url": "https://archives.ladrome.fr/ark:/24626/vqsd0gz1fb6r",
+    "digitized": true
+  },
+  {
+    "place": "Séderon",
+    "cote": "3 Q 4153",
+    "yearStart": 1836,
+    "yearEnd": 1839,
+    "url": "https://archives.ladrome.fr/ark:/24626/r1pvdxg7c6t4",
+    "digitized": true
+  },
+  {
+    "place": "Séderon",
+    "cote": "3 Q 4154",
+    "yearStart": 1839,
+    "yearEnd": 1841,
+    "url": "https://archives.ladrome.fr/ark:/24626/h7vt0r2pg3zf",
+    "digitized": true
+  },
+  {
+    "place": "Séderon",
+    "cote": "3 Q 4155",
+    "yearStart": 1841,
+    "yearEnd": 1842,
+    "url": "https://archives.ladrome.fr/ark:/24626/fdnlzmxsv9w2",
+    "digitized": true
+  },
+  {
+    "place": "Séderon",
+    "cote": "3 Q 4156",
+    "yearStart": 1842,
+    "yearEnd": 1844,
+    "url": "https://archives.ladrome.fr/ark:/24626/5jpk63hc0dfn",
+    "digitized": true
+  },
+  {
+    "place": "Séderon",
+    "cote": "3 Q 4157",
+    "yearStart": 1844,
+    "yearEnd": 1846,
+    "url": "https://archives.ladrome.fr/ark:/24626/41gf3j9npk02",
+    "digitized": true
+  },
+  {
+    "place": "Séderon",
+    "cote": "3 Q 4158",
+    "yearStart": 1846,
+    "yearEnd": 1848,
+    "url": "https://archives.ladrome.fr/ark:/24626/8cmd2v47r9h0",
+    "digitized": true
+  },
+  {
+    "place": "Tain-l'Hermitage",
+    "cote": "3 Q 1859",
+    "yearStart": 1808,
+    "yearEnd": 1808,
+    "url": "https://archives.ladrome.fr/ark:/24626/gvlw6ds3nkr2",
+    "digitized": true
+  },
+  {
+    "place": "Tain-l'Hermitage",
+    "cote": "3 Q 1860",
+    "yearStart": 1808,
+    "yearEnd": 1811,
+    "url": "https://archives.ladrome.fr/ark:/24626/sghjdbf852ml",
+    "digitized": true
+  },
+  {
+    "place": "Tain-l'Hermitage",
+    "cote": "3 Q 1861",
+    "yearStart": 1811,
+    "yearEnd": 1816,
+    "url": "https://archives.ladrome.fr/ark:/24626/p24ls7d9rfgx",
+    "digitized": true
+  },
+  {
+    "place": "Tain-l'Hermitage",
+    "cote": "3 Q 1862",
+    "yearStart": 1816,
+    "yearEnd": 1823,
+    "url": "https://archives.ladrome.fr/ark:/24626/qlkm0whn4p8v",
+    "digitized": true
+  },
+  {
+    "place": "Tain-l'Hermitage",
+    "cote": "3 Q 1863",
+    "yearStart": 1823,
+    "yearEnd": 1829,
+    "url": "https://archives.ladrome.fr/ark:/24626/zm25jndxpgs7",
+    "digitized": true
+  },
+  {
+    "place": "Tain-l'Hermitage",
+    "cote": "3 Q 1864",
+    "yearStart": 1829,
+    "yearEnd": 1833,
+    "url": "https://archives.ladrome.fr/ark:/24626/b03rvtkd584q",
+    "digitized": true
+  },
+  {
+    "place": "Tain-l'Hermitage",
+    "cote": "3 Q 1865",
+    "yearStart": 1833,
+    "yearEnd": 1836,
+    "url": "https://archives.ladrome.fr/ark:/24626/8qbzv5hfpn4r",
+    "digitized": true
+  },
+  {
+    "place": "Tain-l'Hermitage",
+    "cote": "3 Q 1866",
+    "yearStart": 1836,
+    "yearEnd": 1838,
+    "url": "https://archives.ladrome.fr/ark:/24626/02w9mj5rqhb3",
+    "digitized": true
+  },
+  {
+    "place": "Tain-l'Hermitage",
+    "cote": "3 Q 1867",
+    "yearStart": 1838,
+    "yearEnd": 1840,
+    "url": "https://archives.ladrome.fr/ark:/24626/403zn8mkws9h",
+    "digitized": true
+  },
+  {
+    "place": "Tain-l'Hermitage",
+    "cote": "3 Q 1868",
+    "yearStart": 1841,
+    "yearEnd": 1841,
+    "url": "https://archives.ladrome.fr/ark:/24626/wgh463qvbnsx",
+    "digitized": true
+  },
+  {
+    "place": "Tain-l'Hermitage",
+    "cote": "3 Q 1869",
+    "yearStart": 1841,
+    "yearEnd": 1847,
+    "url": "https://archives.ladrome.fr/ark:/24626/xl54m31d9jhg",
+    "digitized": true
+  },
+  {
+    "place": "Tain-l'Hermitage",
+    "cote": "3 Q 1870",
+    "yearStart": 1847,
+    "yearEnd": 1849,
+    "url": "https://archives.ladrome.fr/ark:/24626/3trzk089cngs",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2553",
+    "yearStart": 1791,
+    "yearEnd": 1791,
+    "url": "https://archives.ladrome.fr/ark:/24626/ckr5zt4bxv3j",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2561",
+    "yearStart": 1806,
+    "yearEnd": 1806,
+    "url": "https://archives.ladrome.fr/ark:/24626/b4tdf0s26xcw",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2562",
+    "yearStart": 1806,
+    "yearEnd": 1808,
+    "url": "https://archives.ladrome.fr/ark:/24626/0r53k74pds1w",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2563",
+    "yearStart": 1808,
+    "yearEnd": 1810,
+    "url": "https://archives.ladrome.fr/ark:/24626/t75m6nwf139d",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2564",
+    "yearStart": 1810,
+    "yearEnd": 1812,
+    "url": "https://archives.ladrome.fr/ark:/24626/5stmx72jwrcf",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2565",
+    "yearStart": 1812,
+    "yearEnd": 1816,
+    "url": "https://archives.ladrome.fr/ark:/24626/bzm452dqnl86",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2566",
+    "yearStart": 1816,
+    "yearEnd": 1819,
+    "url": "https://archives.ladrome.fr/ark:/24626/k8j401xfm5qb",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2567",
+    "yearStart": 1819,
+    "yearEnd": 1823,
+    "url": "https://archives.ladrome.fr/ark:/24626/ldshqzftxwjm",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2568",
+    "yearStart": 1823,
+    "yearEnd": 1826,
+    "url": "https://archives.ladrome.fr/ark:/24626/2mcnpgw94svd",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2569",
+    "yearStart": 1826,
+    "yearEnd": 1828,
+    "url": "https://archives.ladrome.fr/ark:/24626/0swrb5fx9tgd",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2570",
+    "yearStart": 1828,
+    "yearEnd": 1830,
+    "url": "https://archives.ladrome.fr/ark:/24626/z5m2cb4glqs6",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2571",
+    "yearStart": 1830,
+    "yearEnd": 1833,
+    "url": "https://archives.ladrome.fr/ark:/24626/9qcpk4zvmf6n",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2572",
+    "yearStart": 1833,
+    "yearEnd": 1835,
+    "url": "https://archives.ladrome.fr/ark:/24626/59mf6glkbjr0",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2573",
+    "yearStart": 1835,
+    "yearEnd": 1836,
+    "url": "https://archives.ladrome.fr/ark:/24626/h4cbkvp95wgn",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2574",
+    "yearStart": 1836,
+    "yearEnd": 1839,
+    "url": "https://archives.ladrome.fr/ark:/24626/wc8hr13slg96",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2575",
+    "yearStart": 1839,
+    "yearEnd": 1842,
+    "url": "https://archives.ladrome.fr/ark:/24626/tkjvm51ps7h0",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2576",
+    "yearStart": 1842,
+    "yearEnd": 1845,
+    "url": "https://archives.ladrome.fr/ark:/24626/5w8ps7dtr3bm",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2577",
+    "yearStart": 1845,
+    "yearEnd": 1848,
+    "url": "https://archives.ladrome.fr/ark:/24626/bw9ftxnp0ld8",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2578",
+    "yearStart": 1850,
+    "yearEnd": 1852,
+    "url": "https://archives.ladrome.fr/ark:/24626/2dz3gt9xkmr8",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2579",
+    "yearStart": 1852,
+    "yearEnd": 1853,
+    "url": "https://archives.ladrome.fr/ark:/24626/pwz2039lc6dg",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2580",
+    "yearStart": 1853,
+    "yearEnd": 1855,
+    "url": "https://archives.ladrome.fr/ark:/24626/h6f50gq93mck",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2581",
+    "yearStart": 1855,
+    "yearEnd": 1857,
+    "url": "https://archives.ladrome.fr/ark:/24626/fqd74213nkm5",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2582",
+    "yearStart": 1857,
+    "yearEnd": 1859,
+    "url": "https://archives.ladrome.fr/ark:/24626/b0jxmnlc1qgv",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2583",
+    "yearStart": 1859,
+    "yearEnd": 1861,
+    "url": "https://archives.ladrome.fr/ark:/24626/3hg5zw60q4fl",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2584",
+    "yearStart": 1861,
+    "yearEnd": 1862,
+    "url": "https://archives.ladrome.fr/ark:/24626/q14f0wr6hxcs",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2585",
+    "yearStart": 1862,
+    "yearEnd": 1864,
+    "url": "https://archives.ladrome.fr/ark:/24626/01mjgl8hcfd9",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2586",
+    "yearStart": 1864,
+    "yearEnd": 1865,
+    "url": "https://archives.ladrome.fr/ark:/24626/rc2qhx5nf0s9",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2587",
+    "yearStart": 1865,
+    "yearEnd": 1867,
+    "url": "https://archives.ladrome.fr/ark:/24626/vpx5g624fhsm",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2588",
+    "yearStart": 1867,
+    "yearEnd": 1868,
+    "url": "https://archives.ladrome.fr/ark:/24626/whxcjm4gld7r",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2589",
+    "yearStart": 1868,
+    "yearEnd": 1868,
+    "url": "https://archives.ladrome.fr/ark:/24626/l9mpdxwj4fqh",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2590",
+    "yearStart": 1868,
+    "yearEnd": 1869,
+    "url": "https://archives.ladrome.fr/ark:/24626/68f09hqlzdpc",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2591",
+    "yearStart": 1869,
+    "yearEnd": 1870,
+    "url": "https://archives.ladrome.fr/ark:/24626/hjxn92fs1g05",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2592",
+    "yearStart": 1870,
+    "yearEnd": 1870,
+    "url": "https://archives.ladrome.fr/ark:/24626/13wfr6ns0mzh",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2593",
+    "yearStart": 1870,
+    "yearEnd": 1871,
+    "url": "https://archives.ladrome.fr/ark:/24626/q9wcm67klfpn",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2594",
+    "yearStart": 1871,
+    "yearEnd": 1871,
+    "url": "https://archives.ladrome.fr/ark:/24626/891tmjkdz65f",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2595",
+    "yearStart": 1871,
+    "yearEnd": 1872,
+    "url": "https://archives.ladrome.fr/ark:/24626/x4l8hvfmdcz2",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2596",
+    "yearStart": 1872,
+    "yearEnd": 1872,
+    "url": "https://archives.ladrome.fr/ark:/24626/s16fqwtp3z2c",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2597",
+    "yearStart": 1872,
+    "yearEnd": 1873,
+    "url": "https://archives.ladrome.fr/ark:/24626/vxfn6gm95r2p",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2598",
+    "yearStart": 1873,
+    "yearEnd": 1873,
+    "url": "https://archives.ladrome.fr/ark:/24626/zm87b0jg31c2",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2599",
+    "yearStart": 1873,
+    "yearEnd": 1874,
+    "url": "https://archives.ladrome.fr/ark:/24626/0mc587xsw9d3",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2600",
+    "yearStart": 1874,
+    "yearEnd": 1875,
+    "url": "https://archives.ladrome.fr/ark:/24626/lmhn0pg1f2rk",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2601",
+    "yearStart": 1875,
+    "yearEnd": 1875,
+    "url": "https://archives.ladrome.fr/ark:/24626/nlzcwh725rbm",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2602",
+    "yearStart": 1875,
+    "yearEnd": 1876,
+    "url": "https://archives.ladrome.fr/ark:/24626/t13cdp2v9jsf",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2603",
+    "yearStart": 1876,
+    "yearEnd": 1876,
+    "url": "https://archives.ladrome.fr/ark:/24626/s8kgq0d9653m",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2604",
+    "yearStart": 1876,
+    "yearEnd": 1876,
+    "url": "https://archives.ladrome.fr/ark:/24626/qf48n2h5tgmv",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2605",
+    "yearStart": 1876,
+    "yearEnd": 1877,
+    "url": "https://archives.ladrome.fr/ark:/24626/zqgbs9dfm5l8",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2606",
+    "yearStart": 1877,
+    "yearEnd": 1878,
+    "url": "https://archives.ladrome.fr/ark:/24626/2r8tf0k3pjwh",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2607",
+    "yearStart": 1878,
+    "yearEnd": 1879,
+    "url": "https://archives.ladrome.fr/ark:/24626/cqp4rw1fm9g7",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2608",
+    "yearStart": 1879,
+    "yearEnd": 1879,
+    "url": "https://archives.ladrome.fr/ark:/24626/n0b32fmpd86z",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2609",
+    "yearStart": 1879,
+    "yearEnd": 1880,
+    "url": "https://archives.ladrome.fr/ark:/24626/5st2bx86chp1",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2610",
+    "yearStart": 1880,
+    "yearEnd": 1880,
+    "url": "https://archives.ladrome.fr/ark:/24626/zf4r8d5gbqnj",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2611",
+    "yearStart": 1880,
+    "yearEnd": 1880,
+    "url": "https://archives.ladrome.fr/ark:/24626/2h5r6mvk9lpg",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2612",
+    "yearStart": 1880,
+    "yearEnd": 1881,
+    "url": "https://archives.ladrome.fr/ark:/24626/sk9f8zx14qwd",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2613",
+    "yearStart": 1881,
+    "yearEnd": 1881,
+    "url": "https://archives.ladrome.fr/ark:/24626/1290pfzrgw6h",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2614",
+    "yearStart": 1881,
+    "yearEnd": 1882,
+    "url": "https://archives.ladrome.fr/ark:/24626/wjm19h67xcdb",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2615",
+    "yearStart": 1882,
+    "yearEnd": 1882,
+    "url": "https://archives.ladrome.fr/ark:/24626/41hqf3mn0sz9",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2616",
+    "yearStart": 1882,
+    "yearEnd": 1883,
+    "url": "https://archives.ladrome.fr/ark:/24626/0sf967rjtpw4",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2617",
+    "yearStart": 1883,
+    "yearEnd": 1883,
+    "url": "https://archives.ladrome.fr/ark:/24626/6shdp827wfzk",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2618",
+    "yearStart": 1883,
+    "yearEnd": 1884,
+    "url": "https://archives.ladrome.fr/ark:/24626/l12pxh60z398",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2619",
+    "yearStart": 1884,
+    "yearEnd": 1885,
+    "url": "https://archives.ladrome.fr/ark:/24626/1zgsrd5vwcn9",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2620",
+    "yearStart": 1885,
+    "yearEnd": 1885,
+    "url": "https://archives.ladrome.fr/ark:/24626/29fklvw031jx",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2621",
+    "yearStart": 1885,
+    "yearEnd": 1886,
+    "url": "https://archives.ladrome.fr/ark:/24626/t8w5bh70pzsk",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2622",
+    "yearStart": 1886,
+    "yearEnd": 1886,
+    "url": "https://archives.ladrome.fr/ark:/24626/spgkn2dwv351",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2623",
+    "yearStart": 1886,
+    "yearEnd": 1887,
+    "url": "https://archives.ladrome.fr/ark:/24626/ct9xqzgfjnw4",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2624",
+    "yearStart": 1887,
+    "yearEnd": 1887,
+    "url": "https://archives.ladrome.fr/ark:/24626/5v1fkjrl2z76",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2625",
+    "yearStart": 1887,
+    "yearEnd": 1888,
+    "url": "https://archives.ladrome.fr/ark:/24626/rn3wfqplgbd1",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2626",
+    "yearStart": 1888,
+    "yearEnd": 1889,
+    "url": "https://archives.ladrome.fr/ark:/24626/f4zj529wgs0r",
+    "digitized": true
+  },
+  {
+    "place": "Valence",
+    "cote": "3 Q 2627",
+    "yearStart": 1889,
+    "yearEnd": 1889,
+    "url": "https://archives.ladrome.fr/ark:/24626/slzwptg985h4",
+    "digitized": true
+  }
+]

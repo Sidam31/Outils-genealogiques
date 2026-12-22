@@ -1,0 +1,682 @@
+[
+  {
+    "place": "Chaillé-les-Marais",
+    "cote": "2 Q 89",
+    "yearStart": 1885,
+    "yearEnd": 1886,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QCHAILLE&dossier=2Num187/042/02/2Q89&page=1&pagefin=101",
+    "digitized": true
+  },
+  {
+    "place": "Chaillé-les-Marais",
+    "cote": "2 Q 45",
+    "yearStart": 1898,
+    "yearEnd": 1914,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QCHAILLE&dossier=2num187/042/01/2q45&page=1&pagefin=167",
+    "digitized": true
+  },
+  {
+    "place": "Chaillé-les-Marais",
+    "cote": "2 Q 46",
+    "yearStart": 1927,
+    "yearEnd": 1942,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QCHAILLE&dossier=2num187/042/01/2q46&page=1&pagefin=173",
+    "digitized": true
+  },
+  {
+    "place": "Challans",
+    "cote": "2 Q 332",
+    "yearStart": 1896,
+    "yearEnd": 1901,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QCHALLANS&dossier=2Num187/047/01/2Q332&page=1&pagefin=125",
+    "digitized": true
+  },
+  {
+    "place": "Challans",
+    "cote": "2 Q 333",
+    "yearStart": 1902,
+    "yearEnd": 1910,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QCHALLANS&dossier=2num187/047/01/2q333&page=1&pagefin=165",
+    "digitized": true
+  },
+  {
+    "place": "Challans",
+    "cote": "2 Q 334",
+    "yearStart": 1910,
+    "yearEnd": 1919,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QCHALLANS&dossier=2num187/047/01/2q334&page=1&pagefin=184",
+    "digitized": true
+  },
+  {
+    "place": "Challans",
+    "cote": "2 Q 335",
+    "yearStart": 1919,
+    "yearEnd": 1924,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QCHALLANS&dossier=2num187/047/01/2q335&page=1&pagefin=183",
+    "digitized": true
+  },
+  {
+    "place": "Chantonnay",
+    "cote": "2 Q 1053",
+    "yearStart": 1894,
+    "yearEnd": 1907,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QCHANTONNAY&dossier=2Num187/051/01/2Q1053&page=1&pagefin=199",
+    "digitized": true
+  },
+  {
+    "place": "Chantonnay",
+    "cote": "2 Q 1055",
+    "yearStart": 1908,
+    "yearEnd": 1916,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QCHANTONNAY&dossier=2num187/051/01/2q1055&page=1&pagefin=203",
+    "digitized": true
+  },
+  {
+    "place": "Chantonnay",
+    "cote": "2 Q 1056",
+    "yearStart": 1917,
+    "yearEnd": 1924,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QCHANTONNAY&dossier=2num187/051/01/2q1056&page=1&pagefin=202",
+    "digitized": true
+  },
+  {
+    "place": "Fontenay-le-Comte",
+    "cote": "2 Q 2703",
+    "yearStart": 1897,
+    "yearEnd": 1902,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QFONTENAYLECOMTE&dossier=2Num187/092/01/2Q2703&page=1&pagefin=168",
+    "digitized": true
+  },
+  {
+    "place": "Fontenay-le-Comte",
+    "cote": "2 Q 2704",
+    "yearStart": 1902,
+    "yearEnd": 1908,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QFONTENAYLECOMTE&dossier=2num187/092/01/2q2704&page=1&pagefin=199",
+    "digitized": true
+  },
+  {
+    "place": "Fontenay-le-Comte",
+    "cote": "2 Q 2705",
+    "yearStart": 1909,
+    "yearEnd": 1915,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QFONTENAYLECOMTE&dossier=2num187/092/01/2q2705&page=1&pagefin=186",
+    "digitized": true
+  },
+  {
+    "place": "Fontenay-le-Comte",
+    "cote": "2 Q 2706",
+    "yearStart": 1915,
+    "yearEnd": 1918,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QFONTENAYLECOMTE&dossier=2num187/092/01/2q2706&page=1&pagefin=201",
+    "digitized": true
+  },
+  {
+    "place": "Fontenay-le-Comte",
+    "cote": "2 Q 2707",
+    "yearStart": 1919,
+    "yearEnd": 1922,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QFONTENAYLECOMTE&dossier=2num187/092/01/2q2707&page=1&pagefin=190",
+    "digitized": true
+  },
+  {
+    "place": "Fontenay-le-Comte",
+    "cote": "2 Q 2708",
+    "yearStart": 1922,
+    "yearEnd": 1926,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QFONTENAYLECOMTE&dossier=2num187/092/01/2q2708&page=1&pagefin=183",
+    "digitized": true
+  },
+  {
+    "place": "Fontenay-le-Comte",
+    "cote": "2 Q 2709",
+    "yearStart": 1927,
+    "yearEnd": 1931,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QFONTENAYLECOMTE&dossier=2num187/092/01/2q2709&page=1&pagefin=195",
+    "digitized": true
+  },
+  {
+    "place": "L'Ile d'Yeu",
+    "cote": "2 Q 4888",
+    "yearStart": 1837,
+    "yearEnd": 1841,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QILEDYEU&dossier=2Num187/113/02/2Q4888&page=1&pagefin=102",
+    "digitized": true
+  },
+  {
+    "place": "L'Ile d'Yeu",
+    "cote": "2 Q 4860",
+    "yearStart": 1925,
+    "yearEnd": 1956,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QILEDYEU&dossier=2num187/113/01/2q4860&page=1&pagefin=135",
+    "digitized": true
+  },
+  {
+    "place": "La Châtaigneraie",
+    "cote": "2 Q 1596",
+    "yearStart": 1896,
+    "yearEnd": 1904,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QLACHATAIGNERAIE&dossier=2Num187/059/01/2Q1596&page=1&pagefin=157",
+    "digitized": true
+  },
+  {
+    "place": "La Châtaigneraie",
+    "cote": "2 Q 1597",
+    "yearStart": 1905,
+    "yearEnd": 1912,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QLACHATAIGNERAIE&dossier=2num187/059/01/2q1597&page=1&pagefin=154",
+    "digitized": true
+  },
+  {
+    "place": "La Châtaigneraie",
+    "cote": "2 Q 1598",
+    "yearStart": 1913,
+    "yearEnd": 1919,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QLACHATAIGNERAIE&dossier=2num187/059/01/2q1598&page=1&pagefin=198",
+    "digitized": true
+  },
+  {
+    "place": "La Châtaigneraie",
+    "cote": "2 Q 1599",
+    "yearStart": 1919,
+    "yearEnd": 1925,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QLACHATAIGNERAIE&dossier=2num187/059/01/2q1599&page=1&pagefin=201",
+    "digitized": true
+  },
+  {
+    "place": "La Châtaigneraie",
+    "cote": "2 Q 1600",
+    "yearStart": 1926,
+    "yearEnd": 1933,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QLACHATAIGNERAIE&dossier=2num187/059/01/2q1600&page=1&pagefin=191",
+    "digitized": true
+  },
+  {
+    "place": "La Mothe-Achard",
+    "cote": "2 Q 8129",
+    "yearStart": 1882,
+    "yearEnd": 1884,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QLAMOTHEACHARD&dossier=2Num187/152/02/2Q8129&page=1&pagefin=101",
+    "digitized": true
+  },
+  {
+    "place": "La Roche-sur-Yon",
+    "cote": "2 Q 10324",
+    "yearStart": 1895,
+    "yearEnd": 1901,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QLAROCHESURYON&dossier=2Num187/191/01/2Q10324&page=1&pagefin=188",
+    "digitized": true
+  },
+  {
+    "place": "La Roche-sur-Yon",
+    "cote": "2 Q 10325",
+    "yearStart": 1901,
+    "yearEnd": 1907,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QLAROCHESURYON&dossier=2num187/191/01/2q10325&page=1&pagefin=187",
+    "digitized": true
+  },
+  {
+    "place": "La Roche-sur-Yon",
+    "cote": "2 Q 10326",
+    "yearStart": 1907,
+    "yearEnd": 1911,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QLAROCHESURYON&dossier=2num187/191/01/2q10326&page=1&pagefin=197",
+    "digitized": true
+  },
+  {
+    "place": "La Roche-sur-Yon",
+    "cote": "2 Q 10327",
+    "yearStart": 1911,
+    "yearEnd": 1915,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QLAROCHESURYON&dossier=2num187/191/01/2q10327&page=1&pagefin=177",
+    "digitized": true
+  },
+  {
+    "place": "La Roche-sur-Yon",
+    "cote": "2 Q 10329",
+    "yearStart": 1917,
+    "yearEnd": 1920,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QLAROCHESURYON&dossier=2num187/191/01/2q10329&page=1&pagefin=173",
+    "digitized": true
+  },
+  {
+    "place": "La Roche-sur-Yon",
+    "cote": "2 Q 10330",
+    "yearStart": 1920,
+    "yearEnd": 1922,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QLAROCHESURYON&dossier=2num187/191/01/2q10330&page=1&pagefin=177",
+    "digitized": true
+  },
+  {
+    "place": "Le Poiré-sur-Vie",
+    "cote": "2 Q 9419",
+    "yearStart": 1894,
+    "yearEnd": 1906,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QPOIRESURVIE&dossier=2Num187/178/01/2Q9419&page=1&pagefin=177",
+    "digitized": true
+  },
+  {
+    "place": "Le Poiré-sur-Vie",
+    "cote": "2 Q 9420",
+    "yearStart": 1906,
+    "yearEnd": 1917,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QPOIRESURVIE&dossier=2num187/178/01/2q9420&page=1&pagefin=177",
+    "digitized": true
+  },
+  {
+    "place": "Le Poiré-sur-Vie",
+    "cote": "2 Q 9421",
+    "yearStart": 1917,
+    "yearEnd": 1925,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QPOIRESURVIE&dossier=2num187/178/01/2q9421&page=1&pagefin=197",
+    "digitized": true
+  },
+  {
+    "place": "Les Essarts",
+    "cote": "2 Q 2246",
+    "yearStart": 1896,
+    "yearEnd": 1911,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QLESESSARTS&dossier=2num187/084/01/2q2246&page=1&pagefin=191",
+    "digitized": true
+  },
+  {
+    "place": "Les Herbiers",
+    "cote": "2 Q 4241",
+    "yearStart": 1858,
+    "yearEnd": 1863,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QLESHERBIERS&dossier=2Num187/109/01/2Q4241&page=1&pagefin=177",
+    "digitized": true
+  },
+  {
+    "place": "Les Herbiers",
+    "cote": "2 Q 4242",
+    "yearStart": 1900,
+    "yearEnd": 1914,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QLESHERBIERS&dossier=2num187/109/01/2q4242&page=1&pagefin=189",
+    "digitized": true
+  },
+  {
+    "place": "Les Herbiers",
+    "cote": "2 Q 4243",
+    "yearStart": 1914,
+    "yearEnd": 1923,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QLESHERBIERS&dossier=2num187/109/01/2q4243&page=1&pagefin=168",
+    "digitized": true
+  },
+  {
+    "place": "Les Herbiers",
+    "cote": "2 Q 4244",
+    "yearStart": 1923,
+    "yearEnd": 1932,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QLESHERBIERS&dossier=2num187/109/01/2q4244&page=1&pagefin=183",
+    "digitized": true
+  },
+  {
+    "place": "Les Sables-d'Olonne",
+    "cote": "2 Q 11862",
+    "yearStart": 1807,
+    "yearEnd": 1810,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QLESSABLESDOLONNE&dossier=2Num187/194/02/2q11862&page=1&pagefin=198",
+    "digitized": true
+  },
+  {
+    "place": "Les Sables-d'Olonne",
+    "cote": "2 Q 11718",
+    "yearStart": 1871,
+    "yearEnd": 1875,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QLESSABLESDOLONNE&dossier=2num187/194/01/2q11718&page=1&pagefin=170",
+    "digitized": true
+  },
+  {
+    "place": "Les Sables-d'Olonne",
+    "cote": "2 Q 11722",
+    "yearStart": 1902,
+    "yearEnd": 1911,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QLESSABLESDOLONNE&dossier=2num187/194/01/2q11722&page=1&pagefin=179",
+    "digitized": true
+  },
+  {
+    "place": "Les Sables-d'Olonne",
+    "cote": "2 Q 11724",
+    "yearStart": 1920,
+    "yearEnd": 1925,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QLESSABLESDOLONNE&dossier=2num187/194/01/2q11724&page=1&pagefin=175",
+    "digitized": true
+  },
+  {
+    "place": "Luçon",
+    "cote": "2 Q 5053",
+    "yearStart": 1892,
+    "yearEnd": 1903,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QLUCON&dossier=2num187/128/01/2q5053&page=1&pagefin=195",
+    "digitized": true
+  },
+  {
+    "place": "Luçon",
+    "cote": "2 Q 5054",
+    "yearStart": 1903,
+    "yearEnd": 1912,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QLUCON&dossier=2num187/128/01/2q5054&page=1&pagefin=151",
+    "digitized": true
+  },
+  {
+    "place": "Luçon",
+    "cote": "2 Q 5056",
+    "yearStart": 1920,
+    "yearEnd": 1928,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QLUCON&dossier=2num187/128/01/2q5056&page=1&pagefin=187",
+    "digitized": true
+  },
+  {
+    "place": "Maillezais",
+    "cote": "2 Q 5930",
+    "yearStart": 1897,
+    "yearEnd": 1910,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QMAILLEZAIS&dossier=2Num187/133/01/2Q5930&page=1&pagefin=200",
+    "digitized": true
+  },
+  {
+    "place": "Maillezais",
+    "cote": "2 Q 5931",
+    "yearStart": 1910,
+    "yearEnd": 1921,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QMAILLEZAIS&dossier=2num187/133/01/2q5931&page=1&pagefin=191",
+    "digitized": true
+  },
+  {
+    "place": "Maillezais",
+    "cote": "2 Q 5932",
+    "yearStart": 1921,
+    "yearEnd": 1931,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QMAILLEZAIS&dossier=2num187/133/01/2q5932&page=1&pagefin=187",
+    "digitized": true
+  },
+  {
+    "place": "Mareuil-sur-Lay",
+    "cote": "2 Q 6523",
+    "yearStart": 1895,
+    "yearEnd": 1908,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QMAREUIL&dossier=2num187/135/01/2q6523&page=1&pagefin=114",
+    "digitized": true
+  },
+  {
+    "place": "Mareuil-sur-Lay",
+    "cote": "2 Q 6524",
+    "yearStart": 1908,
+    "yearEnd": 1922,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QMAREUIL&dossier=2num187/135/01/2q6524&page=1&pagefin=140",
+    "digitized": true
+  },
+  {
+    "place": "Mareuil-sur-Lay",
+    "cote": "2 Q 6525",
+    "yearStart": 1922,
+    "yearEnd": 1935,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QMAREUIL&dossier=2num187/135/01/2q6525&page=1&pagefin=155",
+    "digitized": true
+  },
+  {
+    "place": "Mortagne-sur-Sèvre",
+    "cote": "2 Q 7823",
+    "yearStart": 1898,
+    "yearEnd": 1908,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QMORTAGNE&dossier=2num187/151/01/2q7823&page=1&pagefin=188",
+    "digitized": true
+  },
+  {
+    "place": "Mortagne-sur-Sèvre",
+    "cote": "2 Q 7824",
+    "yearStart": 1909,
+    "yearEnd": 1918,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QMORTAGNE&dossier=2num187/151/01/2q7824&page=1&pagefin=200",
+    "digitized": true
+  },
+  {
+    "place": "Mortagne-sur-Sèvre",
+    "cote": "2 Q 7825",
+    "yearStart": 1919,
+    "yearEnd": 1926,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QMORTAGNE&dossier=2num187/151/01/2q7825&page=1&pagefin=199",
+    "digitized": true
+  },
+  {
+    "place": "Moutiers-les-Mauxfaits",
+    "cote": "2 Q 8412",
+    "yearStart": 1870,
+    "yearEnd": 1870,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QMOUTIERS&dossier=2Num187/156/02/2Q8412&page=1&pagefin=101",
+    "digitized": true
+  },
+  {
+    "place": "Moutiers-les-Mauxfaits",
+    "cote": "2 Q 8303",
+    "yearStart": 1916,
+    "yearEnd": 1931,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QMOUTIERS&dossier=2num187/156/01/2q8303&page=1&pagefin=177",
+    "digitized": true
+  },
+  {
+    "place": "Moutiers-les-Mauxfaits",
+    "cote": "2 Q 8306",
+    "yearStart": 1943,
+    "yearEnd": 1949,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QMOUTIERS&dossier=2num187/156/01/2q8306&page=1&pagefin=200",
+    "digitized": true
+  },
+  {
+    "place": "Noirmoutier",
+    "cote": "2 Q 8781",
+    "yearStart": 1891,
+    "yearEnd": 1916,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QNOIRMOUTIER&dossier=2Num187/163/01/2Q8781&page=1&pagefin=183",
+    "digitized": true
+  },
+  {
+    "place": "Noirmoutier",
+    "cote": "2 Q 8782",
+    "yearStart": 1917,
+    "yearEnd": 1936,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QNOIRMOUTIER&dossier=2num187/163/01/2q8782&page=1&pagefin=151",
+    "digitized": true
+  },
+  {
+    "place": "Noirmoutier",
+    "cote": "2 Q 15035",
+    "yearStart": 1956,
+    "yearEnd": 1960,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QNOIRMOUTIER&dossier=2num187/163/01/2q15035&page=1&pagefin=52",
+    "digitized": true
+  },
+  {
+    "place": "Palluau",
+    "cote": "2 Q 9108",
+    "yearStart": 1885,
+    "yearEnd": 1902,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QPALLUAU&dossier=2Num187/169/01/2Q9108&page=1&pagefin=175",
+    "digitized": true
+  },
+  {
+    "place": "Palluau",
+    "cote": "2 Q 9109",
+    "yearStart": 1902,
+    "yearEnd": 1921,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QPALLUAU&dossier=2num187/169/01/2q9109&page=1&pagefin=187",
+    "digitized": true
+  },
+  {
+    "place": "Pouzauges",
+    "cote": "2 Q 9711",
+    "yearStart": 1898,
+    "yearEnd": 1909,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QPOUZAUGES&dossier=2num187/182/01/2q9711&page=1&pagefin=191",
+    "digitized": true
+  },
+  {
+    "place": "Pouzauges",
+    "cote": "2 Q 9712",
+    "yearStart": 1910,
+    "yearEnd": 1917,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QPOUZAUGES&dossier=2num187/182/01/2q9712&page=1&pagefin=141",
+    "digitized": true
+  },
+  {
+    "place": "Pouzauges",
+    "cote": "2 Q 9713",
+    "yearStart": 1917,
+    "yearEnd": 1922,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QPOUZAUGES&dossier=2num187/182/01/2q9713&page=1&pagefin=187",
+    "digitized": true
+  },
+  {
+    "place": "Pouzauges",
+    "cote": "2 Q 9714",
+    "yearStart": 1923,
+    "yearEnd": 1930,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QPOUZAUGES&dossier=2num187/182/01/2q9714&page=1&pagefin=179",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Fulgent",
+    "cote": "2 Q 12673",
+    "yearStart": 1891,
+    "yearEnd": 1904,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QSAINTFULGENT&dossier=2Num187/215/01/2Q12673&page=1&pagefin=186",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Fulgent",
+    "cote": "2 Q 12674",
+    "yearStart": 1904,
+    "yearEnd": 1918,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QSAINTFULGENT&dossier=2num187/215/01/2q12674&page=1&pagefin=200",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Fulgent",
+    "cote": "2 Q 12675",
+    "yearStart": 1919,
+    "yearEnd": 1929,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QSAINTFULGENT&dossier=2num187/215/01/2q12675&page=1&pagefin=197",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Gilles-sur-Vie",
+    "cote": "2 Q 12936",
+    "yearStart": 1871,
+    "yearEnd": 1874,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QSAINTGILLES&dossier=2Num187/222/01/2Q12936&page=1&pagefin=162",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Gilles-sur-Vie",
+    "cote": "2 Q 13128",
+    "yearStart": 1893,
+    "yearEnd": 1894,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QSAINTGILLES&dossier=2Num187/222/02/2Q13128&page=1&pagefin=101",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Gilles-sur-Vie",
+    "cote": "2 Q 12937",
+    "yearStart": 1901,
+    "yearEnd": 1909,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QSAINTGILLES&dossier=2num187/222/01/2q12937&page=1&pagefin=195",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Gilles-sur-Vie",
+    "cote": "2 Q 12938",
+    "yearStart": 1909,
+    "yearEnd": 1917,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QSAINTGILLES&dossier=2num187/222/01/2q12938&page=1&pagefin=203",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Gilles-sur-Vie",
+    "cote": "2 Q 12939",
+    "yearStart": 1917,
+    "yearEnd": 1921,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QSAINTGILLES&dossier=2num187/222/01/2q12939&page=1&pagefin=201",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Gilles-sur-Vie",
+    "cote": "2 Q 12940",
+    "yearStart": 1921,
+    "yearEnd": 1926,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QSAINTGILLES&dossier=2num187/222/01/2q12940&page=1&pagefin=170",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Hilaire-des-Loges",
+    "cote": "2 Q 14165",
+    "yearStart": 1888,
+    "yearEnd": 1901,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QSAINTHILAIRE&dossier=2Num187/227/01/2Q14165&page=1&pagefin=161",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Hilaire-des-Loges",
+    "cote": "2 Q 14166",
+    "yearStart": 1901,
+    "yearEnd": 1917,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QSAINTHILAIRE&dossier=2num187/227/01/2q14166&page=1&pagefin=169",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Hilaire-des-Loges",
+    "cote": "2 Q 14167",
+    "yearStart": 1917,
+    "yearEnd": 1929,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QSAINTHILAIRE&dossier=2num187/227/01/2q14167&page=1&pagefin=203",
+    "digitized": true
+  },
+  {
+    "place": "Saint-Hilaire-des-Loges",
+    "cote": "2 Q 14168",
+    "yearStart": 1929,
+    "yearEnd": 1943,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QSAINTHILAIRE&dossier=2num187/227/01/2q14168&page=1&pagefin=195",
+    "digitized": true
+  },
+  {
+    "place": "Sainte-Hermine",
+    "cote": "2 Q 13610",
+    "yearStart": 1900,
+    "yearEnd": 1917,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QSAINTEHERMINE&dossier=2num187/223/01/2q13610&page=1&pagefin=200",
+    "digitized": true
+  },
+  {
+    "place": "Sainte-Hermine",
+    "cote": "2 Q 13611",
+    "yearStart": 1917,
+    "yearEnd": 1929,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QSAINTEHERMINE&dossier=2num187/223/01/2q13611&page=1&pagefin=134",
+    "digitized": true
+  },
+  {
+    "place": "Talmont",
+    "cote": "2 Q 14498",
+    "yearStart": 1902,
+    "yearEnd": 1915,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QTALMONT&dossier=2num187/288/01/2q14498&page=1&pagefin=156",
+    "digitized": true
+  },
+  {
+    "place": "Talmont",
+    "cote": "2 Q 14499",
+    "yearStart": 1916,
+    "yearEnd": 1931,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QTALMONT&dossier=2num187/288/01/2q14499&page=1&pagefin=166",
+    "digitized": true
+  },
+  {
+    "place": "Talmont",
+    "cote": "2 Q 14500",
+    "yearStart": 1931,
+    "yearEnd": 1934,
+    "url": "https://etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php?serie=2QTALMONT&dossier=2num187/288/01/2q14500&page=1&pagefin=48",
+    "digitized": true
+  }
+]

@@ -1,0 +1,338 @@
+[
+  {
+    "place": "Aniane",
+    "cote": "3 Q 965",
+    "yearStart": 1811,
+    "yearEnd": 1819,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vta135c4bd48b34f3f6",
+    "digitized": true
+  },
+  {
+    "place": "Aniane",
+    "cote": "3 Q 966",
+    "yearStart": 1819,
+    "yearEnd": 1826,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vta6fee7e7934145210",
+    "digitized": true
+  },
+  {
+    "place": "Béziers",
+    "cote": "3 Q 2976",
+    "yearStart": 1795,
+    "yearEnd": 1797,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vta81768e1414f88e09",
+    "digitized": true
+  },
+  {
+    "place": "Béziers",
+    "cote": "3 Q 2981",
+    "yearStart": 1799,
+    "yearEnd": 1800,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vtae81bb91450445910",
+    "digitized": true
+  },
+  {
+    "place": "Béziers",
+    "cote": "3 Q 2982",
+    "yearStart": 1800,
+    "yearEnd": 1800,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vta5f242f0bd0928567",
+    "digitized": true
+  },
+  {
+    "place": "Béziers",
+    "cote": "3 Q 2997",
+    "yearStart": 1814,
+    "yearEnd": 1816,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vtafda7e6b7b52c0ba6",
+    "digitized": true
+  },
+  {
+    "place": "Béziers",
+    "cote": "3 Q 3000",
+    "yearStart": 1821,
+    "yearEnd": 1822,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vta64062d331abd15ce",
+    "digitized": true
+  },
+  {
+    "place": "Béziers",
+    "cote": "3 Q 3001",
+    "yearStart": 1822,
+    "yearEnd": 1824,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vta216a44fdfef4a666",
+    "digitized": true
+  },
+  {
+    "place": "Béziers",
+    "cote": "3 Q 3002",
+    "yearStart": 1824,
+    "yearEnd": 1825,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vtaeb9f264c0438dd7d",
+    "digitized": true
+  },
+  {
+    "place": "Béziers",
+    "cote": "3 Q 3003",
+    "yearStart": 1825,
+    "yearEnd": 1827,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vta769bc8c58756c1b3",
+    "digitized": true
+  },
+  {
+    "place": "Béziers",
+    "cote": "3 Q 3004",
+    "yearStart": 1827,
+    "yearEnd": 1829,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vta36c81d77c8b08061",
+    "digitized": true
+  },
+  {
+    "place": "Béziers",
+    "cote": "3 Q 3005",
+    "yearStart": 1829,
+    "yearEnd": 1830,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vtaa35d2fe1a5a25ea3",
+    "digitized": true
+  },
+  {
+    "place": "Clermont-l'Hérault",
+    "cote": "3 Q 4956",
+    "yearStart": 1811,
+    "yearEnd": 1816,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vtaa0706ed59d9139d7",
+    "digitized": true
+  },
+  {
+    "place": "Clermont-l'Hérault",
+    "cote": "3 Q 4958",
+    "yearStart": 1820,
+    "yearEnd": 1824,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vtab9993ca984d3a315",
+    "digitized": true
+  },
+  {
+    "place": "Clermont-l'Hérault",
+    "cote": "3 Q 4959",
+    "yearStart": 1824,
+    "yearEnd": 1828,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vtadfde24bdf86f8119",
+    "digitized": true
+  },
+  {
+    "place": "Clermont-l'Hérault",
+    "cote": "3 Q 4967",
+    "yearStart": 1848,
+    "yearEnd": 1853,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vta597a32743ffe0d48",
+    "digitized": true
+  },
+  {
+    "place": "Clermont-l'Hérault",
+    "cote": "3 Q 4973",
+    "yearStart": 1866,
+    "yearEnd": 1867,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vta92f26f74e02fec63",
+    "digitized": true
+  },
+  {
+    "place": "Clermont-l'Hérault",
+    "cote": "3 Q 4974",
+    "yearStart": 1867,
+    "yearEnd": 1868,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vta683064963a357bd8",
+    "digitized": true
+  },
+  {
+    "place": "Lunas",
+    "cote": "3 Q 7172",
+    "yearStart": 1864,
+    "yearEnd": 1866,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vtafa4920ac3936299b",
+    "digitized": true
+  },
+  {
+    "place": "Lunas",
+    "cote": "3 Q 7173",
+    "yearStart": 1866,
+    "yearEnd": 1869,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vta1400619e3f447097",
+    "digitized": true
+  },
+  {
+    "place": "Lunas",
+    "cote": "3 Q 7174",
+    "yearStart": 1869,
+    "yearEnd": 1871,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vta86e001c17a75bdba",
+    "digitized": true
+  },
+  {
+    "place": "Lunas",
+    "cote": "3 Q 7175",
+    "yearStart": 1871,
+    "yearEnd": 1873,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vtaf01f4412e1c0cb10",
+    "digitized": true
+  },
+  {
+    "place": "Lunas",
+    "cote": "3 Q 7176",
+    "yearStart": 1873,
+    "yearEnd": 1874,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vtaa2ca9e75735c7dd3",
+    "digitized": true
+  },
+  {
+    "place": "Olonzac",
+    "cote": "3 Q 11842",
+    "yearStart": 1827,
+    "yearEnd": 1829,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vta14b1fdf034a538a6",
+    "digitized": true
+  },
+  {
+    "place": "Olonzac",
+    "cote": "3 Q 11843",
+    "yearStart": 1829,
+    "yearEnd": 1831,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vta05207994d71d0209",
+    "digitized": true
+  },
+  {
+    "place": "Olonzac",
+    "cote": "3 Q 11844",
+    "yearStart": 1831,
+    "yearEnd": 1833,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vta4d5b47b115dba7b9",
+    "digitized": true
+  },
+  {
+    "place": "Olonzac",
+    "cote": "3 Q 11845",
+    "yearStart": 1833,
+    "yearEnd": 1836,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vtacdc4dc25ec6a8c49",
+    "digitized": true
+  },
+  {
+    "place": "Olonzac",
+    "cote": "3 Q 11846",
+    "yearStart": 1836,
+    "yearEnd": 1838,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vtaa870667715a87ae7",
+    "digitized": true
+  },
+  {
+    "place": "Olonzac",
+    "cote": "3 Q 11847",
+    "yearStart": 1838,
+    "yearEnd": 1841,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vta8de8978701c1b0ea",
+    "digitized": true
+  },
+  {
+    "place": "Olonzac",
+    "cote": "3 Q 11848",
+    "yearStart": 1841,
+    "yearEnd": 1845,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vta6e6c4c4db6175e10",
+    "digitized": true
+  },
+  {
+    "place": "Olonzac",
+    "cote": "3 Q 11849",
+    "yearStart": 1845,
+    "yearEnd": 1847,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vtaf7f4c513a17aad15",
+    "digitized": true
+  },
+  {
+    "place": "Olonzac",
+    "cote": "3 Q 11850",
+    "yearStart": 1847,
+    "yearEnd": 1852,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vtab9a9ee9c3a41611a",
+    "digitized": true
+  },
+  {
+    "place": "Olonzac",
+    "cote": "3 Q 11851",
+    "yearStart": 1852,
+    "yearEnd": 1854,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vtaebc61aadbd3fa891",
+    "digitized": true
+  },
+  {
+    "place": "Olonzac",
+    "cote": "3 Q 11852",
+    "yearStart": 1854,
+    "yearEnd": 1856,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vta461acbbb1fb14bc8",
+    "digitized": true
+  },
+  {
+    "place": "Olonzac",
+    "cote": "3 Q 11853",
+    "yearStart": 1856,
+    "yearEnd": 1857,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vtac6837a72640af1cc",
+    "digitized": true
+  },
+  {
+    "place": "Olonzac",
+    "cote": "3 Q 11854",
+    "yearStart": 1857,
+    "yearEnd": 1859,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vta8967901990e591e8",
+    "digitized": true
+  },
+  {
+    "place": "Olonzac",
+    "cote": "3 Q 11855",
+    "yearStart": 1859,
+    "yearEnd": 1862,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vtaa81047759cc2e330",
+    "digitized": true
+  },
+  {
+    "place": "Olonzac",
+    "cote": "3 Q 11860",
+    "yearStart": 1869,
+    "yearEnd": 1870,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vtaf3b2d5298f81e939",
+    "digitized": true
+  },
+  {
+    "place": "Olonzac",
+    "cote": "3 Q 11861",
+    "yearStart": 1870,
+    "yearEnd": 1871,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vtaccecf56d385c9316",
+    "digitized": true
+  },
+  {
+    "place": "Olonzac",
+    "cote": "3 Q 11862",
+    "yearStart": 1871,
+    "yearEnd": 1873,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vtad20f165c6995f133",
+    "digitized": true
+  },
+  {
+    "place": "Olonzac",
+    "cote": "3 Q 11863",
+    "yearStart": 1873,
+    "yearEnd": 1874,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vta2b5ad0086a856177",
+    "digitized": true
+  },
+  {
+    "place": "Olonzac",
+    "cote": "3 Q 11864",
+    "yearStart": 1874,
+    "yearEnd": 1875,
+    "url": "https://archives-pierresvives.herault.fr/ark:/37279/vtaee11293549778601",
+    "digitized": true
+  }
+]

@@ -23,19 +23,19 @@
 // registre, pas vers la bonne ligne).
 //
 // Chaque département a son propre portail (logiciel, structure, URL différents), donc son propre
-// jeu de données précalculé par scripts_py/scrape_successions_<dept>.py. Deux mécaniques de
+// jeu de données précalculé (assets/data/successions_<dept>.json). Deux mécaniques de
 // correspondance commune -> registre coexistent, selon ce que le département publie
 // (config.kind) :
 // - 'facet' (Nord 59, Tarn-et-Garonne 82, Seine-Maritime 76) : le portail liste les registres par
 //   ville-siège de "bureau d'enregistrement" (ancien régime), sans table officielle commune ->
-//   bureau ; l'app calcule un repli par proximité géographique
-//   (scripts_py/build_successions_*_bureaux.py), approximatif et présenté comme tel. Le nom
+//   bureau ; un repli par proximité géographique est précalculé
+//   (successions_<dept>_bureaux.json), approximatif et présenté comme tel. Le nom
 //   "facet" vient du Nord (recherche à facettes) même si Tarn-et-Garonne et Seine-Maritime sont en
 //   réalité des arbres de classement (deux logiciels différents en plus) : ce qui définit le kind,
 //   c'est la mécanique de correspondance (bureau seul, sans initiale de patronyme), pas la forme
 //   du portail — voir fallbackUrl plus bas, qui lui dépend du portail (config.formUuid).
 // - 'bureau-letter' (Tarn, 81) : le département publie lui-même la vraie table historique commune
-//   -> bureau (avec ses dates de changement, scripts_py/build_successions_tarn_communes.py) ET ses
+//   -> bureau (avec ses dates de changement, successions_81_communes.json) ET ses
 //   registres sont eux-mêmes classés par bureau PUIS par initiale de patronyme (répertoires
 //   alphabétiques) : la correspondance est donc exacte, pas une approximation, et plus précise
 //   qu'à Nord puisqu'elle peut aussi cibler la bonne tranche de patronymes.
@@ -46,8 +46,8 @@
 //   généralement pas. On renvoie donc tous les registres de l'année recherchée, quel que soit
 //   l'arrondissement, à charge pour la personne de repérer le bon (voir resolveCitywide).
 //
-// Pour couvrir un nouveau département : écrire son propre scraper (le HTML/la structure varient
-// d'un portail à l'autre), générer ses JSON sous assets/data/, puis ajouter une entrée à
+// Pour couvrir un nouveau département : générer ses JSON sous assets/data/ (le HTML/la structure
+// varient d'un portail à l'autre), puis ajouter une entrée à
 // SUCCESSION_DEPTS avec le 'kind' qui correspond le mieux à ce que ce portail publie — en
 // ajoutant un nouveau kind si aucun des deux existants ne convient.
 import { deptCode, normalizePlace } from './geo.js';
@@ -57,7 +57,7 @@ export const SUCCESSION_DEPTS = {
         label: 'Nord',
         kind: 'facet',
         // Bornes réelles de la série : pas de registre en dehors de cette période (vérifié en
-        // parcourant l'intégralité des 1932 registres scrapés, voir scrape_successions_nord.py).
+        // parcourant l'intégralité des 1932 registres).
         minYear: 1791,
         maxYear: 1970,
         portalBase: 'https://archivesdepartementales.lenord.fr/search/results',
@@ -68,7 +68,7 @@ export const SUCCESSION_DEPTS = {
     '81': {
         label: 'Tarn',
         kind: 'bureau-letter',
-        // Bornes réelles de la série (8523 registres scrapés, voir scrape_successions_tarn.py).
+        // Bornes réelles de la série (8523 registres).
         minYear: 1790,
         maxYear: 1973,
         registersUrl: './assets/data/successions_81.json',
@@ -81,8 +81,7 @@ export const SUCCESSION_DEPTS = {
     '82': {
         label: 'Tarn-et-Garonne',
         kind: 'facet',
-        // Bornes réelles de la série (224 registres scrapés, voir
-        // scrape_successions_tarn_et_garonne.py) : contrairement à Nord/Tarn, seule la période
+        // Bornes réelles de la série (224 registres) : contrairement à Nord/Tarn, seule la période
         // 1825-1969 est couverte par la "Table des successions et absences" proprement dite — la
         // table antérieure ("Table des successions acquittées") existe mais porte un autre nom et
         // n'est pas dépouillée ici (même logique que pour Le Fraysse au Tarn : mieux vaut aucune
@@ -99,10 +98,9 @@ export const SUCCESSION_DEPTS = {
     '76': {
         label: 'Seine-Maritime',
         kind: 'facet',
-        // Bornes réelles de la série (46 bureaux scrapés sur 47, voir
-        // scrape_successions_seine_maritime.py) : structure la plus simple des quatre départements
-        // couverts — un seul item numérisé par bureau (pas de subdivision par volume ni par
-        // patronyme), directement le lien "bon registre" recherché.
+        // Bornes réelles de la série (46 bureaux sur 47) : structure la plus simple des quatre
+        // départements couverts — un seul item numérisé par bureau (pas de subdivision par volume
+        // ni par patronyme), directement le lien "bon registre" recherché.
         minYear: 1767,
         maxYear: 1970,
         registersUrl: './assets/data/successions_76.json',
@@ -115,11 +113,11 @@ export const SUCCESSION_DEPTS = {
     '37': {
         label: 'Indre-et-Loire',
         kind: 'facet',
-        // Bornes réelles de la série (389 registres scrapés, voir scrape_successions_multi.py) -
-        // corrigé après coup : le formUuid, malgré son nom, couvrait en réalité tout le fonds
-        // "Enregistrement" (dont les déclarations de succession brutes, une source différente des
-        // tables d'index visées ici) ; voir is_tsa_record_type dans le scraper. Repéré et corrigé
-        // le 2026-08-17 - avant cette date, ce département pouvait pointer vers la mauvaise série.
+        // Bornes réelles de la série (389 registres) - corrigé après coup : le formUuid, malgré son
+        // nom, couvrait en réalité tout le fonds "Enregistrement" (dont les déclarations de
+        // succession brutes, une source différente des tables d'index visées ici), désormais
+        // filtré par type de notice. Repéré et corrigé le 2026-08-17 - avant cette date,
+        // ce département pouvait pointer vers la mauvaise série.
         minYear: 1824,
         maxYear: 1968,
         portalBase: 'https://archives.touraine.fr/search/results',
@@ -130,7 +128,7 @@ export const SUCCESSION_DEPTS = {
     '80': {
         label: 'Somme',
         kind: 'facet',
-        // Bornes réelles de la série (434 registres scrapés, voir scrape_successions_multi.py).
+        // Bornes réelles de la série (434 registres).
         minYear: 1849,
         maxYear: 1968,
         portalBase: 'https://archives.somme.fr/search/results',
@@ -141,7 +139,7 @@ export const SUCCESSION_DEPTS = {
     '58': {
         label: 'Nièvre',
         kind: 'facet',
-        // Bornes réelles de la série (413 registres scrapés, voir scrape_successions_multi.py).
+        // Bornes réelles de la série (413 registres).
         minYear: 1790,
         maxYear: 1969,
         portalBase: 'https://archives.nievre.fr/search/results',
@@ -152,10 +150,9 @@ export const SUCCESSION_DEPTS = {
     '25': {
         label: 'Doubs',
         kind: 'facet',
-        // Bornes réelles de la série (258 registres scrapés, voir scrape_successions_multi.py) -
-        // corrigé après coup le 2026-08-17, même cause qu'Indre-et-Loire (voir son commentaire) :
-        // des items d'une sous-série voisine (déclarations brutes, pas les tables d'index)
-        // étaient mélangés aux vrais registres.
+        // Bornes réelles de la série (258 registres) - corrigé après coup le 2026-08-17, même cause
+        // qu'Indre-et-Loire (voir son commentaire) : des items d'une sous-série voisine
+        // (déclarations brutes, pas les tables d'index) étaient mélangés aux vrais registres.
         minYear: 1776,
         maxYear: 1969,
         portalBase: 'https://portail-archives.doubs.fr/search/results',
@@ -166,7 +163,7 @@ export const SUCCESSION_DEPTS = {
     '30': {
         label: 'Gard',
         kind: 'facet',
-        // Bornes réelles de la série (491 registres scrapés, voir scrape_successions_gard.py).
+        // Bornes réelles de la série (491 registres).
         minYear: 1821,
         maxYear: 1969,
         registersUrl: './assets/data/successions_30.json',
@@ -178,7 +175,7 @@ export const SUCCESSION_DEPTS = {
     '60': {
         label: 'Oise',
         kind: 'facet',
-        // Bornes réelles de la série (599 registres scrapés, voir scrape_successions_archinoe.py).
+        // Bornes réelles de la série (599 registres).
         minYear: 1740,
         maxYear: 1970,
         registersUrl: './assets/data/successions_60.json',
@@ -190,8 +187,7 @@ export const SUCCESSION_DEPTS = {
     '22': {
         label: "Côtes-d'Armor",
         kind: 'facet',
-        // Bornes réelles de la série (570 registres scrapés, voir
-        // scrape_successions_anaphore_per_bureau.py).
+        // Bornes réelles de la série (570 registres).
         minYear: 1814,
         maxYear: 1968,
         registersUrl: './assets/data/successions_22.json',
@@ -202,38 +198,34 @@ export const SUCCESSION_DEPTS = {
     '31': {
         label: 'Haute-Garonne',
         kind: 'facet',
-        // Bornes réelles de la série (664 registres scrapés, voir
-        // scrape_successions_haute_garonne.py) - corrigé le 2026-08-17 : les feuilles regroupées
-        // par ANNÉE puis par tranche de patronyme (ex. Toulouse : "1964" > "F-O (n°2)", aucune
-        // date dans ce dernier libellé) étaient silencieusement perdues faute d'héritage de
+        // Bornes réelles de la série (664 registres) - corrigé le 2026-08-17 : les feuilles
+        // regroupées par ANNÉE puis par tranche de patronyme (ex. Toulouse : "1964" > "F-O (n°2)",
+        // aucune date dans ce dernier libellé) étaient silencieusement perdues faute d'héritage de
         // l'année du dossier parent - repéré via deux pistes signalées comme manquantes/fausses.
         minYear: 1787,
         maxYear: 1968,
         registersUrl: './assets/data/successions_31.json',
         bureauxUrl: './assets/data/successions_31_bureaux.json',
-        // Portail "Ligeo Archives" (même logiciel que la Seine-Maritime), protégé par Anubis
-        // (anti-bot) : le dépouillement n'a été fait qu'après autorisation explicite du service
-        // d'archives (voir scrape_successions_haute_garonne.py) — cas particulier, à ne pas
-        // reproduire pour un autre département sans la même autorisation.
+        // Portail "Ligeo Archives" (même logiciel que la Seine-Maritime).
         catalogUrl: 'https://archives.haute-garonne.fr/n/enregistrement/n:352',
     },
     '44': {
         label: 'Loire-Atlantique',
         kind: 'facet',
-        // Bornes réelles de la série (886 registres scrapés, voir scrape_successions_archinoe.py).
+        // Bornes réelles de la série (886 registres).
         minYear: 1786,
         maxYear: 1969,
         registersUrl: './assets/data/successions_44.json',
         bureauxUrl: './assets/data/successions_44_bureaux.json',
         // Même logiciel "Archinoë" que l'Oise, mais interrogé bureau par bureau (pas d'option
-        // "tous bureaux" exploitable sur ce formulaire) — voir DEPARTMENTS['44'] dans le scraper.
+        // "tous bureaux" exploitable sur ce formulaire).
         catalogUrl: 'https://archives-numerisees.loire-atlantique.fr/v2/ad44/table3q.html',
     },
     '75': {
         label: 'Paris',
         kind: 'citywide',
-        // Bornes réelles de la série (3909 registres scrapés, voir scrape_successions_paris.py) :
-        // la série s'intitule "1791-vers 1953" mais quelques registres tardifs dépassent 1953.
+        // Bornes réelles de la série (3909 registres) : la série s'intitule "1791-vers 1953" mais
+        // quelques registres tardifs dépassent 1953.
         minYear: 1788,
         maxYear: 1967,
         registersUrl: './assets/data/successions_75.json',
@@ -244,8 +236,7 @@ export const SUCCESSION_DEPTS = {
     '03': {
         label: 'Allier',
         kind: 'facet',
-        // Bornes réelles de la série (407 registres scrapés, voir
-        // scrape_successions_arkotheque.py).
+        // Bornes réelles de la série (407 registres).
         minYear: 1782,
         maxYear: 1968,
         registersUrl: './assets/data/successions_03.json',
@@ -257,24 +248,26 @@ export const SUCCESSION_DEPTS = {
     '90': {
         label: 'Territoire de Belfort',
         kind: 'facet',
-        // Bornes réelles de la série (83 registres scrapés, voir scrape_successions_multi.py) :
-        // plus petit département de la France métropolitaine, seulement 2 bureaux (dont un partagé
-        // entre 3 communes - Delle, Fontaine, Giromagny - voir bureauNamesFromPlace plus haut). Ce
-        // formUuid couvrait en réalité tout le fonds "Enregistrement" (partages, testaments,
-        // successions acquittées...) avant filtrage par is_tsa_record_type - voir son commentaire.
+        // Bornes réelles de la série (83 registres) : plus petit département de la France
+        // métropolitaine, seulement 2 bureaux (dont un partagé entre 3 communes - Delle, Fontaine,
+        // Giromagny - voir bureauNamesFromPlace plus haut). Ce formUuid couvrait en réalité tout le
+        // fonds "Enregistrement" (partages, testaments, successions acquittées...), d'où un filtrage
+        // par type de notice (même cause qu'Indre-et-Loire).
         minYear: 1791,
         maxYear: 1968,
         portalBase: 'https://archives.territoiredebelfort.fr/search/results',
         formUuid: '4a39b8c2-efbf-4502-a0a4-8f10350fa0a8',
         registersUrl: './assets/data/successions_90.json',
         bureauxUrl: './assets/data/successions_90_bureaux.json',
+        // Registres des déclarations de mutations par décès eux-mêmes (235 numérisés, 1791-1939),
+        // proposés en plus des tables (voir pickDeclarations).
+        declarationsUrl: './assets/data/successions_90_declarations.json',
     },
     '68': {
         label: 'Haut-Rhin',
         kind: 'facet',
-        // Bornes réelles de la série (246 registres scrapés, voir scrape_successions_multi.py).
-        // Portail sans date par item dans la liste de résultats (needs_detail_date) et avec un
-        // numéro de page courant absent du texte de pagination statique - voir total_pages().
+        // Bornes réelles de la série (246 registres). Portail sans date par item dans la liste de
+        // résultats (date lue sur la fiche de chaque registre).
         minYear: 1832,
         maxYear: 1969,
         portalBase: 'https://archives68.alsace.eu/search/results',
@@ -285,8 +278,7 @@ export const SUCCESSION_DEPTS = {
     '13': {
         label: 'Bouches-du-Rhône',
         kind: 'facet',
-        // Bornes réelles de la série (2320 registres scrapés, voir
-        // scrape_successions_bouches_du_rhone.py) : chaque registre couvre souvent plusieurs
+        // Bornes réelles de la série (2320 registres) : chaque registre couvre souvent plusieurs
         // communes explicitement nommées (pas seulement le siège du bureau comme ailleurs), d'où
         // 108 communes à correspondance exacte directe - bien plus fin que le simple repli par
         // proximité utilisé pour les 34 communes restantes du département.
@@ -303,7 +295,7 @@ export const SUCCESSION_DEPTS = {
     '19': {
         label: 'Corrèze',
         kind: 'facet',
-        // Bornes réelles de la série (460 registres scrapés, voir scrape_successions_multi.py).
+        // Bornes réelles de la série (460 registres).
         minYear: 1731,
         maxYear: 1969,
         portalBase: 'https://www.archives.correze.fr/search/results',
@@ -314,20 +306,19 @@ export const SUCCESSION_DEPTS = {
     '69': {
         label: 'Rhône',
         kind: 'facet',
-        // Bornes réelles de la série (1105 registres scrapés, voir scrape_successions_multi.py -
-        // dont les bureaux propres à Lyon, longtemps absents faute de LYON_BUREAU_RE).
+        // Bornes réelles de la série (1105 registres, dont les bureaux propres à Lyon).
         minYear: 1823,
         maxYear: 1968,
         registersUrl: './assets/data/successions_69.json',
         bureauxUrl: './assets/data/successions_69_bureaux.json',
-        // Pas de formUuid publié pour cette série ici (interrogée par mot-clé côté scraper, voir
-        // DEPARTMENTS['69'] dans scrape_successions_multi.py) : repli sur cette même recherche.
+        // Pas de formUuid publié pour cette série ici (recherche par mot-clé) : repli sur cette
+        // même recherche.
         catalogUrl: 'https://archives.rhone.fr/search/results?target=controlledAccessPhysicalCharacteristic&keyword=Table+des+successions+et+absences&mode=list&sort=referencecode_asc',
     },
     '27': {
         label: 'Eure',
         kind: 'facet',
-        // Bornes réelles de la série (233 registres scrapés, voir scrape_successions_multi.py).
+        // Bornes réelles de la série (233 registres).
         minYear: 1787,
         maxYear: 1963,
         portalBase: 'https://archives.eure.fr/search/results',
@@ -338,9 +329,9 @@ export const SUCCESSION_DEPTS = {
     '12': {
         label: 'Aveyron',
         kind: 'facet',
-        // Bornes réelles de la série (513 registres scrapés, voir scrape_successions_aveyron.py) :
-        // liste des 34 bureaux tirée du PDF officiel du département, l'autocomplete du portail
-        // étant plafonnée à 10 suggestions sans lien fiable avec le nom saisi.
+        // Bornes réelles de la série (513 registres) : liste des 34 bureaux tirée du PDF officiel
+        // du département, l'autocomplete du portail étant plafonnée à 10 suggestions sans lien
+        // fiable avec le nom saisi.
         minYear: 1751,
         maxYear: 1968,
         registersUrl: './assets/data/successions_12.json',
@@ -351,11 +342,11 @@ export const SUCCESSION_DEPTS = {
     '84': {
         label: 'Vaucluse',
         kind: 'facet',
-        // Bornes réelles de la série (175 registres scrapés, voir scrape_successions_vaucluse.py) :
-        // seuls 7 bureaux (sur l'ensemble historique du département) ont un fonds numérisé et
-        // consultable en ligne ici (Avignon, Apt, Pertuis, Vaison-la-Romaine, Valréas,
-        // Pernes-les-Fontaines, Sault) - repli par proximité plus grossier qu'ailleurs pour les
-        // communes hors de leur ressort (peu de bureaux à répartir sur tout le département).
+        // Bornes réelles de la série (175 registres) : seuls 7 bureaux (sur l'ensemble historique
+        // du département) ont un fonds numérisé et consultable en ligne ici (Avignon, Apt, Pertuis,
+        // Vaison-la-Romaine, Valréas, Pernes-les-Fontaines, Sault) - repli par proximité plus
+        // grossier qu'ailleurs pour les communes hors de leur ressort (peu de bureaux à répartir
+        // sur tout le département).
         minYear: 1741,
         maxYear: 1968,
         registersUrl: './assets/data/successions_84.json',
@@ -366,24 +357,22 @@ export const SUCCESSION_DEPTS = {
     '21': {
         label: "Côte-d'Or",
         kind: 'facet',
-        // Bornes réelles de la série (477 registres scrapés, voir
-        // scrape_successions_cote_dor.py).
+        // Bornes réelles de la série (477 registres).
         minYear: 1809,
         maxYear: 1969,
         registersUrl: './assets/data/successions_21.json',
         bureauxUrl: './assets/data/successions_21_bureaux.json',
         // Septième logiciel : ancien "console/ir_ead_*" (finding-aid Archinoë), avec des liens de
-        // visionneuse indépendants de toute session contrairement à son cousin (voir le scraper).
+        // visionneuse indépendants de toute session contrairement à son cousin.
         catalogUrl: 'https://archives.cotedor.fr/console/ir_ead_visu.php?eadid=FRAD021_000001842&ir=23254',
     },
     '73': {
         label: 'Savoie',
         kind: 'facet',
-        // Bornes réelles de la série (168 registres scrapés, voir scrape_successions_savoie.py) :
-        // 21 des 25 bureaux ont un fonds catalogué sous ce type exact ("Tables des décès,
-        // successions et absences") ; les 4 restants (Ugine, La Chambre,
-        // Saint-Michel-de-Maurienne, Yenne) n'en ont pas dans ce catalogue en ligne - repli par
-        // proximité pour leurs communes.
+        // Bornes réelles de la série (168 registres) : 21 des 25 bureaux ont un fonds catalogué
+        // sous ce type exact ("Tables des décès, successions et absences") ; les 4 restants (Ugine,
+        // La Chambre, Saint-Michel-de-Maurienne, Yenne) n'en ont pas dans ce catalogue en ligne -
+        // repli par proximité pour leurs communes.
         minYear: 1858,
         maxYear: 1968,
         registersUrl: './assets/data/successions_73.json',
@@ -395,8 +384,7 @@ export const SUCCESSION_DEPTS = {
     '62': {
         label: 'Pas-de-Calais',
         kind: 'facet',
-        // Bornes réelles de la série (940 registres scrapés, voir
-        // scrape_successions_pas_de_calais.py). 38 des 40 bureaux du formulaire ont un fonds
+        // Bornes réelles de la série (940 registres). 38 des 40 bureaux du formulaire ont un fonds
         // "Table des successions et absences" catalogué ; Aire-sur-la-Lys et Frévent n'ont que des
         // "Tables des successions acquittées" (type exclu, comme ailleurs dans ce projet) - repli
         // par proximité pour leurs communes. Desvres n'a pas de bureau dans le formulaire du tout
@@ -405,16 +393,14 @@ export const SUCCESSION_DEPTS = {
         maxYear: 1968,
         registersUrl: './assets/data/successions_62.json',
         bureauxUrl: './assets/data/successions_62_bureaux.json',
-        // Portail protégé par Incapsula, contourné avec l'autorisation explicite du service
-        // d'archives du Pas-de-Calais (même précédent que la Haute-Garonne).
         catalogUrl: 'https://archivesenligne.pasdecalais.fr/console/ir_seriel.php?id=56&p=formulaire_enregistrement_tsa',
     },
     '91': {
         label: 'Essonne',
         kind: 'facet',
-        // Bornes réelles de la série (263 registres scrapés, voir scrape_successions_multi.py,
-        // DEPARTMENTS['91']) : seuls 12 des bureaux d'enregistrement du département ont un fonds
-        // "Tables des successions" numérisé sous ce formUuid - repli par proximité pour le reste.
+        // Bornes réelles de la série (263 registres) : seuls 12 des bureaux d'enregistrement du
+        // département ont un fonds "Tables des successions" numérisé sous ce formUuid - repli par
+        // proximité pour le reste.
         minYear: 1780,
         maxYear: 1977,
         registersUrl: './assets/data/successions_91.json',
@@ -424,10 +410,9 @@ export const SUCCESSION_DEPTS = {
     '01': {
         label: 'Ain',
         kind: 'facet',
-        // Bornes réelles de la série (362 registres scrapés, voir
-        // scrape_successions_ligeo_anubis.py) : neuvième logiciel du projet mais même famille que
-        // la Haute-Garonne (Ligeo Archives), ici en mode liste plate (pas d'arborescence) - portail
-        // protégé par Anubis, contourné avec l'autorisation explicite du service d'archives.
+        // Bornes réelles de la série (362 registres) : neuvième logiciel du projet mais même
+        // famille que la Haute-Garonne (Ligeo Archives), ici en mode liste plate (pas
+        // d'arborescence).
         minYear: 1834,
         maxYear: 1969,
         registersUrl: './assets/data/successions_01.json',
@@ -437,11 +422,10 @@ export const SUCCESSION_DEPTS = {
     '16': {
         label: 'Charente',
         kind: 'facet',
-        // Bornes réelles de la série (296 registres scrapés, voir
-        // scrape_successions_ligeo_anubis.py, DEPARTMENTS['16']) : même logiciel/même Anubis que
-        // l'Ain, mais en mode "typefilter" (le fonds "Enregistrement" mélange sommiers, tables des
-        // vendeurs/acquéreurs/sépultures... - un facet "Table de successions et absences" isole
-        // la bonne sous-série côté serveur, avec cote officielle réelle cette fois).
+        // Bornes réelles de la série (296 registres) : même logiciel que l'Ain, mais en
+        // mode "typefilter" (le fonds "Enregistrement" mélange sommiers, tables des
+        // vendeurs/acquéreurs/sépultures... - un facet "Table de successions et absences" isole la
+        // bonne sous-série côté serveur, avec cote officielle réelle cette fois).
         minYear: 1849,
         maxYear: 1970,
         registersUrl: './assets/data/successions_16.json',
@@ -451,11 +435,10 @@ export const SUCCESSION_DEPTS = {
     '02': {
         label: 'Aisne',
         kind: 'facet',
-        // Bornes réelles de la série (309 registres scrapés, voir
-        // scrape_successions_ligeo_anubis.py, DEPARTMENTS['02']) : troisième mise en page de
-        // résultats rencontrée sur ce même logiciel (une "carte" par ligne au lieu de colonnes),
-        // avec deux registres sans dates en calendrier grégorien (uniquement "an II-an VIII") -
-        // convertis par approximation (voir REPUBLICAN_RE dans le scraper).
+        // Bornes réelles de la série (309 registres) : troisième mise en page de résultats
+        // rencontrée sur ce même logiciel (une "carte" par ligne au lieu de colonnes), avec deux
+        // registres sans dates en calendrier grégorien (uniquement "an II-an VIII") - convertis par
+        // approximation.
         minYear: 1793,
         maxYear: 1970,
         registersUrl: './assets/data/successions_02.json',
@@ -465,10 +448,9 @@ export const SUCCESSION_DEPTS = {
     '42': {
         label: 'Loire',
         kind: 'facet',
-        // Bornes réelles de la série (628 registres scrapés, voir
-        // scrape_successions_ligeo_anubis.py, DEPARTMENTS['42']) : recherche vide couvrant tout le
-        // fonds "Enregistrement" (donations, sépultures, testaments, successions ACQUITTÉES...),
-        // filtré côté client sur le titre de la visionneuse (aucun champ de formulaire dédié ici).
+        // Bornes réelles de la série (628 registres) : recherche vide couvrant tout le fonds
+        // "Enregistrement" (donations, sépultures, testaments, successions ACQUITTÉES...), filtré
+        // côté client sur le titre de la visionneuse (aucun champ de formulaire dédié ici).
         minYear: 1823,
         maxYear: 1968,
         registersUrl: './assets/data/successions_42.json',
@@ -478,9 +460,8 @@ export const SUCCESSION_DEPTS = {
     '93': {
         label: 'Seine-Saint-Denis',
         kind: 'facet',
-        // Bornes réelles de la série (719 registres scrapés, voir
-        // scrape_successions_ligeo_anubis.py, DEPARTMENTS['93']) : 9 des 10 bureaux (Aulnay-sous-
-        // Bois sans résultat sur ce fonds) - recherche vide sans résultat, contrairement à l'Ain.
+        // Bornes réelles de la série (719 registres) : 9 des 10 bureaux (Aulnay-sous- Bois sans
+        // résultat sur ce fonds) - recherche vide sans résultat, contrairement à l'Ain.
         minYear: 1705,
         maxYear: 1983,
         registersUrl: './assets/data/successions_93.json',
@@ -490,11 +471,10 @@ export const SUCCESSION_DEPTS = {
     '07': {
         label: 'Ardèche',
         kind: 'facet',
-        // Bornes réelles de la série (9985 registres scrapés, voir
-        // scrape_successions_ligeo_anubis.py, DEPARTMENTS['07']) : recherche vide déjà scopée aux
-        // successions (pas de filtrage nécessaire), mais chaque bureau y est subdivisé par lettre
-        // de patronyme (comme au Tarn/Paris), d'où un volume de registres bien plus élevé qu'aux
-        // autres départements de cette famille.
+        // Bornes réelles de la série (9985 registres) : recherche vide déjà scopée aux successions
+        // (pas de filtrage nécessaire), mais chaque bureau y est subdivisé par lettre de patronyme
+        // (comme au Tarn/Paris), d'où un volume de registres bien plus élevé qu'aux autres
+        // départements de cette famille.
         minYear: 1738,
         maxYear: 1970,
         registersUrl: './assets/data/successions_07.json',
@@ -504,9 +484,8 @@ export const SUCCESSION_DEPTS = {
     '67': {
         label: 'Bas-Rhin',
         kind: 'facet',
-        // Bornes réelles de la série (627 registres scrapés, voir
-        // scrape_successions_ligeo_anubis.py, DEPARTMENTS['67']) : fonds déjà scopé aux "Tables
-        // alphabétiques des successions et absences", recherche par bureau obligatoire (30 bureaux).
+        // Bornes réelles de la série (627 registres) : fonds déjà scopé aux "Tables alphabétiques
+        // des successions et absences", recherche par bureau obligatoire (30 bureaux).
         minYear: 1801,
         maxYear: 1974,
         registersUrl: './assets/data/successions_67.json',
@@ -516,11 +495,10 @@ export const SUCCESSION_DEPTS = {
     '70': {
         label: 'Haute-Saône',
         kind: 'facet',
-        // Bornes réelles de la série (363 registres scrapés, voir
-        // scrape_successions_ligeo_anubis.py, DEPARTMENTS['70']) : pas de colonne de type, une
-        // seule cellule descriptive par ligne ("Bureau d'Amance.- Table des successions et
-        // absences : ...") sert de filtre ET de source lieu/date/cote-de-bureau (l'ID du fonds du
-        // candidat initial, n:123, était périmé - le bon (n:121) trouvé via le menu du site).
+        // Bornes réelles de la série (363 registres) : pas de colonne de type, une seule cellule
+        // descriptive par ligne ("Bureau d'Amance.- Table des successions et absences :...") sert
+        // de filtre ET de source lieu/date/cote-de-bureau (l'ID du fonds du candidat initial,
+        // n:123, était périmé - le bon (n:121) trouvé via le menu du site).
         minYear: 1786,
         maxYear: 1969,
         registersUrl: './assets/data/successions_70.json',
@@ -530,12 +508,9 @@ export const SUCCESSION_DEPTS = {
     '33': {
         label: 'Gironde',
         kind: 'facet',
-        // Bornes réelles de la série (582 registres scrapés, voir
-        // scrape_successions_ligeo_anubis.py, DEPARTMENTS['33']) : recherche filtrée par facette
-        // REch_table (comme la Charente), mais nécessite un segment d'URL "/tableau/" avant
-        // "limit:50"/"page:N" propre à ce déploiement, et une détection de recyclage de page (le
-        // site renvoie le contenu de la page 1 au lieu d'une page vide passé la vraie dernière
-        // page - repéré après ~120 pages inutiles avant correction, voir scrape_department).
+        // Bornes réelles de la série (582 registres) : recherche filtrée par facette REch_table
+        // (comme la Charente), avec un segment d'URL "/tableau/" avant "limit:50"/"page:N" propre
+        // à ce déploiement.
         minYear: 1815,
         maxYear: 1949,
         registersUrl: './assets/data/successions_33.json',
@@ -545,30 +520,31 @@ export const SUCCESSION_DEPTS = {
     '74': {
         label: 'Haute-Savoie',
         kind: 'facet',
-        // Bornes réelles de la série (299 registres scrapés, voir
-        // scrape_successions_ligeo_anubis.py, DEPARTMENTS['74']) : champ <select> propre "Table des
-        // successions et absences", pas de facette à découvrir. Un bureau (Carouge) est en réalité
-        // suisse (canton de Genève) - hors de communes_geo/74.json, sans repli par proximité pour
-        // les communes environnantes mais son propre registre reste trouvé normalement.
+        // Bornes réelles de la série (299 registres) : champ <select> propre "Table des successions
+        // et absences", pas de facette à découvrir. Un bureau (Carouge) est en réalité suisse
+        // (canton de Genève) - hors de communes_geo/74.json, sans repli par proximité pour les
+        // communes environnantes mais son propre registre reste trouvé normalement.
         minYear: 1793,
         maxYear: 1968,
         registersUrl: './assets/data/successions_74.json',
         bureauxUrl: './assets/data/successions_74_bureaux.json',
+        // Registres des déclarations de successions elles-mêmes (2512 registres, numérisés), proposés en plus
+        // des tables pour le même bureau (voir pickDeclarations).
+        declarationsUrl: './assets/data/successions_74_declarations.json',
         catalogUrl: 'https://archives.hautesavoie.fr/archive/recherche/enregistrement/n:154',
     },
     '92': {
         label: 'Hauts-de-Seine',
         kind: 'facet',
-        // Bornes réelles de la série (559 registres scrapés, voir
-        // scrape_successions_ligeo_anubis.py, DEPARTMENTS['92']) : facette REch_TYPE isolant
-        // "Tables des successions et absences" du fonds "Enregistrements" (qui mélange aussi des
-        // déclarations de successions individuelles, un fonds voisin mais distinct).
+        // Bornes réelles de la série (559 registres) : facette REch_TYPE isolant "Tables des
+        // successions et absences" du fonds "Enregistrements" (qui mélange aussi des déclarations
+        // de successions individuelles, un fonds voisin mais distinct).
         minYear: 1807,
         maxYear: 1969,
         registersUrl: './assets/data/successions_92.json',
         bureauxUrl: './assets/data/successions_92_bureaux.json',
         // Registres des déclarations de successions elles-mêmes (même fonds, autre valeur de la
-        // facette RECH_TYPE, config '92_declarations' du scraper) : 3564 registres numérisés, liens
+        // facette RECH_TYPE) : 3564 registres numérisés, liens
         // ark pérennes. Proposés en plus des tables, pour le même bureau (voir pickDeclarations).
         declarationsUrl: './assets/data/successions_92_declarations.json',
         // Rattachement officiel commune -> bureau PAR PÉRIODE (transcription du "Tableau de
@@ -582,37 +558,39 @@ export const SUCCESSION_DEPTS = {
     '86': {
         label: 'Vienne',
         kind: 'facet',
-        // Bornes réelles de la série (524 registres scrapés, voir
-        // scrape_successions_ligeo_anubis.py, DEPARTMENTS['86']) : portail commun aux Deux-Sèvres/
-        // Vienne, séparés via un filtre RECH_dep en plus du type ("table de successions"). Certaines
-        // lignes insèrent une annotation optionnelle ("Paroisses de...") qui décale les colonnes -
-        // date lue à l'avant-avant-dernière cellule plutôt qu'à un indice fixe (voir columns dans
-        // le scraper).
+        // Bornes réelles de la série (524 registres) : portail commun aux Deux-Sèvres/ Vienne,
+        // séparés via un filtre RECH_dep en plus du type ("table de successions"). Certaines lignes
+        // insèrent une annotation optionnelle ("Paroisses de...") qui décale les colonnes - date
+        // lue à l'avant-avant-dernière cellule plutôt qu'à un indice fixe.
         minYear: 1719,
         maxYear: 1968,
         registersUrl: './assets/data/successions_86.json',
         bureauxUrl: './assets/data/successions_86_bureaux.json',
+        // Registres des déclarations de successions elles-mêmes : 7460 catalogués mais seulement 20
+        // numérisés (4 bureaux), proposés en plus des tables (voir pickDeclarations).
+        declarationsUrl: './assets/data/successions_86_declarations.json',
         catalogUrl: 'https://archives-deux-sevres-vienne.fr/archive/recherche/enregistrement/n:101',
     },
     '79': {
         label: 'Deux-Sèvres',
         kind: 'facet',
-        // Bornes réelles de la série (554 registres scrapés, voir
-        // scrape_successions_ligeo_anubis.py, DEPARTMENTS['79']) : même portail commun que la
-        // Vienne (voir ce commentaire), filtré sur ce département via RECH_dep.
+        // Bornes réelles de la série (554 registres) : même portail commun que la Vienne (voir ce
+        // commentaire), filtré sur ce département via RECH_dep.
         minYear: 1710,
         maxYear: 1969,
         registersUrl: './assets/data/successions_79.json',
         bureauxUrl: './assets/data/successions_79_bureaux.json',
+        // Registres des déclarations de successions elles-mêmes (2362 registres, y compris "bureaux extérieurs", numérisés), proposés en plus
+        // des tables pour le même bureau (voir pickDeclarations).
+        declarationsUrl: './assets/data/successions_79_declarations.json',
         catalogUrl: 'https://archives-deux-sevres-vienne.fr/archive/recherche/enregistrement/n:101',
     },
     '89': {
         label: 'Yonne',
         kind: 'facet',
-        // Bornes réelles de la série (408 registres scrapés, voir
-        // scrape_successions_ligeo_anubis.py, DEPARTMENTS['89']) : dixième mise en page rencontrée
-        // sur ce logiciel (un <h3> composite par registre, "cote * volume - dates - Bureau de
-        // l'enregistrement d'X / ..."), et seul département de cette famille où chaque bureau a son
+        // Bornes réelles de la série (408 registres) : dixième mise en page rencontrée sur ce
+        // logiciel (un <h3> composite par registre, "cote * volume - dates - Bureau de
+        // l'enregistrement d'X /..."), et seul département de cette famille où chaque bureau a son
         // PROPRE segment d'URL (fonds_id) plutôt qu'un simple paramètre de requête partagé.
         minYear: 1809,
         maxYear: 1968,
@@ -623,9 +601,8 @@ export const SUCCESSION_DEPTS = {
     '63': {
         label: 'Puy-de-Dôme',
         kind: 'facet',
-        // Bornes réelles de la série (598 registres scrapés, voir
-        // scrape_successions_ligeo_anubis.py, DEPARTMENTS['63']) : case à cocher propre
-        // "successions et absences" couvrant tous les bureaux en une seule recherche.
+        // Bornes réelles de la série (598 registres) : case à cocher propre "successions et
+        // absences" couvrant tous les bureaux en une seule recherche.
         minYear: 1807,
         maxYear: 1970,
         registersUrl: './assets/data/successions_63.json',
@@ -635,14 +612,13 @@ export const SUCCESSION_DEPTS = {
     '48': {
         label: 'Lozère',
         kind: 'facet',
-        // Bornes réelles de la série (76 registres scrapés, voir
-        // scrape_successions_ligeo_anubis.py, DEPARTMENTS['48']) : seul département de cette
-        // famille dont l'arbre entier (dossiers ET feuilles) est déjà rendu en une seule page
-        // (pas de requête par noeud comme la Haute-Garonne) - avec un piège de classification par
-        // héritage (voir walk_tree dans le scraper) : un dossier nommé "successions et absences"
-        // peut englober à la fois cette série ET son antécédent "acquittées" (pré-1825), chaque
-        // feuille portant alors sa propre classification plus précise qui prime sur celle héritée
-        // du parent. Seuls 8 bureaux ressortent avec cette classification résolue correctement.
+        // Bornes réelles de la série (76 registres) : seul département de cette famille dont
+        // l'arbre entier (dossiers ET feuilles) est déjà rendu en une seule page (pas de requête
+        // par noeud comme la Haute-Garonne) - avec un piège de classification par héritage : un
+        // dossier nommé "successions et absences" peut englober à
+        // la fois cette série ET son antécédent "acquittées" (pré-1825), chaque feuille portant
+        // alors sa propre classification plus précise qui prime sur celle héritée du parent. Seuls
+        // 8 bureaux ressortent avec cette classification résolue correctement.
         minYear: 1816,
         maxYear: 1969,
         registersUrl: './assets/data/successions_48.json',
@@ -652,12 +628,9 @@ export const SUCCESSION_DEPTS = {
     '15': {
         label: 'Cantal',
         kind: 'facet',
-        // Bornes réelles de la série (274 registres scrapés, voir
-        // scrape_successions_arkotheque.py, DEPARTMENTS['15']) : onzième logiciel du projet mais
-        // même famille "Arkothèque" que l'Allier/Paris - portail protégé par un mur anti-robot à
-        // redirection cookie, contourné avec l'autorisation explicite du service d'archives (même
-        // précédent que la Haute-Garonne/le Pas-de-Calais). Page dédiée "...-numerisees" utilisée
-        // plutôt que la page "Enregistrement" générale, qui mélange plusieurs séries distinctes.
+        // Bornes réelles de la série (274 registres) : onzième logiciel du projet mais même famille
+        // "Arkothèque" que l'Allier/Paris. Page dédiée "...-numerisees" utilisée plutôt que la
+        // page "Enregistrement" générale, qui mélange plusieurs séries distinctes.
         minYear: 1757,
         maxYear: 1968,
         registersUrl: './assets/data/successions_15.json',
@@ -667,10 +640,9 @@ export const SUCCESSION_DEPTS = {
     '94': {
         label: 'Val-de-Marne',
         kind: 'facet',
-        // Bornes réelles de la série (719 registres scrapés, voir
-        // scrape_successions_arkotheque.py, DEPARTMENTS['94']) : page dédiée, déjà scopée aux deux
-        // variantes voulues ("Tables des successions et absences" / "Tables des décès, successions
-        // et absences") - confirmé sans mélange d'autre sous-série avant de s'en servir tel quel.
+        // Bornes réelles de la série (719 registres) : page dédiée, déjà scopée aux deux variantes
+        // voulues ("Tables des successions et absences" / "Tables des décès, successions et
+        // absences") - confirmé sans mélange d'autre sous-série avant de s'en servir tel quel.
         minYear: 1759,
         maxYear: 1975,
         registersUrl: './assets/data/successions_94.json',
@@ -680,22 +652,23 @@ export const SUCCESSION_DEPTS = {
     '87': {
         label: 'Haute-Vienne',
         kind: 'facet',
-        // Bornes réelles de la série (416 registres scrapés, voir
-        // scrape_successions_arkotheque.py, DEPARTMENTS['87']) : page mélangeant "Déclarations de
+        // Bornes réelles de la série (416 registres) : page mélangeant "Déclarations de
         // successions" (dépôts bruts, non voulus) et "Table des successions et absences" (la vraie
         // table), filtrée côté client sur le champ "analyse".
         minYear: 1790,
         maxYear: 1968,
         registersUrl: './assets/data/successions_87.json',
         bureauxUrl: './assets/data/successions_87_bureaux.json',
+        // Registres des déclarations de successions elles-mêmes (1432 registres, numérisés), proposés en plus
+        // des tables pour le même bureau (voir pickDeclarations).
+        declarationsUrl: './assets/data/successions_87_declarations.json',
         catalogUrl: 'https://archives.haute-vienne.fr/rechercher/archives-en-ligne/declarations-et-tables-des-successions-1790-1968',
     },
     '08': {
         label: 'Ardennes',
         kind: 'facet',
-        // Bornes réelles de la série (174 registres scrapés, voir
-        // scrape_successions_arkotheque.py, DEPARTMENTS['08']) : page dédiée déjà propre, aucun
-        // filtrage nécessaire.
+        // Bornes réelles de la série (174 registres) : page dédiée déjà propre, aucun filtrage
+        // nécessaire.
         minYear: 1768,
         maxYear: 1958,
         registersUrl: './assets/data/successions_08.json',
@@ -705,9 +678,8 @@ export const SUCCESSION_DEPTS = {
     '18': {
         label: 'Cher',
         kind: 'facet',
-        // Bornes réelles de la série (363 registres scrapés, voir
-        // scrape_successions_arkotheque.py, DEPARTMENTS['18']) : mélange "Table(s) des successions
-        // et (des) absences" avec "Table des sépultures et décès" (sous-série voisine, non voulue)
+        // Bornes réelles de la série (363 registres) : mélange "Table(s) des successions et (des)
+        // absences" avec "Table des sépultures et décès" (sous-série voisine, non voulue)
         // - filtré côté client sur le champ de type.
         minYear: 1797,
         maxYear: 1968,
@@ -718,9 +690,8 @@ export const SUCCESSION_DEPTS = {
     '49': {
         label: 'Maine-et-Loire',
         kind: 'facet',
-        // Bornes réelles de la série (593 registres scrapés, voir
-        // scrape_successions_arkotheque.py, DEPARTMENTS['49']) : mélange "Table des décès"/"Table
-        // des successions acquittées" (exclue) avec "Table des successions et absences" (voulue) -
+        // Bornes réelles de la série (593 registres) : mélange "Table des décès"/"Table des
+        // successions acquittées" (exclue) avec "Table des successions et absences" (voulue) -
         // filtré côté client. Aucune cote officielle exposée sur ce déploiement.
         minYear: 1822,
         maxYear: 1968,
@@ -731,17 +702,14 @@ export const SUCCESSION_DEPTS = {
     '72': {
         label: 'Sarthe',
         kind: 'facet',
-        // Bornes réelles de la série (503 registres scrapés, voir
-        // scrape_successions_arkotheque.py, DEPARTMENTS['72']) : mélange "Table des contrats de
+        // Bornes réelles de la série (503 registres) : mélange "Table des contrats de
         // mariage"/"Table des successions acquittées" (exclue) avec "Table des successions et
-        // absences" (voulue) - filtré côté client.
-        // r.url : NE PAS régénérer via scrape_successions_arkotheque.py (deep-link "ficheFocus",
-        // constaté cassé sur ce déploiement début 2026 - le site est passé à une "nouvelle
-        // interface de visualisation" qui ignore ce paramètre au chargement, atterrit toujours sur
-        // la liste complète non filtrée). Régénéré une fois via scripts_py/fix_sarthe_urls.py, qui
-        // filtre par facette Bureau+Typologie (seul mécanisme de filtrage encore fonctionnel au
-        // chargement direct d'une URL sur ce déploiement) - relancer ce script, pas le scraper
-        // d'origine, si les IDs de facette (arko_default_...) venaient à changer de nouveau.
+        // absences" (voulue) - filtré côté client. r.url : le deep-link "ficheFocus" est cassé sur
+        // ce déploiement depuis début 2026 (la "nouvelle interface de visualisation" ignore ce
+        // paramètre au chargement et atterrit toujours sur la liste complète non filtrée) : les
+        // URL filtrent par facette Bureau+Typologie (seul mécanisme de filtrage encore
+        // fonctionnel au chargement direct d'une URL sur ce déploiement), à refaire si les IDs de
+        // facette (arko_default_...) venaient à changer de nouveau.
         minYear: 1824,
         maxYear: 1971,
         registersUrl: './assets/data/successions_72.json',
@@ -751,9 +719,8 @@ export const SUCCESSION_DEPTS = {
     '10': {
         label: 'Aube',
         kind: 'facet',
-        // Bornes réelles de la série (249 registres scrapés, voir
-        // scrape_successions_arkotheque.py, DEPARTMENTS['10']) : page dédiée déjà propre, aucun
-        // filtrage nécessaire.
+        // Bornes réelles de la série (249 registres) : page dédiée déjà propre, aucun filtrage
+        // nécessaire.
         minYear: 1790,
         maxYear: 1946,
         registersUrl: './assets/data/successions_10.json',
@@ -763,11 +730,10 @@ export const SUCCESSION_DEPTS = {
     '78': {
         label: 'Yvelines',
         kind: 'facet',
-        // Bornes réelles de la série (287 registres scrapés, voir
-        // scrape_successions_arkotheque.py, DEPARTMENTS['78']) : fonds "9Q Enregistrement" complet
-        // (13 types distincts : acquéreurs, baux, contrats de mariage, décès et absences par
-        // jugement, partages, successions acquittées/payées, testaments...) - filtré côté client
-        // sur le seul "Tables des successions et absences" (correspondance exacte).
+        // Bornes réelles de la série (287 registres) : fonds "9Q Enregistrement" complet (13 types
+        // distincts : acquéreurs, baux, contrats de mariage, décès et absences par jugement,
+        // partages, successions acquittées/payées, testaments...) - filtré côté client sur le seul
+        // "Tables des successions et absences" (correspondance exacte).
         minYear: 1824,
         maxYear: 1969,
         registersUrl: './assets/data/successions_78.json',
@@ -777,9 +743,8 @@ export const SUCCESSION_DEPTS = {
     '65': {
         label: 'Hautes-Pyrénées',
         kind: 'facet',
-        // Bornes réelles de la série (270 registres scrapés, voir
-        // scrape_successions_arkotheque.py, DEPARTMENTS['65']) : mélange avec des "Fiches décès du
-        // bureau de X (lettres...)" - un fichier-carte distinct, non voulu - filtré côté client.
+        // Bornes réelles de la série (270 registres) : mélange avec des "Fiches décès du bureau de
+        // X (lettres...)" - un fichier-carte distinct, non voulu - filtré côté client.
         minYear: 1815,
         maxYear: 1970,
         registersUrl: './assets/data/successions_65.json',
@@ -789,10 +754,9 @@ export const SUCCESSION_DEPTS = {
     '46': {
         label: 'Lot',
         kind: 'facet',
-        // Bornes réelles de la série (5570 registres scrapés, voir
-        // scrape_successions_arkotheque.py, DEPARTMENTS['46']) : chaque registre y est subdivisé
-        // par lettre de patronyme individuelle (pas une tranche), d'où le volume bien plus élevé
-        // que les autres départements de ce projet.
+        // Bornes réelles de la série (5570 registres) : chaque registre y est subdivisé par lettre
+        // de patronyme individuelle (pas une tranche), d'où le volume bien plus élevé que les
+        // autres départements de ce projet.
         minYear: 1822,
         maxYear: 1956,
         registersUrl: './assets/data/successions_46.json',
@@ -802,10 +766,9 @@ export const SUCCESSION_DEPTS = {
     '43': {
         label: 'Haute-Loire',
         kind: 'facet',
-        // Bornes réelles de la série (308 registres scrapés, voir
-        // scrape_successions_arkotheque.py, DEPARTMENTS['43']) : fonds "Contrôle des actes et de
-        // l'Enregistrement" complet (16 types distincts), filtré côté client sur le seul "Table
-        // des successions et absences" (match exact).
+        // Bornes réelles de la série (308 registres) : fonds "Contrôle des actes et de
+        // l'Enregistrement" complet (16 types distincts), filtré côté client sur le seul "Table des
+        // successions et absences" (match exact).
         minYear: 1821,
         maxYear: 1968,
         registersUrl: './assets/data/successions_43.json',
@@ -815,9 +778,8 @@ export const SUCCESSION_DEPTS = {
     '45': {
         label: 'Loiret',
         kind: 'facet',
-        // Bornes réelles de la série (185 registres scrapés, voir
-        // scrape_successions_arkotheque.py, DEPARTMENTS['45']) : page dédiée propre - les entrées
-        // sans visionneuse (registre catalogué mais non numérisé) sont naturellement exclues.
+        // Bornes réelles de la série (185 registres) : page dédiée propre - les entrées sans
+        // visionneuse (registre catalogué mais non numérisé) sont naturellement exclues.
         minYear: 1823,
         maxYear: 1903,
         registersUrl: './assets/data/successions_45.json',
@@ -827,20 +789,13 @@ export const SUCCESSION_DEPTS = {
     '83': {
         label: 'Var',
         kind: 'facet',
-        // Bornes réelles de la série (3509 registres, 151 lieux, voir
-        // scrape_successions_var_api.py) : le portail plafonne toute recherche à ~10 000 résultats
-        // bruts (sur ~17 400 au total tous types confondus), initialement contourné en filtrant
-        // uniquement par type (2223 registres) - désormais dépouillé lettre par lettre via le champ
-        // "Commune" du widget (caché en display:none mais toujours fonctionnel en déclenchant ses
-        // évènements input/change par JS - la seule interaction qui échoue est le clic direct sur
-        // son bouton "Consulter la liste"), chaque lettre restant largement sous le plafond (max
-        // observé : 4063 fiches brutes pour "L").
-        // r.url : NE PAS régénérer via scrape_successions_var_api.py - même panne que la Sarthe
-        // (voir SUCCESSION_DEPTS['72']), le deep-link "ficheFocus" ne filtre plus rien sur ce
-        // déploiement (constaté : atterrit sur les 17 402 résultats bruts non filtrés). Régénéré via
-        // scripts_py/fix_var_urls.py, qui réutilise directement le filtre "Commune" en texte libre
-        // du widget (même champ que celui exploité par scrape_successions_var_api.py) plutôt que le
-        // ficheFocus mort - relancer ce script si les IDs de champ (arko_default_...) changent.
+        // Bornes réelles de la série (3509 registres, 151 lieux) : une recherche globale du portail
+        // s'arrête à ~10 000 résultats bruts (sur ~17 400 au total tous types confondus), d'où un
+        // relevé lettre par lettre via le champ "Commune" du formulaire.
+        // r.url : même panne que la Sarthe (voir SUCCESSION_DEPTS['72']), le deep-link
+        // "ficheFocus" ne filtre plus rien sur ce déploiement (constaté : atterrit sur les 17 402
+        // résultats bruts non filtrés) ; les URL utilisent le filtre "Commune" en texte libre du
+        // formulaire, à refaire si les IDs de champ (arko_default_...) changent.
         minYear: 1770,
         maxYear: 1975,
         registersUrl: './assets/data/successions_83.json',
@@ -849,10 +804,10 @@ export const SUCCESSION_DEPTS = {
     '32': {
         label: 'Gers',
         kind: 'facet',
-        // Bornes réelles de la série (291 registres, 27 bureaux, voir scrape_successions_gers.py) -
-        // nouveau département pour ce projet, outil de recherche maison (pas un des logiciels
-        // vendeurs déjà vus ailleurs). Tous les registres portent un lien vers une visionneuse
-        // (aucune ligne sans "digitized" constatée) - pas de repli catalogue nécessaire.
+        // Bornes réelles de la série (291 registres, 27 bureaux) - nouveau département pour ce
+        // projet, outil de recherche maison (pas un des logiciels vendeurs déjà vus ailleurs). Tous
+        // les registres portent un lien vers une visionneuse (aucune ligne sans "digitized"
+        // constatée) - pas de repli catalogue nécessaire.
         minYear: 1820,
         maxYear: 1968,
         registersUrl: './assets/data/successions_32.json',
@@ -861,8 +816,7 @@ export const SUCCESSION_DEPTS = {
     '54': {
         label: 'Meurthe-et-Moselle',
         kind: 'facet',
-        // Bornes réelles de la série (5741 registres, 557 communes, voir
-        // scrape_successions_arkotheque.py, DEPARTMENTS['54']) - portail Arkothèque, nouveau
+        // Bornes réelles de la série (5741 registres, 557 communes) - portail Arkothèque, nouveau
         // département pour ce projet. Le champ "commune" donne directement la commune exacte (pas
         // juste le bureau), correspondance plus précise que la plupart des autres départements.
         minYear: 1844,
@@ -873,10 +827,9 @@ export const SUCCESSION_DEPTS = {
     '41': {
         label: 'Loir-et-Cher',
         kind: 'facet',
-        // Bornes réelles de la série (300 registres, 27 lieux, voir
-        // scrape_successions_ligeo_anubis.py, DEPARTMENTS['41']) - nouveau département pour ce
-        // projet, portail Ligeo Archives derrière Anubis (mode "columns_typefilter", nouveau : le
-        // noeud "tsa" mélange 6 types de tables voisines, filtré côté client). Tous les registres
+        // Bornes réelles de la série (300 registres, 27 lieux) - nouveau département pour ce
+        // projet, portail Ligeo Archives (le noeud "tsa" mélange 6 types de tables voisines,
+        // filtré côté client). Tous les registres
         // sont numérisés.
         minYear: 1824,
         maxYear: 1968,
@@ -886,10 +839,9 @@ export const SUCCESSION_DEPTS = {
     '52': {
         label: 'Haute-Marne',
         kind: 'facet',
-        // Bornes réelles de la série (168 registres, 30 bureaux sur 36, voir
-        // scrape_successions_haute_marne.py) - nouveau département pour ce projet, portail
-        // Anaphore/Bach (même logiciel que Gard/Côtes-d'Armor/Vaucluse) mais arbre à un niveau de
-        // plus (volume daté puis subdivision par lettre, non exploitée ici).
+        // Bornes réelles de la série (168 registres, 30 bureaux sur 36) - nouveau département pour
+        // ce projet, portail Anaphore/Bach (même logiciel que Gard/Côtes-d'Armor/Vaucluse) mais
+        // arbre à un niveau de plus (volume daté puis subdivision par lettre, non exploitée ici).
         minYear: 1791,
         maxYear: 1966,
         registersUrl: './assets/data/successions_52.json',
@@ -898,11 +850,11 @@ export const SUCCESSION_DEPTS = {
     '39': {
         label: 'Jura',
         kind: 'facet',
-        // Bornes réelles de la série (4 registres seulement, 2 lieux, voir
-        // scrape_successions_multi.py DEPARTMENTS['39']) - même logiciel que Nord/Rhône. Le
-        // mot-clé "table des successions" est très restrictif sur ce déploiement : la plupart des
-        // bureaux n'ont que des "tables des successions collatérales" (sous-série distincte,
-        // exclue comme partout ailleurs dans ce projet) - couverture minime mais réelle.
+        // Bornes réelles de la série (4 registres seulement, 2 lieux) - même
+        // logiciel que Nord/Rhône. Le mot-clé "table des successions" est très restrictif sur ce
+        // déploiement : la plupart des bureaux n'ont que des "tables des successions collatérales"
+        // (sous-série distincte, exclue comme partout ailleurs dans ce projet) - couverture minime
+        // mais réelle.
         minYear: 1736,
         maxYear: 1810,
         registersUrl: './assets/data/successions_39.json',
@@ -911,14 +863,14 @@ export const SUCCESSION_DEPTS = {
     '88': {
         label: 'Vosges',
         kind: 'facet',
-        // Bornes réelles de la série (435 registres, 29 lieux sur 43 bureaux, voir
-        // scrape_successions_vosges.py) - nouveau département pour ce projet, portail Ligeo
-        // Archives à arbre "tv:/view:" (pas de recherche par facette) débloqué via des liens ARK
-        // fournis par l'utilisateur. 2 bureaux (Ruppes, Saulxures-lès-Bulgnéville) n'ont vraiment
-        // aucune sous-série de tables dans leur arbre (vérifié en direct : leur seul enfant est
-        // "Actes civils publics", pas un problème de scraping) - probablement rattachés très tôt à
-        // un bureau voisin. Un 3e bureau à catalogue plus mince (Vrécourt, "Tables" au lieu de
-        // "Tables et fichiers") a nécessité un repli d'intitulé, ajouté après coup.
+        // Bornes réelles de la série (435 registres, 29 lieux sur 43 bureaux) - nouveau département
+        // pour ce projet, portail Ligeo Archives à arbre "tv:/view:" (pas de recherche par facette)
+        // débloqué via des liens ARK fournis par l'utilisateur. 2 bureaux (Ruppes,
+        // Saulxures-lès-Bulgnéville) n'ont vraiment aucune sous-série de tables dans leur arbre
+        // (vérifié en direct : leur seul enfant est "Actes civils publics") - probablement
+        // rattachés très tôt à un bureau voisin. Un 3e bureau à catalogue
+        // plus mince (Vrécourt, "Tables" au lieu de "Tables et fichiers") a nécessité un repli
+        // d'intitulé, ajouté après coup.
         minYear: 1784,
         maxYear: 1971,
         registersUrl: './assets/data/successions_88.json',
@@ -927,28 +879,28 @@ export const SUCCESSION_DEPTS = {
     '34': {
         label: 'Hérault',
         kind: 'facet',
-        // Bornes réelles de la série (575 registres, 32 lieux, voir
-        // scrape_successions_ligeo_anubis.py, DEPARTMENTS['34']) - nouveau département pour ce
-        // projet, découvert par audit systématique des empreintes logicielles (Ligeo Archives +
-        // Anubis). 573/575 registres numérisés.
+        // Bornes réelles de la série (575 registres, 32 lieux) - nouveau département pour ce
+        // projet, portail Ligeo Archives. 573/575 registres numérisés.
         minYear: 1760,
         maxYear: 1968,
         registersUrl: './assets/data/successions_34.json',
+        // Registres des déclarations de successions elles-mêmes : 4422 catalogués mais seulement 42
+        // numérisés (5 bureaux), proposés en plus des tables (voir pickDeclarations).
+        declarationsUrl: './assets/data/successions_34_declarations.json',
         catalogUrl: 'https://archives-pierresvives.herault.fr/archive/resultats/enregistrement/n:22',
     },
     '57': {
         label: 'Moselle',
         kind: 'facet',
-        // Bornes réelles de la série (620 registres, 34 lieux — tous les bureaux, voir
-        // scrape_successions_moselle.py) - nouveau département pour ce projet, découvert par audit
-        // systématique. Contrairement à tous les autres départements Ligeo Archives couverts, ce
-        // portail ne publie AUCUN tableau HTML par registre pour cette série : seul un PDF officiel
-        // par bureau (instrument de recherche complet) est disponible, parsé directement (pas de
-        // lien vers une image numérisée par registre, donc "digitized" toujours faux). Deux gabarits
-        // de PDF coexistent (le second, plus ancien, utilisé par Metz/Sarreguemines/Vic-sur-Seille,
-        // numérote chaque registre par un simple "N*" local plutôt que par le préfixe complet
-        // "3Qn/m" - voir extract_records_starred) ; Rombas nomme sa table "Tables des décès" plutôt
-        // que "successions et absences" (repli HEADING_DECES_FALLBACK_RE, activé seulement quand
+        // Bornes réelles de la série (620 registres, 34 lieux — tous les bureaux) - nouveau
+        // département pour ce projet, découvert par audit systématique. Contrairement à tous les
+        // autres départements Ligeo Archives couverts, ce portail ne publie AUCUN tableau HTML par
+        // registre pour cette série : seul un PDF officiel par bureau (instrument de recherche
+        // complet) est disponible, parsé directement (pas de lien vers une image numérisée par
+        // registre, donc "digitized" toujours faux). Deux gabarits de PDF coexistent (le second,
+        // plus ancien, utilisé par Metz/Sarreguemines/Vic-sur-Seille, numérote chaque registre par
+        // un simple "N*" local plutôt que par le préfixe complet "3Qn/m") ; Rombas nomme sa table
+        // "Tables des décès" plutôt que "successions et absences" (repli retenu seulement quand
         // aucune vraie section "successions" n'existe par ailleurs dans le même PDF).
         minYear: 1825,
         maxYear: 1969,
@@ -958,12 +910,12 @@ export const SUCCESSION_DEPTS = {
     '14': {
         label: 'Calvados',
         kind: 'facet',
-        // Bornes réelles de la série (4776 registres, 33 lieux, voir
-        // scrape_successions_calvados.py) - nouveau département pour ce projet, portail au logiciel
-        // non identifié ailleurs (ni Ligeo, ni Anaphore, ni Nuxeo, ni Archinoë) mais mécanisme de
-        // recherche classique "search/results?q=...&facet_titleProper=..." - trouvé via recherche
-        // web. La plage couvre aussi la série antérieure "contrôle des actes" (avant 1791, mêlée à
-        // la même facette "Enregistrement : tables de successions et absences...").
+        // Bornes réelles de la série (4776 registres, 33 lieux) - nouveau département pour ce
+        // projet, portail au logiciel non identifié ailleurs (ni Ligeo, ni Anaphore, ni Nuxeo, ni
+        // Archinoë) mais mécanisme de recherche classique
+        // "search/results?q=...&facet_titleProper=..." - trouvé via recherche web. La plage couvre
+        // aussi la série antérieure "contrôle des actes" (avant 1791, mêlée à la même facette
+        // "Enregistrement : tables de successions et absences...").
         minYear: 1752,
         maxYear: 2005,
         registersUrl: './assets/data/successions_14.json',
@@ -972,13 +924,13 @@ export const SUCCESSION_DEPTS = {
     '53': {
         label: 'Mayenne',
         kind: 'facet',
-        // Bornes réelles de la série (416 registres, 27 lieux — tous les bureaux, voir
-        // scrape_successions_mayenne.py) - nouveau département pour ce projet, portail Pleade
-        // (visionneuse EAD, logiciel non identifié ailleurs dans ce projet) entièrement scopé à
-        // cette seule série ("Fonds de l'Enregistrement - Tables des successions et absences",
-        // FRAD053_2NUM099_RM) - pas de sous-séries voisines à filtrer, contrairement à la plupart
-        // des autres départements. Aucun lien direct vers l'image par registre, mais le fonds
-        // "2NUM" (numérisation) est numérisé dans son ensemble.
+        // Bornes réelles de la série (416 registres, 27 lieux — tous les bureaux) - nouveau
+        // département pour ce projet, portail Pleade (visionneuse EAD, logiciel non identifié
+        // ailleurs dans ce projet) entièrement scopé à cette seule série ("Fonds de
+        // l'Enregistrement - Tables des successions et absences", FRAD053_2NUM099_RM) - pas de
+        // sous-séries voisines à filtrer, contrairement à la plupart des autres départements. Aucun
+        // lien direct vers l'image par registre, mais le fonds "2NUM" (numérisation) est numérisé
+        // dans son ensemble.
         minYear: 1790,
         maxYear: 1968,
         registersUrl: './assets/data/successions_53.json',
@@ -987,17 +939,16 @@ export const SUCCESSION_DEPTS = {
     '38': {
         label: 'Isère',
         kind: 'facet',
-        // Bornes réelles de la série (493 registres, 39 lieux sur 41 bureaux, voir
-        // scrape_successions_isere.py) - nouveau département pour ce projet, même famille que la
-        // Moselle (un PDF officiel par bureau, pas de tableau HTML par registre). Les PDF les plus
-        // anciens ont un filigrane diagonal dont les caractères sont entrelacés avec le texte réel,
-        // mais dans une police radicalement plus grande (36-61pt contre 8.8-14pt) - filtré avant
-        // extraction (voir le filtre sur "size" dans extract_records) plutôt que de perdre ces
-        // bureaux. 2 bureaux non couverts pour de vraies raisons de fond (vérifié individuellement,
-        // pas un bug) : L'Isle-d'Abeau n'a fonctionné que de 1992 à 2004, sans table 3Q classique ;
-        // Monestier-de-Clermont, supprimé en 1924, n'a qu'un reliquat d'une seule cote "successions
-        // payées" (1812-1824) — sa vraie table doit être classée sous Vif ou Clelles, les bureaux
-        // qui lui ont succédé.
+        // Bornes réelles de la série (493 registres, 39 lieux sur 41 bureaux) - nouveau département
+        // pour ce projet, même famille que la Moselle (un PDF officiel par bureau, pas de tableau
+        // HTML par registre). Les PDF les plus anciens ont un filigrane diagonal dont les
+        // caractères sont entrelacés avec le texte réel, mais dans une police radicalement plus
+        // grande (36-61pt contre 8.8-14pt) - filtré par taille de police plutôt que de perdre ces
+        // bureaux. 2 bureaux non couverts pour de
+        // vraies raisons de fond (vérifié individuellement, pas un bug) : L'Isle-d'Abeau n'a
+        // fonctionné que de 1992 à 2004, sans table 3Q classique ; Monestier-de-Clermont, supprimé
+        // en 1924, n'a qu'un reliquat d'une seule cote "successions payées" (1812-1824) — sa vraie
+        // table doit être classée sous Vif ou Clelles, les bureaux qui lui ont succédé.
         minYear: 1791,
         maxYear: 1968,
         registersUrl: './assets/data/successions_38.json',
@@ -1006,14 +957,11 @@ export const SUCCESSION_DEPTS = {
     '29': {
         label: 'Finistère',
         kind: 'facet',
-        // Bornes réelles de la série (784 registres, 31 lieux — tous les bureaux, voir
-        // scripts_py/scrape_finistere.py) - portail Ligeo Archives derrière Anubis, même
-        // autorisation explicite que la série de Haute-Garonne, obtenue lors d'une exploration
-        // antérieure (voir la liste "départements vérifiés" de recherche.html). Arborescence
-        // plus profonde que la Haute-Garonne (un seul fonds "3 Q" commun à tous les bureaux au lieu
-        // d'un fonds séparé par bureau), débloquée via la page "Détail du fonds" (arbre EAD
-        // classique "tv:/view:") plutôt que l'arbre JS du moteur de recherche du site (qui renvoie
-        // des noeuds vides pour ce fonds, raison non éclaircie).
+        // Bornes réelles de la série (784 registres, 31 lieux — tous les bureaux) - portail Ligeo
+        // Archives. Arborescence plus profonde que la Haute-Garonne (un seul fonds "3 Q"
+        // commun à tous les bureaux au lieu d'un fonds séparé par bureau), débloquée via la page
+        // "Détail du fonds" (arbre EAD classique "tv:/view:") plutôt que l'arbre JS du moteur de
+        // recherche du site (qui renvoie des noeuds vides pour ce fonds, raison non éclaircie).
         minYear: 1750,
         maxYear: 1945,
         registersUrl: './assets/data/successions_29.json',
@@ -1023,12 +971,11 @@ export const SUCCESSION_DEPTS = {
     '50': {
         label: 'Manche',
         kind: 'facet',
-        // Bornes réelles de la série (616 registres, 42 lieux, voir
-        // scripts_py/scrape_successions_manche.py) - portail Arkothèque (comme Paris/Allier), mais
-        // dépouillé via l'API JSON interne de l'arbre de classement plutôt que le tableau de
-        // résultats plat habituel (celui-ci mélange sans distinction fiable les vrais registres et
-        // les lignes de résumé par bureau/fonds). Pas de "contrats de mariage" dans ce fonds
-        // (vérifié : un seul noeud de premier niveau existe sous "Enregistrement", "Tables de
+        // Bornes réelles de la série (616 registres, 42 lieux) - portail Arkothèque (comme
+        // Paris/Allier), mais dépouillé via l'API JSON interne de l'arbre de classement plutôt que
+        // le tableau de résultats plat habituel (celui-ci mélange sans distinction fiable les vrais
+        // registres et les lignes de résumé par bureau/fonds). Pas de "contrats de mariage" dans ce
+        // fonds (vérifié : un seul noeud de premier niveau existe sous "Enregistrement", "Tables de
         // successions" — aucune trace de mariage nulle part sur ce portail).
         minYear: 1718,
         maxYear: 1969,
@@ -1039,10 +986,10 @@ export const SUCCESSION_DEPTS = {
     '28': {
         label: 'Eure-et-Loir',
         kind: 'facet',
-        // Bornes réelles de la série (386 registres, 23 lieux, voir scrape_successions_arkotheque.py,
-        // DEPARTMENTS['28']) - portail Arkothèque. Marqué "champs de données vides" lors d'une
-        // première tentative (voir recherche.html) ; retesté en 2026, rendu normal - page déjà
-        // scopée à la seule série voulue, le champ "commune" donne directement le bureau.
+        // Bornes réelles de la série (386 registres, 23 lieux) - portail Arkothèque. Marqué "champs
+        // de données vides" lors d'une première tentative (voir recherche.html) ; retesté en 2026,
+        // rendu normal - page déjà scopée à la seule série voulue, le champ "commune" donne
+        // directement le bureau.
         minYear: 1760,
         maxYear: 1969,
         registersUrl: './assets/data/successions_28.json',
@@ -1052,19 +999,19 @@ export const SUCCESSION_DEPTS = {
     '95': {
         label: "Val-d'Oise",
         kind: 'facet',
-        // Bornes réelles de la série (238 registres, 10 bureaux sur 11, voir
-        // scripts_py/scrape_successions_val_doise.py) - portail Ligeo Archives derrière Anubis (même
-        // logiciel que la Haute-Garonne/Lozère). Longtemps marqué non couvert (voir recherche.html) :
-        // la liste PLATE de résultats mélange plusieurs sous-séries sans étiquette de type fiable par
-        // ligne - contourné en marchant l'arbre de classement lui-même comme la Haute-Garonne, avec
-        // un repérage du bon noeud par mots-clés plutôt qu'une phrase figée (la formulation exacte
-        // varie par bureau : "Table alphabétique des successions et absences", "Successions et
-        // absences : tables alphabétiques", ou encore juste "Tables de décès"/"Tables alphabétiques"
-        // sous un dossier parent "Décès, successions et absences" qui porte seul les mots-clés).
-        // bureauxUrl vient ici de la table de concordance OFFICIELLE du département (voir
-        // build_val_doise_communes.py), pas d'un repli géographique approximatif comme la plupart des
-        // autres départements - correspondance exacte commune -> bureau, comme le Tarn. La Roche-Guyon
-        // (12e bureau) n'a pas de sous-fonds "successions et absences" repérable dans son arbre.
+        // Bornes réelles de la série (238 registres, 10 bureaux sur 11) - portail Ligeo Archives
+        // (même logiciel que la Haute-Garonne/Lozère). La liste PLATE de résultats mélange
+        // plusieurs sous-séries sans étiquette de type fiable par ligne : relevé dans l'arbre de
+        // classement lui-même comme la Haute-Garonne, avec un repérage du bon noeud par mots-clés
+        // plutôt qu'une phrase
+        // figée (la formulation exacte varie par bureau : "Table alphabétique des successions et
+        // absences", "Successions et absences : tables alphabétiques", ou encore juste "Tables de
+        // décès"/"Tables alphabétiques" sous un dossier parent "Décès, successions et absences" qui
+        // porte seul les mots-clés). bureauxUrl vient ici de la table de concordance OFFICIELLE du
+        // département, pas d'un repli géographique approximatif
+        // comme la plupart des autres départements - correspondance exacte commune -> bureau, comme
+        // le Tarn. La Roche-Guyon (12e bureau) n'a pas de sous-fonds "successions et absences"
+        // repérable dans son arbre.
         minYear: 1758,
         maxYear: 1971,
         registersUrl: './assets/data/successions_95.json',
@@ -1074,15 +1021,8 @@ export const SUCCESSION_DEPTS = {
     '40': {
         label: 'Landes',
         kind: 'facet',
-        // Bornes réelles de la série (291 registres, 27 bureaux, voir scrape_successions_arkotheque.py,
-        // DEPARTMENTS['40']) - portail Arkothèque. Longtemps marqué non couvert (voir recherche.html) :
-        // la pagination du site ne déclenche même pas de requête réseau au clic, et son API interne
-        // n'accepte qu'UN SEUL appel par cf_clearance Cloudflare (confirmé avec un clearance fourni
-        // par l'utilisateur - premier appel 200, tout appel suivant 403, y compris après relance de
-        // page ou 90s d'attente). Les 291 registres ont été extraits manuellement par l'utilisateur
-        // depuis son propre navigateur (où la pagination fonctionne normalement) puis passés par
-        // extract_rows() comme n'importe quel autre déploiement Arkothèque de ce module - pas
-        // re-scrapable de façon autonome par ce projet en l'état.
+        // Bornes réelles de la série (291 registres, 27 bureaux) - portail Arkothèque. Liste
+        // relevée manuellement depuis le navigateur.
         minYear: 1820,
         maxYear: 1968,
         registersUrl: './assets/data/successions_40.json',
@@ -1092,17 +1032,13 @@ export const SUCCESSION_DEPTS = {
     '06': {
         label: 'Alpes-Maritimes',
         kind: 'facet',
-        // Bornes réelles de la série (240 registres, 23 bureaux sur 29, voir
-        // scrape_successions_alpes_maritimes.py) - portail Ligeo Archives (archives06.fr) protégé
-        // par un anti-bot F5/TSPD qui bloquait spécifiquement le mode headless en boucle infinie ;
-        // un vrai Chrome non-headless (réchauffé par une vraie visite de la page d'accueil) passe
-        // le challenge de façon fiable - même parade qu'à l'Aude (SUCCESSION_DEPTS['11']), même
-        // famille d'anti-bot. Piège corrigé après coup dans le scraper : chaque page de série liste
-        // AUSSI, en tête de sa liste plate de notices, la notice du bureau parent et la notice de
-        // la série elle-même (cote = la plage ENTIÈRE couverte par tous les registres qui suivent,
-        // ex. "3 Q 1 à 755" pour tout Antibes) - comptées par erreur comme un faux "registre" dont
-        // les bornes engloberaient tout le bureau avant d'être filtrées par leur intitulé
-        // (voir extract_records_from_series, _clean_unittitle).
+        // Bornes réelles de la série (240 registres, 23 bureaux sur 29) - portail Ligeo Archives
+        // (archives06.fr). Piège : chaque page de série liste AUSSI, en tête de sa liste plate de
+        // notices, la
+        // notice du bureau parent et la notice de la série elle-même (cote = la plage ENTIÈRE
+        // couverte par tous les registres qui suivent, ex. "3 Q 1 à 755" pour tout Antibes) -
+        // comptées par erreur comme un faux "registre" dont les bornes engloberaient tout le bureau
+        // avant d'être filtrées par leur intitulé.
         minYear: 1791,
         maxYear: 1958,
         registersUrl: './assets/data/successions_06.json',
@@ -1111,7 +1047,7 @@ export const SUCCESSION_DEPTS = {
     '11': {
         label: 'Aude',
         kind: 'facet',
-        // Bornes réelles de la série (221 registres, 22 bureaux sur 23, voir scrape_aude_3q.py) -
+        // Bornes réelles de la série (221 registres, 22 bureaux sur 23) -
         // PAS de portail "Ligeo Archives" navigable pour ce fonds (contrairement aux Alpes-
         // Maritimes) : /les-notaires du site confirme explicitement que les registres 3Q sont
         // numérisés en interne mais "pas encore en ligne". La seule source publique est le
@@ -1123,9 +1059,6 @@ export const SUCCESSION_DEPTS = {
         // "table des successions et absences" à proprement parler (absence réelle, pas un trou de
         // dépouillement - sa seule table de ce type est nommée "successions acquittées", une
         // sous-série distincte volontairement exclue, même logique que Hautes-Alpes plus haut).
-        // Le site archivesdepartementales.aude.fr (y compris ce PDF statique) est protégé par le
-        // même anti-bot F5/TSPD qu'archives06.fr - voir le commentaire en tête de scrape_aude_3q.py
-        // pour le contournement (Chrome non-headless).
         minYear: 1818,
         maxYear: 1971,
         registersUrl: './assets/data/successions_11.json',
@@ -1134,67 +1067,67 @@ export const SUCCESSION_DEPTS = {
     '36': {
         label: 'Indre',
         kind: 'facet',
-        // Bornes réelles de la série (303 registres, 22 lieux, voir
-        // scrape_successions_arkotheque.py) - corrige une conclusion antérieure erronée : ce
-        // département avait été marqué non couvert ("pas de table successions et absences
-        // repérée", voir recherche.html) après un sondage de la seule 1re page de résultats de la
-        // page "Enregistrement" générale, qui mélange ~20 intitulés dont "Table des successions
-        // acquittées" et "Table des successions collatérales payées" (des sous-séries voisines,
-        // volontairement exclues, même logique qu'Aude/Hautes-Alpes plus haut) - la vraie "Table
-        // alphabétique des successions et absences" n'apparaît que dans le panneau de filtre
+        // Bornes réelles de la série (303 registres, 22 lieux) - corrige une conclusion antérieure
+        // erronée : ce département avait été marqué non couvert ("pas de table successions et
+        // absences repérée", voir recherche.html) après un sondage de la seule 1re page de
+        // résultats de la page "Enregistrement" générale, qui mélange ~20 intitulés dont "Table des
+        // successions acquittées" et "Table des successions collatérales payées" (des sous-séries
+        // voisines, volontairement exclues, même logique qu'Aude/Hautes-Alpes plus haut) - la vraie
+        // "Table alphabétique des successions et absences" n'apparaît que dans le panneau de filtre
         // "Typologie" repliable (303 résultats à elle seule), pas sur les toutes premières lignes
         // triées par date. Même portail Arkothèque qu'Yvelines/Haute-Loire/Sarthe (marriage.js) -
-        // déjà couvert pour les contrats de mariage de ce même département
-        // (MARRIAGE_DEPTS['36']), avec le même type_field 'typologie'.
+        // déjà couvert pour les contrats de mariage de ce même département (MARRIAGE_DEPTS['36']),
+        // avec le même type_field 'typologie'.
         minYear: 1821,
         maxYear: 1969,
         registersUrl: './assets/data/successions_36.json',
+        // Registres des déclarations de successions elles-mêmes (1457 registres, numérisés), proposés en plus
+        // des tables pour le même bureau (voir pickDeclarations).
+        declarationsUrl: './assets/data/successions_36_declarations.json',
         catalogUrl: 'https://www.archives36.fr/fonds-numerises/enregistrement-sous-serie-3-q',
     },
     '85': {
         label: 'Vendée',
         kind: 'facet',
-        // Bornes réelles de la série (436 registres, 26 bureaux, voir
-        // scripts_py/scrape_successions_vendee.py) - débloque un blocage de longue date (voir
-        // recherche.html) : portail "InMedia Technologies" (React + API JSON), longtemps arrêté sur
-        // une case à cocher de facette ("Origine : Services fiscaux") qui ne réagissait à aucun clic
-        // Playwright - et qui, une fois abordable, s'est révélée être un faux espoir (elle restreint
-        // en fait au fonds du CADASTRE, pas à l'Enregistrement). La vraie clé : la case SE laisse
-        // cocher via un focus + touche Espace (événement clavier réellement "trusted", contrairement
-        // à un clic simulé) suivi d'un clic Playwright normal sur le bon bouton "Rechercher" - mais la
-        // restriction de fonds utile en pratique est une case bien plus simple apparue après toute
-        // recherche, "Nature de documents : archives" (exclut la bibliothèque numérisée du même
-        // catalogue, l'autre moitié du blocage d'origine). Chaque bureau retrouvé n'expose qu'UNE
-        // notice couvrant toute la série "Tables des déclarations de successions ou absences" (nom
-        // moderne, post-1825, de la table) ; le détail par registre daté n'apparaît que sur la page de
-        // cette notice elle-même (arbre EAD complet du bureau, filtré ici par noeud parent). Les
-        // images ne sont PAS signalées par hasPDF/hasThumbnail (toujours faux) : le lien vers la
-        // visionneuse (etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php) n'apparaît que dans
-        // la réponse aspect=Meta de la notice (champ iframeUrl), capturée via Playwright - corrigé le
+        // Bornes réelles de la série (436 registres, 26 bureaux) - portail "InMedia Technologies".
+        // La facette "Origine : Services fiscaux" restreint au fonds du CADASTRE, pas à
+        // l'Enregistrement ; la restriction utile est "Nature de documents : archives" (exclut la
+        // bibliothèque numérisée du même catalogue). Chaque
+        // bureau retrouvé n'expose qu'UNE notice couvrant toute la série "Tables des déclarations
+        // de successions ou absences" (nom moderne, post-1825, de la table) ; le détail par
+        // registre daté n'apparaît que sur la page de cette notice elle-même (arbre EAD complet du
+        // bureau, filtré ici par noeud parent). Les images ne sont PAS signalées par
+        // hasPDF/hasThumbnail (toujours faux) : le lien vers la visionneuse
+        // (etatcivil-archives.vendee.fr/c/visionneuse/visu_serie.php) n'apparaît que dans la
+        // réponse aspect=Meta de la notice (champ iframeUrl) - corrigé le
         // 2026-11-11 : 384 registres sur 436 numérisés, url = la visionneuse ; les 52 restants
         // (surtout des cotes W) pointent vers la notice.
         minYear: 1793,
         maxYear: 1968,
         registersUrl: './assets/data/successions_85.json',
+        // Registres des déclarations de mutations par décès eux-mêmes : liste PARTIELLE (85 volumes
+        // numérisés vérifiés sur ~5000 catalogués ; la recherche du portail plafonne à ~96 résultats).
+        // Proposés en plus des tables (voir pickDeclarations).
+        declarationsUrl: './assets/data/successions_85_declarations.json',
         catalogUrl: 'https://archives.vendee.fr/consulter/inventaires-et-catalogues-en-ligne',
     },
     '17': {
         label: 'Charente-Maritime',
         kind: 'facet',
-        // Bornes réelles de la série (570 registres, 41 bureaux, voir
-        // scripts_py/scrape_successions_charente_maritime.py) - débloque un blocage de longue date
-        // (voir recherche.html) : le portail "Archinoë console" (archinoe.com, instrument 19)
-        // n'est PAS inaccessible, il exige juste une session PHP pour tout. Le formulaire de recherche
-        // (ir_seriel.php?id=19&p=tsa_formulaire) en crée une tout seul à chaque ouverture ; la
-        // recherche est un POST AJAX (ir_seriel_action.php, au moins un critère exigé -> bornes
-        // d'années larges) paginé par 50. En revanche le visualiseur (ir_seriel_visu.php) n'accepte
-        // que la session + SID du formulaire ouvert juste avant, sinon "Dépôt non identifié" : AUCUN
-        // lien profond stable vers un registre n'existe (confirmé : ni ark, ni cote, ni id d'image
-        // ne suffisent hors session), d'où une url par registre = le formulaire lui-même, où
-        // l'on retape la cote ou le bureau (cotes 3 Q ..., quelques 3843 W ...). Mélange quelques
-        // intitulés voisins du même formulaire : "Successions et absences" (486), "Successions
-        // acquittées" (46), "Table des décès" (15), "Successions et dispositions éventuelles
-        // acquittées" (13), etc. Tous marqués numérisés (le formulaire ne liste que du numérisé).
+        // Bornes réelles de la série (570 registres, 41 bureaux) - débloque un blocage de longue
+        // date (voir recherche.html) : le portail "Archinoë console" (archinoe.com, instrument 19)
+        // n'est PAS inaccessible, il exige juste une session PHP pour tout. Le formulaire de
+        // recherche (ir_seriel.php?id=19&p=tsa_formulaire) en crée une tout seul à chaque ouverture
+        // ; la recherche est un POST AJAX (ir_seriel_action.php, au moins un critère exigé ->
+        // bornes d'années larges) paginé par 50. En revanche le visualiseur (ir_seriel_visu.php)
+        // n'accepte que la session + SID du formulaire ouvert juste avant, sinon "Dépôt non
+        // identifié" : AUCUN lien profond stable vers un registre n'existe (confirmé : ni ark, ni
+        // cote, ni id d'image ne suffisent hors session), d'où une url par registre = le formulaire
+        // lui-même, où l'on retape la cote ou le bureau (cotes 3 Q..., quelques 3843 W...). Mélange
+        // quelques intitulés voisins du même formulaire : "Successions et absences" (486),
+        // "Successions acquittées" (46), "Table des décès" (15), "Successions et dispositions
+        // éventuelles acquittées" (13), etc. Tous marqués numérisés (le formulaire ne liste que du
+        // numérisé).
         minYear: 1791,
         maxYear: 1969,
         registersUrl: './assets/data/successions_17.json',
@@ -1203,15 +1136,14 @@ export const SUCCESSION_DEPTS = {
     '23': {
         label: 'Creuse',
         kind: 'facet',
-        // Bornes réelles de la série (435 registres dont 432 numérisés, 25 bureaux, voir
-        // scripts_py/scrape_creuse_3q.py) : 384 notices de typologie "table des successions" + 58
+        // Bornes réelles de la série (435 registres dont 432 numérisés, 25 bureaux) : 384 notices de typologie "table des successions" + 58
         // "table des décès et succession" du catalogue 3Q (15 840 notices au total, tous types de
         // l'Enregistrement mélangés), filtrées par la facette "Typologie" du portail Arkothèque -
         // la typologie voisine "table des décès" (212 notices) est volontairement exclue, comme les
         // "déclaration de succession" (registres, pas des tables). Les 7 notices cotées "2 C"
         // (contrôle des actes d'Ancien Régime, 1719-1799) sont écartées : pas des TSA. Contrairement
         // aux autres déploiements Arkothèque du projet, la pagination est pilotée par l'URL
-        // (--from/--resultSize) mais le rendu reste côté client : Playwright indispensable. Chaque
+        // (--from/--resultSize). Chaque
         // URL ouvre la fiche du registre (?detail=<id>) ; 3 registres catalogués n'ont pas d'images.
         // L'ancienne page "consult_fonds?ref_fonds=6" (2020) est en 404 depuis la refonte du site.
         minYear: 1790,
@@ -1223,8 +1155,7 @@ export const SUCCESSION_DEPTS = {
     '26': {
         label: 'Drôme',
         kind: 'facet',
-        // Bornes réelles de la série (344 registres, 28 bureaux, 327 numérisés, voir
-        // scripts_py/scrape_drome_3q.py) : portail archives.ladrome.fr (ark:/24626). Chaque bureau 3 Q
+        // Bornes réelles de la série (344 registres, 28 bureaux, 327 numérisés) : portail archives.ladrome.fr (ark:/24626). Chaque bureau 3 Q
         // a un noeud "Tables des successions et absences (utilisées entre 1824 et 1968)" dont les
         // registres n'ont aucun titre propre (juste une plage de dates) - impossibles à distinguer
         // des autres tables 3 Q hors du "Contexte" des résultats de recherche (le parent y figure),
@@ -1234,24 +1165,27 @@ export const SUCCESSION_DEPTS = {
         minYear: 1819,
         maxYear: 1968,
         registersUrl: './assets/data/successions_26.json',
+        // Registres des déclarations de successions elles-mêmes (428 registres sur ~3900 catalogués, numérisés), proposés en plus
+        // des tables pour le même bureau (voir pickDeclarations).
+        declarationsUrl: './assets/data/successions_26_declarations.json',
         catalogUrl: 'https://archives.ladrome.fr/search/results?q=tables+des+successions+et+absences',
     },
     '35': {
         label: 'Ille-et-Vilaine',
         kind: 'facet',
-        // Bornes réelles de la série (796 registres, 39 bureaux, 793 numérisés, voir
-        // scripts_py/scrape_successions_ille_et_vilaine.py) - débloque le "Votre session a expiré"
-        // du THOT Internet (ASP classique à cadres) : la session n'est initialisée que par la séquence
-        // EXACTE du navigateur (/, FrmAccueilGauche.asp, FrmAccueilDroite.asp SANS paramètre, puis
-        // FrmAccueilDroite.asp?checkCookie=..., puis les cadres Sommaire, FrmSommaireDroiteFrame.asp?
-        // mod=989&rechercheID=0, FrmSommaireBasDOC.asp?rechercheID=0). Sauter la 2e requête sur
-        // FrmAccueilDroite laisse les variables de session vides (erreur VBScript "Type incompatible:
-        // session(...)" puis "session expirée"). Le bon module est MOD=15 "Tables alphabétiques des
-        // successions" (type "TABLES DE SUCCESSIONS ET ABSENCES", sans filtre bureau = tout le
-        // département). Pas de lien profond stable (fiche et visualiseur sont des popups liés à
-        // la session), d'où url = point d'entrée THOT. La valeur "ILLE-ET-VILAINE" comme lieu = tables
-        // de dépôt départemental (cotes 2451 W). Quelques périodes en calendrier républicain
-        // converties (an N = 1791+N).
+        // Bornes réelles de la série (796 registres, 39 bureaux, 793 numérisés) - débloque le
+        // "Votre session a expiré" du THOT Internet (ASP classique à cadres) : la session n'est
+        // initialisée que par la séquence EXACTE du navigateur (/, FrmAccueilGauche.asp,
+        // FrmAccueilDroite.asp SANS paramètre, puis FrmAccueilDroite.asp?checkCookie=..., puis les
+        // cadres Sommaire, FrmSommaireDroiteFrame.asp? mod=989&rechercheID=0,
+        // FrmSommaireBasDOC.asp?rechercheID=0). Sauter la 2e requête sur FrmAccueilDroite laisse
+        // les variables de session vides (erreur VBScript "Type incompatible: session(...)" puis
+        // "session expirée"). Le bon module est MOD=15 "Tables alphabétiques des successions" (type
+        // "TABLES DE SUCCESSIONS ET ABSENCES", sans filtre bureau = tout le département). Pas de
+        // lien profond stable (fiche et visualiseur sont des popups liés à la session), d'où url =
+        // point d'entrée THOT. La valeur "ILLE-ET-VILAINE" comme lieu = tables de dépôt
+        // départemental (cotes 2451 W). Quelques périodes en calendrier républicain converties (an
+        // N = 1791+N).
         minYear: 1789,
         maxYear: 1969,
         registersUrl: './assets/data/successions_35.json',
@@ -1260,14 +1194,13 @@ export const SUCCESSION_DEPTS = {
     '71': {
         label: 'Saône-et-Loire',
         kind: 'facet',
-        // Bornes réelles de la série (937 registres, 48 lieux/bureaux, 935 numérisés, voir
-        // scripts_py/scrape_successions_arkotheque.py DEPARTMENTS['71']) - le verdict "introuvable en
-        // ligne" était faux : la page "Contrôle des actes et enregistrement" (même widget Arkothèque
-        // que les contrats de mariage) liste bien 938 notices "Table des successions et absences"
-        // dans sa facette Typologie. Les "tables alphabétiques des successions collatérales"
-        // d'Ancien Régime (autre sous-série) sont exclues exprès. Pas de cote exposée sur ce
-        // déploiement ; la 1re tranche (1790-1793) précède la loi de 1825, le gros de la série va
-        // de 1825 à 1968 (une seule notice déborde sur 1969).
+        // Bornes réelles de la série (937 registres, 48 lieux/bureaux, 935 numérisés) - le verdict "introuvable en ligne" était faux : la page "Contrôle des
+        // actes et enregistrement" (même widget Arkothèque que les contrats de mariage) liste bien
+        // 938 notices "Table des successions et absences" dans sa facette Typologie. Les "tables
+        // alphabétiques des successions collatérales" d'Ancien Régime (autre sous-série) sont
+        // exclues exprès. Pas de cote exposée sur ce déploiement ; la 1re tranche (1790-1793)
+        // précède la loi de 1825, le gros de la série va de 1825 à 1968 (une seule notice déborde
+        // sur 1969).
         minYear: 1790,
         maxYear: 1969,
         registersUrl: './assets/data/successions_71.json',
@@ -1276,18 +1209,17 @@ export const SUCCESSION_DEPTS = {
     '77': {
         label: 'Seine-et-Marne',
         kind: 'facet',
-        // Bornes réelles de la série (404 registres dont 380 numérisés, 28 bureaux, voir
-        // scripts_py/scrape_gaia_mdr.py) : portail "GAIA 9" (/mdr/index.php/rechercheTheme, thème 22
-        // "Enregistrement, successions et répertoire général"), parcours à état de session
-        // bureau -> type de document -> POST, 20 résultats par page (/paginer/<offset>). Seuls les 28
-        // bureaux (sur 55 listés) qui ont un type "Tables de successions et absences" sont retenus ;
-        // les autres n'ont que des registres d'insinuation, répertoires généraux ou fiches décès
-        // (types exclus). Les cotes "NNNC..." (contrôle des actes d'Ancien Régime classées dans le
-        // même type) sont écartées. Le site annonce la numérisation 1814-1968 avec lacunes (tables
-        // non conservées ou en mauvais état) : 26 registres sont catalogués sans images. Deux bureaux
-        // (Châtelet-en-Brie, Claye) ont un nom ≠ commune dans communes_geo (alias Le Châtelet-en-Brie,
-        // Claye-Souilly dans build_successions_bureaux_fallback.py). Le visualiseur (docnumViewer) est
-        // accessible sans session : chaque URL ouvre directement le registre.
+        // Bornes réelles de la série (404 registres dont 380 numérisés, 28 bureaux) : portail "GAIA
+        // 9" (/mdr/index.php/rechercheTheme, thème 22 "Enregistrement, successions et répertoire
+        // général"), parcours à état de session bureau -> type de document -> POST, 20 résultats
+        // par page (/paginer/<offset>). Seuls les 28 bureaux (sur 55 listés) qui ont un type
+        // "Tables de successions et absences" sont retenus ; les autres n'ont que des registres
+        // d'insinuation, répertoires généraux ou fiches décès (types exclus). Les cotes "NNNC..."
+        // (contrôle des actes d'Ancien Régime classées dans le même type) sont écartées. Le site
+        // annonce la numérisation 1814-1968 avec lacunes (tables non conservées ou en mauvais état)
+        // : 26 registres sont catalogués sans images. Deux bureaux (Châtelet-en-Brie, Claye) ont un
+        // nom ≠ commune dans communes_geo (alias Le Châtelet-en-Brie, Claye-Souilly). Le visualiseur (docnumViewer) est accessible sans
+        // session : chaque URL ouvre directement le registre.
         minYear: 1799,
         maxYear: 1969,
         registersUrl: './assets/data/successions_77.json',
@@ -1297,12 +1229,11 @@ export const SUCCESSION_DEPTS = {
     '47': {
         label: 'Lot-et-Garonne',
         kind: 'facet',
-        // Bornes réelles de la série (277 registres, 34 bureaux, voir
-        // scrape_successions_lot_et_garonne.py) : portail Prismia (SPA React), registres lus via son
-        // API publique (un document par registre du fonds 3Q), chacun avec un lien profond vers la
-        // visionneuse IIIF, sans subdivision par patronyme. Le portail annonce 1860-1968 mais
-        // beaucoup de registres débordent (le plus ancien démarre en 1844, le plus récent finit en
-        // 1970). Un seul registre catalogué sans images (Francescas, 3 Q 13/181).
+        // Bornes réelles de la série (277 registres, 34 bureaux) : portail Prismia (SPA React),
+        // registres lus via son API publique (un document par registre du fonds 3Q), chacun avec un
+        // lien profond vers la visionneuse IIIF, sans subdivision par patronyme. Le portail annonce
+        // 1860-1968 mais beaucoup de registres débordent (le plus ancien démarre en 1844, le plus
+        // récent finit en 1970). Un seul registre catalogué sans images (Francescas, 3 Q 13/181).
         minYear: 1844,
         maxYear: 1970,
         registersUrl: './assets/data/successions_47.json',
@@ -1313,18 +1244,17 @@ export const SUCCESSION_DEPTS = {
     '05': {
         label: 'Hautes-Alpes',
         kind: 'facet',
-        // Bornes réelles de la série (87 registres, 13 bureaux, voir
-        // scrape_successions_hautes_alpes.py) : formulaire Enregistrement, case « Décès et
-        // succession », dont seules les notices « Table des successions et absences » (3 Q) sont
-        // retenues (les tables d'Ancien Régime 2 C du même type sont écartées). Un registre par
-        // bureau et par période, lien direct vers la visionneuse. Bureau = premier élément du
-        // « Contexte » de la notice (3 Q 6237 décrit Saint-Bonnet mais est classé à Veynes : on suit
+        // Bornes réelles de la série (87 registres, 13 bureaux) : formulaire Enregistrement, case «
+        // Décès et succession », dont seules les notices « Table des successions et absences » (3
+        // Q) sont retenues (les tables d'Ancien Régime 2 C du même type sont écartées). Un registre
+        // par bureau et par période, lien direct vers la visionneuse. Bureau = premier élément du «
+        // Contexte » de la notice (3 Q 6237 décrit Saint-Bonnet mais est classé à Veynes : on suit
         // le classement).
         minYear: 1802,
         maxYear: 1948,
         registersUrl: './assets/data/successions_05.json',
         bureauxUrl: './assets/data/successions_05_bureaux.json',
-        // Portail Ligeo Archives derrière Anubis : repli sur le formulaire Enregistrement.
+        // Portail Ligeo Archives : repli sur le formulaire Enregistrement.
         catalogUrl: 'https://archives.hautes-alpes.fr/archive/recherche/enregistrement/n:214',
     },
 };
@@ -1389,7 +1319,7 @@ function fetchJson(url) {
 }
 
 // kind 'facet' (Nord, Tarn-et-Garonne) : registres groupés par ville-siège de bureau + repli par
-// proximité géographique commune -> bureau le plus proche (voir build_successions_*_bureaux.py).
+// proximité géographique commune -> bureau le plus proche (successions_<dept>_bureaux.json).
 function loadFacetIndex(config) {
     return Promise.all([
         fetchJson(config.registersUrl),
@@ -1441,8 +1371,8 @@ function pickDeclarations(idx, registers, year) {
 }
 
 // kind 'bureau-letter' (Tarn) : registres groupés par bureau PUIS par initiale de patronyme, et
-// vraie table historique commune -> bureau (avec dates de bascule) publiée par le département —
-// voir build_successions_tarn_communes.py, pas une approximation contrairement au repli du Nord.
+// vraie table historique commune -> bureau (avec dates de bascule) publiée par le département —,
+// pas une approximation contrairement au repli du Nord.
 function loadBureauLetterIndex(config) {
     return Promise.all([
         fetchJson(config.registersUrl),
@@ -1470,7 +1400,7 @@ function loadCitywideIndex(config) {
     return fetchJson(config.registersUrl).then(records => ({ records }));
 }
 
-// Charge et indexe, pour un département donné, les données précalculées par son scraper. Un échec
+// Charge et indexe, pour un département donné, ses données précalculées. Un échec
 // réseau n'est pas fatal : le département retombe simplement sur "aucune piste" plutôt que de
 // bloquer toute l'analyse.
 function loadDeptIndex(deptCodeKey) {
@@ -1542,8 +1472,7 @@ function filterByLetter(records, surname) {
 }
 // Lyon (Rhône, dept 69) : contrairement aux autres villes 'facet' à bureaux multiples (ex. Lille),
 // dont les entrées partagent une commune-siège commune regroupée par bureauNamesFromPlace ("LILLE
-// (1er bureau)" -> "LILLE"), les bureaux lyonnais scrapés (voir LYON_BUREAU_RE dans
-// scrape_successions_multi.py) portent chacun un nom distinct sans préfixe commun exploitable tel
+// (1er bureau)" -> "LILLE"), les bureaux lyonnais portent chacun un nom distinct sans préfixe commun exploitable tel
 // quel ("Lyon 1er bureau des actes civils", "Lyon Successions 1"...) - aucun n'est littéralement
 // nommé "Lyon". Une recherche sur "Lyon" seul ou "Lyon 5e arrondissement" ne matche donc aucune clé
 // exacte de registerIndex et retombait sur successions_69_bureaux.json, un repli géographique conçu
@@ -1646,17 +1575,16 @@ function resolveBureauLetter(idx, geo, year, person) {
 
 // Préfixe normalisé (majuscules, sans accents) du patronyme, tronqué à la longueur voulue - même
 // normalisation que firstSurnameLetter, étendue aux tokens multi-caractères (subdivisions fines
-// par syllabe, ex. "Sav à Sig") que publie la table parisienne (voir parse_letter_filter côté
-// scraper, scrape_successions_paris.py).
+// par syllabe, ex. "Sav à Sig") que publie la table parisienne.
 function surnamePrefix(surname, len) {
     if (!surname) return '';
     return normalizePlace(surname).toUpperCase().trim().slice(0, len);
 }
 
-// r.letterFilter (voir scrape_successions_paris.py/parse_letter_filter) : null si le registre
+// r.letterFilter : null si le registre
 // couvre tout l'alphabet ou si le texte source n'a pas pu être découpé de façon fiable - dans ce
 // cas on ne filtre PAS (mieux vaut montrer une piste en trop que masquer à tort une vraie
-// correspondance, cf. le commentaire du scraper).
+// correspondance).
 function matchesLetterFilter(filter, surname) {
     if (!filter) return true;
     if (filter.mode === 'set') {
@@ -1668,9 +1596,8 @@ function matchesLetterFilter(filter, surname) {
 }
 
 // Certains départements 'facet' subdivisent eux aussi leurs registres par tranche de patronyme au
-// sein d'une même ville/année (repéré à Toulouse/Haute-Garonne, ex. cote "F-O (n°2)"), sans que le
-// scraper concerné n'expose de champ dédié comme letterFilter à Paris : on le déduit ici du texte
-// de la cote plutôt que de retoucher chaque scraper. Motif volontairement strict (toute la cote,
+// sein d'une même ville/année (repéré à Toulouse/Haute-Garonne, ex. cote "F-O (n°2)"), sans champ
+// dédié comme letterFilter à Paris : on le déduit ici du texte de la cote. Motif volontairement strict (toute la cote,
 // juste "X-Y" ou "X-Y (n°N)") pour ne matcher que ce cas précis et ne rien casser ailleurs — vérifié
 // sur l'ensemble des départements 'facet' au moment d'écrire ceci : seul ce département en produit.
 const COTE_LETTER_RANGE_RE = /^([A-Za-zÀ-ÿ])\s*-\s*([A-Za-zÀ-ÿ])\s*(?:\(n°?\s*\d+\))?$/;
@@ -1733,9 +1660,8 @@ function resolveCitywide(idx, geo, year, person) {
 }
 
 // Seul le décès donne lieu à une déclaration de succession (contrairement au notariat, un mariage
-// n'en produit pas) : uniquement l'événement DEAT est considéré ici.
-// indexes: Map département -> {config, ...} (voir loadSuccessionIndexes)
-// opts: { ancestorScopeSet }
+// n'en produit pas) : uniquement l'événement DEAT est considéré ici. indexes: Map département ->
+// {config,...} (voir loadSuccessionIndexes) opts: { ancestorScopeSet }
 export function computeSuccessionLeads(list, indexes, opts) {
     opts = opts || {};
     const results = [];

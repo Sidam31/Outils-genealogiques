@@ -150,8 +150,8 @@ export function neighborCountryLabel(f) {
 }
 
 // --- Coordonnées GPS déduites par commune, en secours quand le GEDCOM n'a pas de LATI/LONG ---
-// Un fichier compact par département français (assets/data/communes_geo/{dept}.json, construit par
-// scripts_py/build_communes_geo.py à partir de la base "communes_evolution") : chaque entrée liste,
+// Un fichier compact par département français (assets/data/communes_geo/{dept}.json, construit à
+// partir de la base "communes_evolution") : chaque entrée liste,
 // pour une commune, son nom actuel et ses noms historiques (fusions/renommages), avec ses
 // coordonnées — ce qui permet de retrouver un lieu cité sous un ancien nom dans un acte ancien. Un
 // fichier par département (~5-30 Ko chacun) plutôt qu'un seul fichier national (~1,3 Mo) : seuls les
@@ -168,7 +168,7 @@ function ensureCommuneGeo(dept) {
 }
 
 // Même principe pour les autres pays d'Europe (assets/data/communes_geo/eu/{ISO}.json, cf.
-// GEO.euCommuneFiles et scripts/build-communes-europe.py) : { a: [subdivisions "état|comté|commune"],
+// GEO.euCommuneFiles) : { a: [subdivisions "état|comté|commune"],
 // e: [[noms...], lat, lon, indice subdivision?] }, entrées déjà triées par importance. Un même nom
 // pouvant désigner des dizaines de lieux (40 "Neustadt" en Allemagne), on garde tous les candidats
 // et on départage à la lecture du lieu complet (pickEuCandidate).
@@ -237,7 +237,7 @@ export async function enrichGeoObjects(geos) {
     if(!pending.length) return;
 
     // Clé de fichier commune à ensureCommuneGeo : "01" pour un département français, "BE-60000"
-    // pour une province belge (cf. build_communes_geo_be.py) — le dossier communes_geo/ est
+    // pour une province belge — le dossier communes_geo/ est
     // partagé entre les deux jeux de données, seul le préfixe "BE-" les distingue.
     // Autres pays d'Europe : clé "eu:DE"... (fichiers communes_geo/eu/, format différent, cf. ensureEuCommuneGeo).
     const keyOf = geo => geo.dept ? deptCode(geo.dept)

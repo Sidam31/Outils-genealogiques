@@ -15,17 +15,16 @@
 // or proprietary software. Text and data mining rights are reserved by the author.
 
 // --- TAILLE HISTORIQUE DES COMMUNES (population par recensement) + LIEN SOCFACE ---
-// Source : projet "communes_evolution" (Cassini/EHESS) pour la population, scripts_py/scrape_socface.py
-// + build_communes_population.py pour l'identifiant SocFace (https://socface.teklia.com, registres de
-// recensement nominatifs numérisés, navigables commune par commune) apparié par nom normalisé faute de
-// code INSEE exposé par SocFace lui-même.
+// Source : projet "communes_evolution" (Cassini/EHESS) pour la population, et identifiant SocFace
+// (https://socface.teklia.com, registres de recensement nominatifs numérisés, navigables commune par
+// commune) apparié par nom normalisé faute de code INSEE exposé par SocFace lui-même.
 //
 // Un fichier compact PAR DÉPARTEMENT (assets/data/communes_population/{dept}.json, "01".."95"/"2A"/"2B",
 // même découpage que assets/data/communes_geo/{dept}.json — voir ensureCommuneGeo dans maps.js) plutôt
 // qu'un seul fichier national (~14 Mo, l'ancien assets/data/communes_population.json) : seuls les
 // départements réellement présents dans le GEDCOM chargé sont téléchargés. Chaque entrée est un tuple
 // [insee, name, population, altNames?, socfaceTownId?] — population = [[année, habitants], ...],
-// altNames/socfaceTownId omis en fin de tuple quand absents (cf. build_communes_population.py).
+// altNames/socfaceTownId omis en fin de tuple quand absents.
 import { normalizePlace, deptCode } from './geo.js';
 
 const deptFetchCache = new Map(); // code département -> Promise<tuples bruts>
@@ -105,9 +104,8 @@ export function estimatePopulation(byKeyMap, townName, dept, year, maxGap = 75) 
 }
 
 // Lien direct vers la page SocFace d'une commune (registres de recensement numérisés, 1836-1936),
-// ou null si la commune n'est pas connue de l'index ou n'a pas été appariée à SocFace (voir
-// build_communes_population.py — communes fusionnées/renommées depuis Cassini, ou département pas
-// encore disponible sur SocFace).
+// ou null si la commune n'est pas connue de l'index ou n'a pas été appariée à SocFace (communes
+// fusionnées/renommées depuis Cassini, ou département pas encore disponible sur SocFace).
 export function getSocfaceUrl(byKeyMap, townName, dept) {
     const entry = lookupCommune(byKeyMap, townName, dept);
     if (!entry || entry.socface == null) return null;

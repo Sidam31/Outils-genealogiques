@@ -167,7 +167,7 @@ coordonnées à partir de la commune et du territoire extraits par `analyzePlace
 4. Sinon, le point retenu est la préfecture du département ou de la province, ou le centroïde du
    pays.
 
-Les fichiers `communes_geo/eu/` sont produits par `scripts/build-communes-europe.py` à partir des
+Les fichiers `communes_geo/eu/` sont produits à partir des
 bases de référence de [LCNDA](https://github.com/victorbaissait/lcnda) (voir
 [Sources](#sources-de-données-et-composants-tiers)). Ils pèsent environ 30 Mo au total, ou
 10 Mo une fois compressés par le serveur. Un pays n'est téléchargé que si le GEDCOM contient
@@ -177,12 +177,9 @@ des lieux de ce pays.
 
 | Script | Rôle |
 |---|---|
-| `build-communes-europe.py` | Construit `communes_geo/eu/` à partir des bases SQLite de LCNDA. La procédure est décrite dans l'en-tête du script |
 | `enrich-rues-paris.mjs` | Géocode les voies de Lazare 1844 (Wikidata, puis OpenStreetMap/Nominatim, avec des requêtes espacées) |
 | `enrich-ancien-noms-dates.mjs`, `enrich-revolutionary-names.mjs` | Ajoutent aux voies de Paris les dates de leurs anciens noms et leurs noms révolutionnaires |
 | `fill-quartier-centroids.mjs` | Place au centre de leur quartier les voies non géocodées (repli marqué comme tel) |
-
-Les scripts de collecte des autres jeux de données (`scripts_py/`) ne sont pas versionnés.
 
 ### Autres fichiers
 
@@ -320,7 +317,7 @@ Cela évite notamment le contour du Groenland, publié sous CC BY-SA 3.0.
 | | Wikipédia, « Liste des anciens noms de voies de Paris » | CC BY-SA 4.0 |
 | | Ville de Paris, « Dénominations des emprises des voies actuelles » (Open Data Paris) | ODbL |
 | | Géocodage [Wikidata](https://www.wikidata.org) / [OpenStreetMap](https://www.openstreetmap.org/copyright) (Nominatim) | CC0 / ODbL |
-| | A.-L. Bethe / ALPAGE, [*Vasserot Addresses (1810-1836)*](https://purl.stanford.edu/pn650tp5621) : positions, quartier par plage de numéros, voies ajoutées (`scripts_py/enrich_vasserot.py`) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
+| | A.-L. Bethe / ALPAGE, [*Vasserot Addresses (1810-1836)*](https://purl.stanford.edu/pn650tp5621) : positions, quartier par plage de numéros, voies ajoutées | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
 | Notaires (`notaires/`) | [FranceGenWeb](https://www.francegenweb.eu/notaires/) | conditions de FranceGenWeb |
 | Successions, contrats de mariage, tables de décès de Paris, recensements de Toulouse | Inventaires en ligne des Archives départementales et des Archives de Paris (cotes et liens) | conditions de réutilisation de chaque service d'archives |
 

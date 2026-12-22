@@ -22,8 +22,8 @@
 // parseur GEDCOM et on appelle les mêmes fonctions que la page recherche.html, pour que les deux
 // donnent toujours les mêmes réponses.
 //
-// Sans DOM : utilisable depuis requete.html (navigateur) comme depuis scripts/requete.mjs (Node,
-// qui remplace fetch() pour lire assets/data/ sur disque).
+// Sans DOM : utilisable depuis requete.html (navigateur) comme depuis Node (en remplaçant fetch()
+// pour lire assets/data/ sur disque).
 import { GEO, deptCode } from './geo.js';
 import { computeMissingRecensements, buildFranceArchivesUrl, RECENSEMENT_DEPT_CODES_DEFAULT, RECENSEMENT_DATES_DEFAULT, parseCensusDatesInput } from './recensements.js';
 import { computeSuccessionLeads, loadSuccessionIndexes, SUCCESSION_DEPTS } from './successions.js';

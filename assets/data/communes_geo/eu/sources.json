@@ -1,5 +1,5 @@
 {
- "_comment": "Communes et lieux habités d'Europe extraits des bases de référence de LCNDA (https://github.com/victorbaissait/lcnda, data/reference/) par scripts/build-communes-europe.py. Chaque fichier garde la licence de ses sources, indiquées ci-dessous : les lieux GeoNames sont sous CC BY 4.0, les communes sous la licence de leur fournisseur (ODbL 1.0 pour OpenStreetMap : le fichier dérivé reste sous ODbL).",
+ "_comment": "Communes et lieux habités d'Europe extraits des bases de référence de LCNDA (https://github.com/victorbaissait/lcnda, data/reference/). Chaque fichier garde la licence de ses sources, indiquées ci-dessous : les lieux GeoNames sont sous CC BY 4.0, les communes sous la licence de leur fournisseur (ODbL 1.0 pour OpenStreetMap : le fichier dérivé reste sous ODbL).",
  "pays": {
   "AD": {
    "pays": "Andorre",

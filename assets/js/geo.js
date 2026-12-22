@@ -170,8 +170,8 @@ GEO.countryCentroids = {
 };
 
 // Pays d'Europe (libellé de GEO.countryMap -> code ISO 3166-1) dont les communes et lieux habités
-// sont disponibles dans assets/data/communes_geo/eu/{ISO}.json (construits par
-// scripts/build-communes-europe.py d'après les bases de référence de LCNDA — GeoNames, OpenStreetMap,
+// sont disponibles dans assets/data/communes_geo/eu/{ISO}.json (construits d'après les bases de
+// référence de LCNDA — GeoNames, OpenStreetMap,
 // instituts nationaux, licences dans communes_geo/eu/sources.json). Sert au géocodage de secours
 // (enrichMissingCoords, maps.js) des lieux hors de France et de Belgique.
 GEO.euCommuneFiles = {

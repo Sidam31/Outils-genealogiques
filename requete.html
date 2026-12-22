@@ -60,7 +60,7 @@
 <div class="rq-panel">
     <div class="quality-container" style="max-width:none;">
         <p class="quality-intro">Les outils de recherche (recensement, succession, contrat de mariage, registre matricule) interrogeables <strong>sans GEDCOM</strong>, par une simple URL, avec une réponse JSON : pensé pour un assistant (LLM) ou un script qui veut une piste pour une personne précise sans parcourir tout le site.</p>
-        <p class="hint">Usage : <code>requete.html?type=&lt;type&gt;&amp;nom=…&amp;prenom=…</code>. Avec un paramètre <code>type</code>, la page n'affiche que le JSON. <code>type=aide</code> décrit tous les types et paramètres ; <code>type=couverture</code> liste les départements et périodes couverts. La page calcule la réponse en JavaScript : un client qui ne l'exécute pas (simple téléchargement HTTP) doit passer par un navigateur, ou par la ligne de commande <code>node scripts/requete.mjs type=… nom=…</code> (même moteur, même JSON, données lues sur disque).</p>
+        <p class="hint">Usage : <code>requete.html?type=&lt;type&gt;&amp;nom=…&amp;prenom=…</code>. Avec un paramètre <code>type</code>, la page n'affiche que le JSON. <code>type=aide</code> décrit tous les types et paramètres ; <code>type=couverture</code> liste les départements et périodes couverts. La page calcule la réponse en JavaScript : un client qui ne l'exécute pas (simple téléchargement HTTP) doit passer par un navigateur.</p>
         <p class="hint">Exemples :
             <a href="?type=succession&amp;nom=Dupont&amp;prenom=Jean&amp;deces=1880&amp;commune=Muret&amp;dept=31">succession</a> ·
             <a href="?type=mariage&amp;nom=Martin&amp;prenom=Pierre&amp;epouse_nom=Durand&amp;epouse_prenom=Marie&amp;annee=1830&amp;commune=Rouen&amp;dept=76">mariage</a> ·

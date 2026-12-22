@@ -28,9 +28,8 @@
 // côté client, sans dépendre d'un outil de recherche tiers.
 import { normalizePlace, deptCode } from './geo.js';
 
-// Snapshots JSON régénérés par scripts_py/scrape_notaires_francegenweb.py + enrich_notaires_dates.py,
-// puis découpés par département (scripts_py/split_notaires_by_dept.py) : seuls les départements
-// réellement présents dans le GEDCOM sont téléchargés.
+// Données FranceGenWeb (dates de début/fin normalisées), découpées par département : seuls les
+// départements réellement présents dans le GEDCOM sont téléchargés.
 const NOTAIRES_DIR = './assets/data/notaires/';
 
 const deptRecordPromises = new Map(); // code département -> Promise<records[]>
@@ -96,8 +95,8 @@ export function loadNotairesIndex(deptCodes) {
 // (90% < 40 ans, 97,7% < 60 ans) — 50 ans est donc une borne large mais réaliste.
 const DEFAULT_MAX_CAREER_SPAN = 50;
 
-// Un notaire "sans date du tout" (date_debut ET date_fin vides, "?", ou illisibles côté source —
-// voir enrich_notaires_dates.py) a ses deux bornes à null : plutôt que d'exclure la fiche faute de
+// Un notaire "sans date du tout" (date_debut ET date_fin vides, "?", ou illisibles côté source)
+// a ses deux bornes à null : plutôt que d'exclure la fiche faute de
 // pouvoir vérifier la période, elle est traitée comme non contraignante (mieux vaut une piste à
 // vérifier soi-même qu'une fiche jamais proposée pour cette seule raison). En revanche, dès qu'une
 // des deux dates est connue, elle sert d'ancrage pour borner l'autre à maxSpan années au plus.

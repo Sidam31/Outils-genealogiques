@@ -98,8 +98,8 @@ function textStyle(sel, sizePx, fill, weight = 400) {
         .style('fill', fill).style('text-shadow', 'none');
 }
 
-// Liste nationale des communes importantes (assets/data/villes_principales.json, voir
-// scripts_py/build_villes_principales.py) : [nom, lon, lat, pop, dept], triée par population décroissante.
+// Liste nationale des communes importantes (assets/data/villes_principales.json) :
+// [nom, lon, lat, pop, dept], triée par population décroissante.
 // Chargée une seule fois, à la première utilisation ; en cas d'échec on se contente des préfectures.
 let villesPromise = null;
 function ensureVilles() {

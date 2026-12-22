@@ -21,23 +21,21 @@
 // p.marrYear (la plus ANCIENNE date de mariage d'un individu, utilisée par notaires.js), ceci
 // couvre CHAQUE mariage d'une personne qui s'est remariée, pas seulement le premier.
 //
-// Couverture pilote (2 départements, voir scripts_py/scrape_contrats_mariage_arkotheque.py) : les
-// deux sont sur le même portail "Arkothèque" que Paris/Allier (successions.js), dépouillés au sein
-// du même fonds "9Q Enregistrement"/"Contrôle des actes" que la série successions déjà couverte,
-// simplement filtrés sur l'intitulé "contrats de mariage" plutôt que "successions et absences".
+// Couverture initiale (2 départements) : les deux sont sur le même portail "Arkothèque" que
+// Paris/Allier (successions.js), relevés au sein du même fonds "9Q Enregistrement"/"Contrôle des
+// actes" que la série successions déjà couverte, simplement filtrés sur l'intitulé "contrats de
+// mariage" plutôt que "successions et absences".
 //
-// Pour couvrir un nouveau département : écrire son propre scraper (même famille que
-// scripts_py/scrape_successions_*.py), générer son JSON sous assets/data/, puis ajouter une entrée
-// ci-dessous. Si un futur département publie une mécanique de correspondance différente (bureau
-// géographique sans commune exacte, subdivision par patronyme...), suivre l'exemple du système
-// 'kind' de successions.js plutôt que de le réinventer ici.
+// Pour couvrir un nouveau département : générer son JSON sous assets/data/, puis ajouter une
+// entrée ci-dessous. Si un futur département publie une mécanique de correspondance différente
+// (bureau géographique sans commune exacte, subdivision par patronyme...), suivre l'exemple du
+// système 'kind' de successions.js plutôt que de le réinventer ici.
 import { deptCode, normalizePlace } from './geo.js';
 
 export const MARRIAGE_DEPTS = {
     '78': {
         label: 'Yvelines',
-        // Bornes réelles de la série (42 registres scrapés, voir
-        // scrape_contrats_mariage_arkotheque.py).
+        // Bornes réelles de la série (42 registres).
         minYear: 1760,
         maxYear: 1865,
         registersUrl: './assets/data/contrats_mariage_78.json',
@@ -45,8 +43,7 @@ export const MARRIAGE_DEPTS = {
     },
     '43': {
         label: 'Haute-Loire',
-        // Bornes réelles de la série (157 registres scrapés, voir
-        // scrape_contrats_mariage_arkotheque.py).
+        // Bornes réelles de la série (157 registres).
         minYear: 1737,
         maxYear: 1865,
         registersUrl: './assets/data/contrats_mariage_43.json',
@@ -54,10 +51,8 @@ export const MARRIAGE_DEPTS = {
     },
     '31': {
         label: 'Haute-Garonne',
-        // Bornes réelles de la série (21 registres scrapés sur 30 bureaux — les 9 restants n'ont
-        // pas de "Table des contrats de mariage" cataloguée dans ce fonds, voir
-        // scrape_contrats_mariage_haute_garonne.py). Portail Ligeo Archives derrière Anubis, même
-        // autorisation explicite que la série successions de ce département.
+        // Bornes réelles de la série (21 registres sur 30 bureaux — les 9 restants n'ont pas de
+        // "Table des contrats de mariage" cataloguée dans ce fonds). Portail Ligeo Archives.
         minYear: 1763,
         maxYear: 1866,
         registersUrl: './assets/data/contrats_mariage_31.json',
@@ -65,11 +60,10 @@ export const MARRIAGE_DEPTS = {
     },
     '72': {
         label: 'Sarthe',
-        // Bornes réelles de la série (113 registres scrapés, 30 lieux distincts, voir
-        // scrape_contrats_mariage_arkotheque.py). Même portail Arkothèque que 78/43, déjà mixé
-        // avec les successions sur cette même page (pas de découverte séparée nécessaire).
+        // Bornes réelles de la série (113 registres, 30 lieux distincts). Même portail Arkothèque
+        // que 78/43, déjà mêlé aux successions sur cette même page.
         // r.url : voir le commentaire équivalent dans successions.js (SUCCESSION_DEPTS['72']) -
-        // même correctif via scripts_py/fix_sarthe_urls.py, même déploiement, même panne.
+        // même correctif, même déploiement, même panne.
         minYear: 1776,
         maxYear: 1865,
         registersUrl: './assets/data/contrats_mariage_72.json',
@@ -77,11 +71,10 @@ export const MARRIAGE_DEPTS = {
     },
     '82': {
         label: 'Tarn-et-Garonne',
-        // Bornes réelles de la série (106 registres scrapés, 20 bureaux, voir
-        // scrape_contrats_mariage_tarn_et_garonne.py). Même document Anaphore/Bach unique que les
-        // successions de ce département (FRAD082_IR_00383), qui mélange déjà tous les types
+        // Bornes réelles de la série (106 registres, 20 bureaux). Même document Anaphore/Bach unique
+        // que les successions de ce département (FRAD082_IR_00383), qui mélange déjà tous les types
         // d'actes du fonds "Enregistrement" - la table des contrats de mariage y est un noeud
-        // frère de "Table des successions et absences", filtré côté client comme elle.
+        // frère de "Table des successions et absences".
         minYear: 1755,
         maxYear: 1866,
         registersUrl: './assets/data/contrats_mariage_82.json',
@@ -89,10 +82,9 @@ export const MARRIAGE_DEPTS = {
     },
     '30': {
         label: 'Gard',
-        // Bornes réelles de la série (136 registres scrapés, 29 lieux, voir
-        // scrape_contrats_mariage_anaphore.py). Portail Anaphore/Bach, fonds "Enregistrement" par
-        // bureau : "Contrats de mariage" est un dossier frère de "Table alphabétique des
-        // successions et absences" dans chaque document de bureau.
+        // Bornes réelles de la série (136 registres, 29 lieux). Portail Anaphore/Bach, fonds
+        // "Enregistrement" par bureau : "Contrats de mariage" est un dossier frère de "Table
+        // alphabétique des successions et absences" dans chaque document de bureau.
         minYear: 1750,
         maxYear: 1869,
         registersUrl: './assets/data/contrats_mariage_30.json',
@@ -100,8 +92,7 @@ export const MARRIAGE_DEPTS = {
     },
     '22': {
         label: "Côtes-d'Armor",
-        // Bornes réelles de la série (41 registres scrapés, 28 lieux, voir
-        // scrape_contrats_mariage_anaphore.py). Même logiciel/mécanique que le Gard.
+        // Bornes réelles de la série (41 registres, 28 lieux). Même logiciel que le Gard.
         minYear: 1765,
         maxYear: 1873,
         registersUrl: './assets/data/contrats_mariage_22.json',
@@ -109,12 +100,11 @@ export const MARRIAGE_DEPTS = {
     },
     '70': {
         label: 'Haute-Saône',
-        // Bornes réelles de la série (36 registres scrapés, 15 lieux, voir
-        // scrape_contrats_mariage_haute_saone.py) : extraits des pages déjà en cache pour les
-        // successions (portail Ligeo Archives + Anubis, mode "titletext_bureau") - ce fonds
-        // mélangeait déjà les deux séries dans les mêmes résultats de recherche libre par bureau.
-        // Pas de cote officielle exposée pour ces lignes (contrairement aux successions du même
-        // portail) : le libellé complet du registre sert d'identifiant, voir le scraper.
+        // Bornes réelles de la série (36 registres, 15 lieux) : portail Ligeo Archives, ce fonds
+        // mêle les deux séries (successions et contrats de mariage) dans les mêmes résultats de
+        // recherche libre par bureau. Pas de cote officielle exposée pour ces lignes
+        // (contrairement aux successions du même portail) : le libellé complet du registre sert
+        // d'identifiant.
         minYear: 1722,
         maxYear: 1808,
         registersUrl: './assets/data/contrats_mariage_70.json',
@@ -122,10 +112,9 @@ export const MARRIAGE_DEPTS = {
     },
     '86': {
         label: 'Vienne',
-        // Bornes réelles de la série (62 registres scrapés, 21 lieux, voir
-        // scrape_contrats_mariage_ligeo_anubis.py) : facette RECH_type "table des contrats de
-        // mariage" découverte via le widget d'autocomplétion du portail (même portail Ligeo
-        // Archives + Anubis que la Deux-Sèvres, distingué par RECH_dep).
+        // Bornes réelles de la série (62 registres, 21 lieux) : facette RECH_type "table des
+        // contrats de mariage" (même portail Ligeo Archives que la Deux-Sèvres, distingué par
+        // RECH_dep).
         minYear: 1752,
         maxYear: 1865,
         registersUrl: './assets/data/contrats_mariage_86.json',
@@ -133,8 +122,7 @@ export const MARRIAGE_DEPTS = {
     },
     '79': {
         label: 'Deux-Sèvres',
-        // Bornes réelles de la série (100 registres scrapés, 23 lieux, voir
-        // scrape_contrats_mariage_ligeo_anubis.py). Même portail que la Vienne.
+        // Bornes réelles de la série (100 registres, 23 lieux). Même portail que la Vienne.
         minYear: 1705,
         maxYear: 1866,
         registersUrl: './assets/data/contrats_mariage_79.json',
@@ -142,10 +130,8 @@ export const MARRIAGE_DEPTS = {
     },
     '16': {
         label: 'Charente',
-        // Bornes réelles de la série (46 registres scrapés, 23 lieux, voir
-        // scrape_contrats_mariage_ligeo_anubis.py) : facette REch_typeformalites "Table des
-        // contrats de mariage" découverte via le widget d'autocomplétion (portail Ligeo Archives +
-        // Anubis, même autorisation explicite que la série successions de ce département).
+        // Bornes réelles de la série (46 registres, 23 lieux) : facette REch_typeformalites "Table
+        // des contrats de mariage" (portail Ligeo Archives).
         minYear: 1718,
         maxYear: 1814,
         registersUrl: './assets/data/contrats_mariage_16.json',
@@ -153,11 +139,10 @@ export const MARRIAGE_DEPTS = {
     },
     '33': {
         label: 'Gironde',
-        // Bornes réelles de la série (186 registres scrapés, 17 lieux, voir
-        // scrape_contrats_mariage_ligeo_anubis.py) : facette RECH_table "Table des contrats de
-        // mariage" (deux facettes proches existaient - "Tables des contrats de mariage" au
-        // pluriel, et une "Contrôle des extraits de baptême et mariages" hors-sujet - la première
-        // correspondance stricte est retenue, voir MARRIAGE_FACET_RE dans le scraper).
+        // Bornes réelles de la série (186 registres, 17 lieux) : facette RECH_table "Table des
+        // contrats de mariage" (deux facettes proches existent - "Tables des contrats de mariage"
+        // au pluriel, et une "Contrôle des extraits de baptême et mariages" hors-sujet - seule la
+        // correspondance stricte est retenue).
         minYear: 1703,
         maxYear: 1877,
         registersUrl: './assets/data/contrats_mariage_33.json',
@@ -165,10 +150,9 @@ export const MARRIAGE_DEPTS = {
     },
     '48': {
         label: 'Lozère',
-        // Bornes réelles de la série (55 registres scrapés, 14 lieux, voir
-        // scrape_contrats_mariage_lozere.py) : arbre complet du fonds "Enregistrement" déjà rendu
-        // en une seule recherche (comme les successions de ce département), simplement filtré côté
-        // serveur sur la case à cocher "mariage" au lieu de "successions".
+        // Bornes réelles de la série (55 registres, 14 lieux) : arbre complet du fonds
+        // "Enregistrement" (comme les successions de ce département), filtré sur la case à cocher
+        // "mariage" au lieu de "successions".
         minYear: 1779,
         maxYear: 1866,
         registersUrl: './assets/data/contrats_mariage_48.json',
@@ -176,11 +160,10 @@ export const MARRIAGE_DEPTS = {
     },
     '69': {
         label: 'Rhône',
-        // Bornes réelles de la série (175 registres scrapés, 25 lieux, voir
-        // scrape_contrats_mariage_rhone.py) : ce département n'a pas de recherche sauvegardée
-        // (formUuid) comme les autres du même portail, mais une recherche par mot-clé sur le champ
-        // "controlledAccessPhysicalCharacteristic" fonctionne directement pour "Table des contrats
-        // de mariage" comme elle le fait déjà pour les successions.
+        // Bornes réelles de la série (175 registres, 25 lieux) : ce département n'a pas de
+        // recherche sauvegardée (formUuid) comme les autres du même portail, mais une recherche par
+        // mot-clé sur le champ "controlledAccessPhysicalCharacteristic" fonctionne directement pour
+        // "Table des contrats de mariage" comme pour les successions.
         minYear: 1730,
         maxYear: 1865,
         registersUrl: './assets/data/contrats_mariage_69.json',
@@ -188,9 +171,8 @@ export const MARRIAGE_DEPTS = {
     },
     '27': {
         label: 'Eure',
-        // Bornes réelles de la série (137 registres scrapés, 31 lieux, voir
-        // scrape_contrats_mariage_multi.py) : même portail à formUuid que les successions de ce
-        // département, mais interrogé directement par mot-clé sur
+        // Bornes réelles de la série (137 registres, 31 lieux) : même portail à formUuid que les
+        // successions de ce département, mais interrogé par mot-clé sur
         // "controlledAccessPhysicalCharacteristic" (comme le Rhône) plutôt que via le formUuid
         // d'origine (pré-filtré sur la seule série successions).
         minYear: 1743,
@@ -200,11 +182,10 @@ export const MARRIAGE_DEPTS = {
     },
     '90': {
         label: 'Territoire de Belfort',
-        // Bornes réelles de la série (10 registres scrapés, 2 lieux, voir
-        // scrape_contrats_mariage_multi.py) : même technique que l'Eure/le Rhône (mot-clé sur
-        // "controlledAccessPhysicalCharacteristic"), sans le filtre "facet_media=image" habituel -
-        // ces notices n'ont pas d'image numérisée associée mais restent de vrais registres
-        // catalogués (cote/dates réelles).
+        // Bornes réelles de la série (10 registres, 2 lieux) : même recherche que l'Eure/le Rhône
+        // (mot-clé sur "controlledAccessPhysicalCharacteristic"), sans le filtre
+        // "facet_media=image" habituel - ces notices n'ont pas d'image numérisée associée mais
+        // restent de vrais registres catalogués (cote/dates réelles).
         minYear: 1791,
         maxYear: 1869,
         registersUrl: './assets/data/contrats_mariage_90.json',
@@ -212,11 +193,10 @@ export const MARRIAGE_DEPTS = {
     },
     '71': {
         label: 'Saône-et-Loire',
-        // Bornes réelles de la série (298 registres, 45 lieux, voir
-        // scrape_contrats_mariage_arkotheque.py) : "Table alphabétique des contrats de mariage"
-        // (Ancien Régime, 70) + "Table des contrats de mariage" (typologie moderne, 228, jusqu'en
-        // 1866), cette dernière exclue à tort jusqu'ici par un motif trop strict. Même fonds que
-        // SUCCESSION_DEPTS['71']. Pas de cote officielle exposée sur ce déploiement.
+        // Bornes réelles de la série (298 registres, 45 lieux) : "Table alphabétique des contrats
+        // de mariage" (Ancien Régime, 70) + "Table des contrats de mariage" (typologie moderne,
+        // 228, jusqu'en 1866). Même fonds que SUCCESSION_DEPTS['71']. Pas de cote officielle
+        // exposée sur ce déploiement.
         minYear: 1729,
         maxYear: 1866,
         registersUrl: './assets/data/contrats_mariage_71.json',
@@ -224,12 +204,10 @@ export const MARRIAGE_DEPTS = {
     },
     '05': {
         label: 'Hautes-Alpes',
-        // Bornes réelles de la série (79 registres scrapés, 24 lieux, voir
-        // scrape_contrats_mariage_hautes_alpes.py) : case "Mariage" du fonds Enregistrement
-        // (portail Ligeo Archives) donnant de vrais résultats catalogués ; la table "successions et
-        // absences" du même fonds est couverte dans SUCCESSION_DEPTS['05']. Particularité : le
-        // tableau de résultats ne publie pas la commune, seule la fiche individuelle de chaque
-        // notice l'expose (voir le scraper).
+        // Bornes réelles de la série (79 registres, 24 lieux) : case "Mariage" du fonds
+        // Enregistrement (portail Ligeo Archives) ; la table "successions et absences" du même
+        // fonds est couverte dans SUCCESSION_DEPTS['05']. Particularité : le tableau de résultats
+        // ne publie pas la commune, seule la fiche individuelle de chaque notice l'expose.
         minYear: 1750,
         maxYear: 1958,
         registersUrl: './assets/data/contrats_mariage_05.json',
@@ -237,11 +215,9 @@ export const MARRIAGE_DEPTS = {
     },
     '36': {
         label: 'Indre',
-        // Bornes réelles de la série (67 registres scrapés, 17 lieux, voir
-        // scrape_contrats_mariage_arkotheque.py). Aussi dans SUCCESSION_DEPTS['36'] (corrigé après
-        // coup - une conclusion antérieure disant ce département absent de toute table "successions
-        // et absences" venait d'un sondage de la seule 1re page de résultats, sans ouvrir le
-        // panneau de filtre "Typologie" qui la liste bien à part, 303 résultats).
+        // Bornes réelles de la série (67 registres, 17 lieux). Aussi dans SUCCESSION_DEPTS['36']
+        // (la table "successions et absences" est listée à part dans le filtre "Typologie" du
+        // portail, 303 résultats).
         minYear: 1790,
         maxYear: 1865,
         registersUrl: './assets/data/contrats_mariage_36.json',
@@ -249,11 +225,8 @@ export const MARRIAGE_DEPTS = {
     },
     '15': {
         label: 'Cantal',
-        // Bornes réelles de la série (127 registres scrapés, 21 lieux, voir
-        // scrape_contrats_mariage_arkotheque.py) : page Arkothèque dédiée "...-numerisees"
-        // distincte de la page successions (déjà couverte, voir '15' dans SUCCESSION_DEPTS),
-        // trouvée par recherche web plutôt qu'en resondant le fonds Enregistrement général (qui
-        // n'expose pas de type_field exploitable sur ce déploiement).
+        // Bornes réelles de la série (127 registres, 21 lieux) : page Arkothèque dédiée
+        // "...-numerisees" distincte de la page successions (voir '15' dans SUCCESSION_DEPTS).
         minYear: 1731,
         maxYear: 1867,
         registersUrl: './assets/data/contrats_mariage_15.json',
@@ -261,9 +234,8 @@ export const MARRIAGE_DEPTS = {
     },
     '18': {
         label: 'Cher',
-        // Bornes réelles de la série (106 registres scrapés, 29 lieux, voir
-        // scrape_contrats_mariage_arkotheque.py) : page Arkothèque dédiée séparée de la page
-        // successions (déjà couverte), trouvée par recherche web.
+        // Bornes réelles de la série (106 registres, 29 lieux) : page Arkothèque dédiée, séparée
+        // de la page successions.
         minYear: 1750,
         maxYear: 1865,
         registersUrl: './assets/data/contrats_mariage_18.json',
@@ -271,13 +243,11 @@ export const MARRIAGE_DEPTS = {
     },
     '83': {
         label: 'Var',
-        // Bornes réelles de la série (634 registres, 132 lieux, voir
-        // scrape_contrats_mariage_var_api.py) - même contournement du plafond de pagination que les
-        // successions (voir SUCCESSION_DEPTS['83'] dans successions.js) : dépouillé lettre par
-        // lettre via le champ "Commune" du widget plutôt qu'une recherche globale plafonnée à
-        // ~10 000 résultats bruts (portait la couverture initiale à 329 registres seulement).
+        // Bornes réelles de la série (634 registres, 132 lieux) - relevé commune par commune via
+        // le champ "Commune" du formulaire, comme les successions (voir SUCCESSION_DEPTS['83']
+        // dans successions.js) : une recherche globale s'arrête à ~10 000 résultats bruts.
         // r.url : voir le commentaire équivalent dans successions.js (SUCCESSION_DEPTS['83']) -
-        // même correctif via scripts_py/fix_var_urls.py, même déploiement, même panne.
+        // même correctif, même déploiement, même panne.
         minYear: 1705,
         maxYear: 1865,
         registersUrl: './assets/data/contrats_mariage_83.json',
@@ -285,10 +255,9 @@ export const MARRIAGE_DEPTS = {
     },
     '84': {
         label: 'Vaucluse',
-        // Bornes réelles de la série (33 registres, 7 bureaux, voir
-        // scrape_contrats_mariage_vaucluse.py) - la facette cCorpname utilisée côté successions ne
-        // remonte pas ce noeud de façon fiable ; trouvé en repli via l'arbre complet de chaque
-        // bureau ("/document/<IR id>"). Tous les registres sont numérisés.
+        // Bornes réelles de la série (33 registres, 7 bureaux) - la facette cCorpname utilisée
+        // côté successions ne remonte pas ce noeud de façon fiable ; il figure dans l'arbre complet
+        // de chaque bureau ("/document/<IR id>"). Tous les registres sont numérisés.
         minYear: 1772,
         maxYear: 1865,
         registersUrl: './assets/data/contrats_mariage_84.json',
@@ -296,10 +265,9 @@ export const MARRIAGE_DEPTS = {
     },
     '60': {
         label: 'Oise',
-        // Bornes réelles de la série (16 registres, 12 lieux, voir
-        // scrape_contrats_mariage_archinoe.py) - même portail Archinoë que les successions de
-        // l'Oise, "Tables des contrats de mariage" est une valeur soeur du même sélecteur
-        // "type_registre" (pas trouvée pour Loire-Atlantique, même famille de logiciel).
+        // Bornes réelles de la série (16 registres, 12 lieux) - même portail Archinoë que les
+        // successions de l'Oise, "Tables des contrats de mariage" est une valeur soeur du même
+        // sélecteur "type_registre" (absente pour la Loire-Atlantique, même famille de logiciel).
         minYear: 1729,
         maxYear: 1810,
         registersUrl: './assets/data/contrats_mariage_60.json',
@@ -308,16 +276,11 @@ export const MARRIAGE_DEPTS = {
     '93': {
         label: 'Seine-Saint-Denis',
         // Bornes réelles de la série (6 registres, un seul bureau - Pantin - sur les 10 du
-        // département, voir scrape_contrats_mariage_seine_saint_denis.py) - trouvée en corrigeant
-        // un bug de scraping côté successions (voir DEPARTMENTS['93'] dans
-        // scrape_successions_ligeo_anubis.py : le noeud recherché n'était pas toujours scopé aux
-        // seules successions, une fiche "contrats de mariage" s'y était glissée à tort). Couverture
-        // vérifiée comme complète dans la limite de ce que le portail expose : le cache successions
-        // couvre déjà les 10 bureaux (toutes leurs pages), aucun autre n'a de ligne "contrats de
-        // mariage" mêlée aux siennes ; l'arbre de classement (Domaines. Enregistrement. Hypothèques
-        // > Enregistrement et timbre) ne descend pas plus finement qu'un fonds par bureau sans sous-
-        // séries, et aucun noeud de recherche dédié aux contrats de mariage n'existe sur ce portail
-        // (seuls "sucession" et "notaire", ce dernier pour les minutes notariales brutes).
+        // département). Aucun autre bureau n'a de ligne "contrats de mariage" ; l'arbre de
+        // classement (Domaines. Enregistrement. Hypothèques > Enregistrement et timbre) ne
+        // descend pas plus finement qu'un fonds par bureau sans sous-séries, et aucun noeud de
+        // recherche dédié aux contrats de mariage n'existe sur ce portail (seuls "sucession" et
+        // "notaire", ce dernier pour les minutes notariales brutes).
         minYear: 1747,
         maxYear: 1865,
         registersUrl: './assets/data/contrats_mariage_93.json',
@@ -325,9 +288,8 @@ export const MARRIAGE_DEPTS = {
     },
     '39': {
         label: 'Jura',
-        // Bornes réelles de la série (45 registres, 15 lieux, voir
-        // scrape_contrats_mariage_jura.py) - même portail/mécanique que les successions de ce
-        // département, mais bien plus fourni côté mariage (45 fiches contre seulement 4 côté
+        // Bornes réelles de la série (45 registres, 15 lieux) - même portail que les successions
+        // de ce département, mais bien plus fourni côté mariage (45 fiches contre seulement 4 côté
         // successions pour ce mot-clé). Quelques registres composites ("Table des baux, des
         // partages et des contrats de mariage") conservés tels quels : ils contiennent bien des
         // contrats de mariage, mêlés à d'autres actes du même volume.
@@ -338,10 +300,9 @@ export const MARRIAGE_DEPTS = {
     },
     '19': {
         label: 'Corrèze',
-        // Bornes réelles de la série (157 registres, 17 lieux, voir
-        // scrape_contrats_mariage_correze.py) - même portail que les successions de ce département
-        // (DEPARTMENTS['19'] dans scrape_successions_multi.py), "Table des contrats de mariages"
-        // est un noeud frère de la table des successions déjà couverte.
+        // Bornes réelles de la série (157 registres, 17 lieux) - même portail que les successions
+        // de ce département, "Table des contrats de mariages" est un noeud frère de la table des
+        // successions.
         minYear: 1730,
         maxYear: 1865,
         registersUrl: './assets/data/contrats_mariage_19.json',
@@ -349,11 +310,10 @@ export const MARRIAGE_DEPTS = {
     },
     '37': {
         label: 'Indre-et-Loire',
-        // Bornes réelles de la série (74 registres, 29 lieux, voir
-        // scrape_contrats_mariage_touraine.py) - contrairement aux successions de ce département
-        // (arbre "Enregistrement - gestion par bureaux", lieu déjà nu), les contrats de mariage
-        // vivent dans un arbre séparé et plus ancien ("2C - Contrôle des actes des notaires"), lieu
-        // au format "Bureau d'Amboise (1706-an II)" nettoyé côté scraper.
+        // Bornes réelles de la série (74 registres, 29 lieux) - contrairement aux successions de
+        // ce département (arbre "Enregistrement - gestion par bureaux", lieu déjà nu), les contrats
+        // de mariage vivent dans un arbre séparé et plus ancien ("2C - Contrôle des actes des
+        // notaires"), lieu au format "Bureau d'Amboise (1706-an II)", nettoyé.
         minYear: 1750,
         maxYear: 1865,
         registersUrl: './assets/data/contrats_mariage_37.json',
@@ -361,11 +321,9 @@ export const MARRIAGE_DEPTS = {
     },
     '34': {
         label: 'Hérault',
-        // Bornes réelles de la série (40 registres, 14 lieux, voir
-        // scrape_contrats_mariage_ligeo_anubis.py, FACET_TARGETS['34']) - même portail que les
-        // successions de ce département, "Table des contrats de mariage" trouvée via le widget
-        // d'autocomplétion de facette. Couverture plus modeste que les successions (575 registres) :
-        // sous-série réellement moins fournie sur ce déploiement.
+        // Bornes réelles de la série (40 registres, 14 lieux) - même portail que les successions
+        // de ce département, facette "Table des contrats de mariage". Couverture plus modeste que
+        // les successions (575 registres) : sous-série réellement moins fournie sur ce déploiement.
         minYear: 1738,
         maxYear: 1865,
         registersUrl: './assets/data/contrats_mariage_34.json',
@@ -373,10 +331,9 @@ export const MARRIAGE_DEPTS = {
     },
     '88': {
         label: 'Vosges',
-        // Bornes réelles de la série (35 registres, 13 lieux sur 43 bureaux, voir
-        // scrape_contrats_mariage_vosges.py) - même portail/arbre que les successions de ce
-        // département, mais sous-série beaucoup moins fournie (seuls 15 bureaux ont une table des
-        // contrats de mariage cataloguée contre 40 pour les successions).
+        // Bornes réelles de la série (35 registres, 13 lieux sur 43 bureaux) - même portail/arbre
+        // que les successions de ce département, mais sous-série beaucoup moins fournie (seuls 15
+        // bureaux ont une table des contrats de mariage cataloguée contre 40 pour les successions).
         minYear: 1790,
         maxYear: 1908,
         registersUrl: './assets/data/contrats_mariage_88.json',
@@ -384,12 +341,9 @@ export const MARRIAGE_DEPTS = {
     },
     '74': {
         label: 'Haute-Savoie',
-        // Bornes réelles de la série (18 registres, 12 lieux, voir
-        // scrape_contrats_mariage_haute_savoie.py) - même portail Ligeo Archives et même mode
-        // "typefilter" que les successions de ce département (DEPARTMENTS['74'] dans
-        // scrape_successions_ligeo_anubis.py) : un simple <select> à valeur littérale, substituée
-        // directement de "Table des successions et absences" à "Table des contrats de mariage"
-        // sans avoir besoin de découvrir un hash MD5 comme pour la plupart des autres départements.
+        // Bornes réelles de la série (18 registres, 12 lieux) - même portail Ligeo Archives et
+        // même filtre que les successions de ce département : un simple <select> à valeur
+        // littérale, "Table des contrats de mariage" au lieu de "Table des successions et absences".
         minYear: 1809,
         maxYear: 1865,
         registersUrl: './assets/data/contrats_mariage_74.json',
@@ -398,10 +352,8 @@ export const MARRIAGE_DEPTS = {
     '29': {
         label: 'Finistère',
         // Bornes réelles de la série (47 registres, 22 lieux sur 31 bureaux — les autres n'ont pas
-        // de "Tables des contrats de mariage" cataloguée dans ce fonds, voir
-        // scripts_py/scrape_finistere.py). Même portail/même autorisation que la série successions
-        // de ce département (successions.js) - un seul scraper couvre les deux séries à la fois,
-        // contrairement à la Haute-Garonne qui a deux scripts séparés.
+        // de "Tables des contrats de mariage" cataloguée dans ce fonds). Même portail que la série
+        // successions de ce département (successions.js).
         minYear: 1735,
         maxYear: 1865,
         registersUrl: './assets/data/contrats_mariage_29.json',
@@ -409,11 +361,9 @@ export const MARRIAGE_DEPTS = {
     },
     '06': {
         label: 'Alpes-Maritimes',
-        // Bornes réelles de la série (33 registres, 10 bureaux sur 29, voir
-        // scrape_successions_alpes_maritimes.py). Même scraper/mêmes correctifs que la série
-        // successions de ce département (successions.js, SUCCESSION_DEPTS['06']) : anti-bot F5/TSPD
-        // contourné en Chrome non-headless, faux registres "bureau parent"/"série elle-même"
-        // filtrés par intitulé.
+        // Bornes réelles de la série (33 registres, 10 bureaux sur 29). Même portail que la série
+        // successions de ce département (successions.js, SUCCESSION_DEPTS['06']) : faux registres
+        // "bureau parent"/"série elle-même" filtrés par intitulé.
         minYear: 1769,
         maxYear: 1865,
         registersUrl: './assets/data/contrats_mariage_06.json',
@@ -422,10 +372,9 @@ export const MARRIAGE_DEPTS = {
     '11': {
         label: 'Aude',
         // Bornes réelles de la série (42 registres, 14 bureaux sur 23 - les autres n'ont pas de
-        // "Tables de contrats de mariage" cataloguée dans ce fonds, voir scrape_aude_3q.py). Même
-        // source PDF statique que successions.js (SUCCESSION_DEPTS['11']) - un seul scraper couvre
-        // les deux séries, pas de registre numérisé pour l'instant (r.url pointe vers la page du
-        // répertoire PDF, digitized=false).
+        // "Tables de contrats de mariage" cataloguée dans ce fonds). Même répertoire PDF que
+        // successions.js (SUCCESSION_DEPTS['11']), pas de registre numérisé pour l'instant (r.url
+        // pointe vers le répertoire PDF, digitized=false).
         minYear: 1750,
         maxYear: 1866,
         registersUrl: './assets/data/contrats_mariage_11.json',
@@ -434,14 +383,11 @@ export const MARRIAGE_DEPTS = {
     '85': {
         label: 'Vendée',
         // Bornes réelles de la série (46 registres, 17 bureaux sur 26 - les autres n'ont pas de
-        // "Tables des contrats de mariage" cataloguée dans ce fonds, voir
-        // scripts_py/scrape_contrats_mariage_vendee.py). Débloqué incidemment en résolvant
-        // successions.js (SUCCESSION_DEPTS['85']) : même portail "InMedia Technologies", même
-        // bureaux, la table de mariage est un simple noeud voisin de "Successions" dans l'arbre EAD
-        // déjà mis en cache par ce même scraper — aucune requête réseau supplémentaire nécessaire
-        // pour les bureaux déjà couverts par le mode Successions. 44 registres sur 46 numérisés
-        // (lien visionneuse visu_serie.php lu dans la réponse aspect=Meta de chaque notice, voir
-        // fetch_viewer_url dans scrape_successions_vendee.py) ; 2 notices sans visionneuse.
+        // "Tables des contrats de mariage" cataloguée dans ce fonds). Même portail "InMedia
+        // Technologies" que successions.js (SUCCESSION_DEPTS['85']), mêmes bureaux : la table des
+        // mariages est un simple noeud voisin de "Successions" dans l'arbre EAD. 44 registres sur
+        // 46 numérisés (lien visionneuse visu_serie.php donné par la réponse aspect=Meta de chaque
+        // notice) ; 2 notices sans visionneuse.
         minYear: 1791,
         maxYear: 1865,
         registersUrl: './assets/data/contrats_mariage_85.json',
@@ -449,12 +395,11 @@ export const MARRIAGE_DEPTS = {
     },
     '03': {
         label: 'Allier',
-        // Bornes réelles de la série (138 registres scrapés, 28 bureaux, tous numérisés - bouton
-        // visionneuse présent sur chacun, voir scrape_contrats_mariage_b.py). Contrairement à la
-        // page TSA (mono-série), la page "3q-enregistrement" liste tout le fonds 3 Q (15 916
-        // notices) : on coche la facette Typologie "TABLES DE CONTRATS DE MARIAGE" et on extrait
-        // le bureau de la description. Des tables remontent au Contrôle des actes (ex. Bourbon-
-        // l'Archambault dès 1767) ; la série s'arrête en 1865.
+        // Bornes réelles de la série (138 registres, 28 bureaux, tous numérisés - bouton
+        // visionneuse présent sur chacun). Contrairement à la page TSA (mono-série), la page
+        // "3q-enregistrement" liste tout le fonds 3 Q (15 916 notices) : facette Typologie
+        // "TABLES DE CONTRATS DE MARIAGE", bureau tiré de la description. Des tables remontent au
+        // Contrôle des actes (ex. Bourbon-l'Archambault dès 1767) ; la série s'arrête en 1865.
         minYear: 1767,
         maxYear: 1865,
         registersUrl: './assets/data/contrats_mariage_03.json',
@@ -462,12 +407,11 @@ export const MARRIAGE_DEPTS = {
     },
     '23': {
         label: 'Creuse',
-        // Bornes réelles de la série (152 registres dont 139 numérisés, 25 bureaux, voir
-        // scripts_py/scrape_creuse_3q.py) : typologie "table des contrats de mariage" du même
-        // catalogue 3Q que successions.js (SUCCESSION_DEPTS['23']). Contrairement aux TSA, les
-        // cotes "2 C" (contrôle des actes d'Ancien Régime) sont conservées : ce sont bien des
-        // tables de contrats de mariage antérieures à 1791 (dès 1740). 13 registres catalogués
-        // sans images (digitized faux).
+        // Bornes réelles de la série (152 registres dont 139 numérisés, 25 bureaux) : typologie
+        // "table des contrats de mariage" du même catalogue 3Q que successions.js
+        // (SUCCESSION_DEPTS['23']). Contrairement aux TSA, les cotes "2 C" (contrôle des actes
+        // d'Ancien Régime) sont conservées : ce sont bien des tables de contrats de mariage
+        // antérieures à 1791 (dès 1740). 13 registres catalogués sans images (digitized faux).
         minYear: 1740,
         maxYear: 1865,
         registersUrl: './assets/data/contrats_mariage_23.json',
@@ -475,12 +419,12 @@ export const MARRIAGE_DEPTS = {
     },
     '26': {
         label: 'Drôme',
-        // Bornes réelles de la série (137 registres, 28 bureaux, 94 numérisés, voir
-        // scripts_py/scrape_drome_3q.py) : même portail et même filtre par "Contexte" que pour
-        // SUCCESSION_DEPTS['26'] ("Tables des contrats de mariage (utilisées entre le XVIIIe siècle
-        // et 1865)"). La recherche plein texte floue est plafonnée à ~10 000 résultats (125 pages de
-        // 80) sur 12 780 annoncés (les hypothèques 4 Q noient la requête) : quelques registres
-        // peuvent manquer. 43 notices catalogue sans image (digitized faux).
+        // Bornes réelles de la série (137 registres, 28 bureaux, 94 numérisés) : même portail et
+        // même filtre par "Contexte" que pour SUCCESSION_DEPTS['26'] ("Tables des contrats de
+        // mariage (utilisées entre le XVIIIe siècle et 1865)"). La recherche plein texte s'arrête à
+        // ~10 000 résultats (125 pages de 80) sur 12 780 annoncés (les hypothèques 4 Q noient la
+        // requête) : quelques registres peuvent manquer. 43 notices catalogue sans image
+        // (digitized faux).
         minYear: 1791,
         maxYear: 1865,
         registersUrl: './assets/data/contrats_mariage_26.json',
@@ -488,10 +432,9 @@ export const MARRIAGE_DEPTS = {
     },
     '02': {
         label: 'Aisne',
-        // Bornes réelles de la série (63 registres, 25 bureaux, tous numérisés, voir
-        // scrape_contrats_mariage_ligeo_anubis.py) : facette « table des contrats de mariage » du
-        // même formulaire que SUCCESSION_DEPTS['02'] (Ligeo + Anubis, mode cardlist). Ce sont des
-        // tables du Contrôle des actes (cotes série C) : la série s'arrête en 1809.
+        // Bornes réelles de la série (63 registres, 25 bureaux, tous numérisés) : facette « table
+        // des contrats de mariage » du même formulaire que SUCCESSION_DEPTS['02'] (Ligeo). Ce sont
+        // des tables du Contrôle des actes (cotes série C) : la série s'arrête en 1809.
         minYear: 1729,
         maxYear: 1809,
         registersUrl: './assets/data/contrats_mariage_02.json',
@@ -499,12 +442,12 @@ export const MARRIAGE_DEPTS = {
     },
     '95': {
         label: "Val-d'Oise",
-        // Bornes réelles de la série (18 registres, 8 bureaux sur 11, 16 numérisés, voir
-        // scrape_contrats_mariage_val_doise.py) : noeud « Contrats de mariage : tables
-        // alphabétiques » sous « Instruments de recherche » de chaque bureau, dans l'arbre déjà
-        // parcouru pour les successions. Argenteuil, Gonesse et Taverny n'en ont pas ; Marines
-        // (2 registres) est catalogué sans images. Le libellé de l'arbre ne donne souvent que les
-        // dates, d'où des « cotes » de la forme « Table des contrats de mariage, 1782-1820 ».
+        // Bornes réelles de la série (18 registres, 8 bureaux sur 11, 16 numérisés) : noeud
+        // « Contrats de mariage : tables alphabétiques » sous « Instruments de recherche » de
+        // chaque bureau, dans le même arbre que les successions. Argenteuil, Gonesse et Taverny
+        // n'en ont pas ; Marines (2 registres) est catalogué sans images. Le libellé de l'arbre ne
+        // donne souvent que les dates, d'où des « cotes » de la forme « Table des contrats de
+        // mariage, 1782-1820 ».
         minYear: 1769,
         maxYear: 1865,
         registersUrl: './assets/data/contrats_mariage_95.json',
@@ -512,12 +455,11 @@ export const MARRIAGE_DEPTS = {
     },
     '42': {
         label: 'Loire',
-        // Bornes réelles de la série (38 registres, 17 bureaux, 31 numérisés, voir
-        // scrape_contrats_mariage_loire.py) : module « Contrôle des actes » (n:232, Ligeo +
-        // Anubis), filtre registres = Tables, typologie = mariage — tables d'Ancien Régime (2C)
-        // seulement, la série s'arrête vers 1814 ; le module 3Q (n:130) ne contient que des TSA.
-        // Années républicaines converties (an N -> 1791+N / 1792+N). 7 notices catalogue sans
-        // visionneuse (digitized faux).
+        // Bornes réelles de la série (38 registres, 17 bureaux, 31 numérisés) : module « Contrôle
+        // des actes » (n:232, Ligeo), filtre registres = Tables, typologie = mariage — tables
+        // d'Ancien Régime (2C) seulement, la série s'arrête vers 1814 ; le module 3Q (n:130) ne
+        // contient que des TSA. Années républicaines converties (an N -> 1791+N / 1792+N).
+        // 7 notices catalogue sans visionneuse (digitized faux).
         minYear: 1741,
         maxYear: 1814,
         registersUrl: './assets/data/contrats_mariage_42.json',
@@ -538,11 +480,11 @@ export const MARRIAGE_DEPTS = {
     },
     '80': {
         label: 'Somme',
-        // Bornes réelles de la série (22 registres, 7 bureaux, tous numérisés, voir
-        // scrape_contrats_mariage_somme.py) : recherche plein texte « table contrats mariage »
-        // filtrée sur les titres « Table(s) … contrats de mariage » — tables du Contrôle des actes
-        // (2C) seulement, la série s'arrête vers 1810. Les 4 volumes d'Abbeville portent tous
-        // 1740-1785 dans leur titre (pas de découpage chronologique connu).
+        // Bornes réelles de la série (22 registres, 7 bureaux, tous numérisés) : recherche plein
+        // texte « table contrats mariage » filtrée sur les titres « Table(s) … contrats de
+        // mariage » — tables du Contrôle des actes (2C) seulement, la série s'arrête vers 1810.
+        // Les 4 volumes d'Abbeville portent tous 1740-1785 dans leur titre (pas de découpage
+        // chronologique connu).
         minYear: 1740,
         maxYear: 1810,
         registersUrl: './assets/data/contrats_mariage_80.json',
@@ -550,11 +492,11 @@ export const MARRIAGE_DEPTS = {
     },
     '76': {
         label: 'Seine-Maritime',
-        // Bornes réelles de la série (143 registres, 33 bureaux, 137 numérisés, voir
-        // scrape_contrats_mariage_seine_maritime.py) : facette « Table des mariages » du portail
-        // Enregistrement (Ligeo + Anubis) — ce sont bien des tables de CONTRATS de mariage
-        // (couverture manuscrite « Table des Contrats de Mariage » vérifiée sur 3 Q 4/373), en
-        // 2 C (Ancien Régime) puis 3 Q jusqu'en 1865. Rouen sans distinction 1er/2e bureau.
+        // Bornes réelles de la série (143 registres, 33 bureaux, 137 numérisés) : facette « Table
+        // des mariages » du portail Enregistrement (Ligeo) — ce sont bien des tables de CONTRATS
+        // de mariage (couverture manuscrite « Table des Contrats de Mariage » vérifiée sur 3 Q
+        // 4/373), en 2 C (Ancien Régime) puis 3 Q jusqu'en 1865. Rouen sans distinction 1er/2e
+        // bureau.
         minYear: 1700,
         maxYear: 1865,
         registersUrl: './assets/data/contrats_mariage_76.json',
